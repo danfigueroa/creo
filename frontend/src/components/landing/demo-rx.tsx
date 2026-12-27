@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useState } from 'react'
 import type { PrayerAction } from '@/lib/traditions'
 
@@ -33,8 +34,8 @@ export function DemoRx({
   const className = `rx ${count > 0 ? 'rx--on' : ''}`
   const content = (
     <>
-      <span className="rx__emoji" aria-hidden>
-        {action.emoji}
+      <span className="rx__symbol" aria-hidden>
+        <SymbolIcon name={action.type} />
       </span>
       <span className="rx__label">{action.label}</span>
       {count > 0 && <span className="rx__count">{count}</span>}
@@ -45,7 +46,7 @@ export function DemoRx({
           aria-hidden
           onAnimationEnd={() => setBursts((b) => b.filter((x) => x !== id))}
         >
-          {action.emoji}
+          <SymbolIcon name={action.type} />
         </span>
       ))}
     </>

@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { SymbolIcon } from '@/components/symbol'
+import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -68,7 +69,9 @@ export function NotificationsPage() {
 
   const requests = pendingCount > 0 ? requestsQuery.data ?? [] : []
   const unread = listQuery.data?.unreadCount ?? 0
-  const isEmpty = !listQuery.isLoading && sections.length === 0 && requests.length === 0
+  const [onlyNew, setOnlyNew] = useState(false)
+  const visible = sections.filter(section => !onlyNew || section.key === 'new')
+  const isEmpty = !listQuery.isLoading && visible.length === 0 && requests.length === 0
 
   function onSelect(n: Notification) {
     if (!n.readAt) markRead.mutate(n.id)
@@ -94,6 +97,10 @@ export function NotificationsPage() {
           )}
         </div>
 
+        <div className="filters">
+          <button aria-pressed={!onlyNew} onClick={() => setOnlyNew(false)}>{t('ui.all')}</button>
+          <button aria-pressed={onlyNew} onClick={() => setOnlyNew(true)}>{t('ui.unread')} · {unread}</button>
+        </div>
         <AnimatePresence initial={false}>
           {requests.length > 0 && (
             <m.section
@@ -130,6 +137,7 @@ export function NotificationsPage() {
 
         {isEmpty && (
           <div style={{ padding: '40px 0', textAlign: 'center' }}>
+            <SymbolIcon name="bell" size={38} />
             <p style={{ fontFamily: 'var(--serif)', fontSize: 22, color: 'var(--ink)', margin: 0 }}>
               {t('notif.emptyTitle')}
             </p>
@@ -137,7 +145,7 @@ export function NotificationsPage() {
           </div>
         )}
 
-        {sections.map((sec, secIdx) => (
+        {visible.map((sec, secIdx) => (
           <section key={sec.key} className="notif-group">
             <h2 className="notif-group__h">{t(`notif.section.${sec.key}`)}</h2>
             <ul className="notif-list">

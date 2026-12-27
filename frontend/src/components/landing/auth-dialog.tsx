@@ -7,7 +7,7 @@ import type { Tradition } from '@/lib/traditions'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-// Painel de acesso da landing. Desliza da direita no desktop e ocupa a tela
+// Painel de acesso da landing. Centralizado no desktop e ancorado à base
 // no mobile (CSS). Fica montado só enquanto aberto, mas a saída anima porque
 // o AnimatePresence segura o nó até o fim da transição.
 export function AuthDialog({
@@ -79,9 +79,9 @@ export function AuthDialog({
             role="dialog"
             aria-modal="true"
             aria-label={t('landing.dialogAria')}
-            initial={{ x: 48, opacity: 0 }}
+            initial={{ y: 32, opacity: 0 }}
             animate={{ x: 0, opacity: 1, transition: { duration: 0.32, ease } }}
-            exit={{ x: 48, opacity: 0, transition: { duration: 0.2, ease } }}
+            exit={{ y: 32, opacity: 0, transition: { duration: 0.2, ease } }}
           >
             <div className="lp-auth__top">
               <span className="lp-brand">

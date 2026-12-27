@@ -1,3 +1,5 @@
+> Versão histórica de 0e7c3a5. Consulte o [redesenho atual](../social/README.md).
+
 # Creo · Aurora
 
 Revisão visual de 27 de dezembro de 2026. O nascer do sol aparece na marca e na primeira visita. Dentro do Creo, as ilustrações ficam nos cabeçalhos e nas capas para preservar o espaço de leitura das orações. As capturas abaixo usam dados fictícios.

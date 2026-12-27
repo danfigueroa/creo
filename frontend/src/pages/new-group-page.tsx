@@ -1,3 +1,6 @@
+import { groupTone } from '@/components/group-mark'
+import { Landscape } from '@/components/landscape'
+import { SymbolIcon } from '@/components/symbol'
 import { FormEvent, useMemo, useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
@@ -18,7 +21,6 @@ const NAME_MIN = 3
 const NAME_MAX = 80
 const DESCRIPTION_MAX = 500
 
-const POLICY_MARKS: Record<JoinPolicy, string> = { OPEN: 'AB', REQUEST: 'SO', INVITE_ONLY: 'CV' }
 const POLICY_ORDER: JoinPolicy[] = ['OPEN', 'REQUEST', 'INVITE_ONLY']
 
 export function NewGroupPage() {
@@ -26,7 +28,6 @@ export function NewGroupPage() {
   const navigate = useNavigate()
   const policyOptions = POLICY_ORDER.map((value) => ({
     value,
-    mark: POLICY_MARKS[value],
     label: t(`newGroup.policy.${value}.label`),
     description: t(`newGroup.policy.${value}.description`)
   }))
@@ -86,13 +87,19 @@ export function NewGroupPage() {
 
   return (
     <PageShell>
-      <main className="canvas">
+      <main className="canvas new-community">
         <div data-art="lago" className="feed__head">
           <div className="feed__eyebrow">{t('newGroup.eyebrow')}</div>
           <h1 className="feed__title">{t('newGroup.title')}</h1>
           <p className="feed__sub">{t('newGroup.sub')}</p>
         </div>
 
+        <aside className="group-preview">
+          <Landscape tone={groupTone(trimmedName)} />
+          <strong>{trimmedName || t('group.nameLabel')}</strong>
+          <span>{t(`group.policy.${joinPolicy}`)}</span>
+          <p>{description}</p>
+        </aside>
         <form onSubmit={onSubmit} className="form">
           <div className="field">
             <div className="field__row">
@@ -141,7 +148,7 @@ export function NewGroupPage() {
                   aria-pressed={joinPolicy === option.value}
                   className="choice"
                 >
-                  <span className="choice__mark">{option.mark}</span>
+                  <span className="choice__mark"><SymbolIcon name={option.value} /></span>
                   <span className="choice__title">{option.label}</span>
                   <span className="choice__desc">{option.description}</span>
                 </button>

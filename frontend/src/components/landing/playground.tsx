@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, m } from 'motion/react'
@@ -62,7 +63,7 @@ export function Playground({
                 <button key={o.value} type="button" aria-pressed={on} className={on ? 'is-on' : ''} onClick={() => pick(o.value)}>
                   {on && <m.span layoutId="lp-seg-ink" className="lp-seg__ink" transition={{ duration: 0.3, ease }} />}
                   <span className="lp-seg__label">
-                    {o.emoji} {o.label}
+                    <SymbolIcon name={o.value} /> {o.label}
                   </span>
                 </button>
               )

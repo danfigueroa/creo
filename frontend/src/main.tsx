@@ -6,10 +6,10 @@ import { router } from '@/app/router'
 import { AppProviders } from '@/app/providers'
 import { anonymizeAnalyticsEvent } from '@/lib/analytics'
 import '@fontsource-variable/fraunces'
-import '@fontsource-variable/fraunces/wght-italic.css'
 import '@fontsource-variable/dm-sans'
 import './index.css'
-import './aurora.css'
+import './social.css'
+import './publish.css'
 
 // Drop any leftover theme persistence so the editorial light theme always wins.
 window.localStorage.removeItem('pv-theme')

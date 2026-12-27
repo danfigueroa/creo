@@ -11,10 +11,10 @@ export type BackendLanguage = 'PT_BR' | 'EN' | 'ES'
 
 export const LANGUAGE_STORAGE_KEY = 'creo-lang'
 
-export const LANGUAGES: Array<{ code: LanguageCode; label: string; nativeLabel: string; flag: string }> = [
-  { code: 'pt-BR', label: 'Português', nativeLabel: 'Português (Brasil)', flag: '🇧🇷' },
-  { code: 'en', label: 'English', nativeLabel: 'English', flag: '🇺🇸' },
-  { code: 'es', label: 'Español', nativeLabel: 'Español', flag: '🇪🇸' }
+export const LANGUAGES: Array<{ code: LanguageCode; label: string; nativeLabel: string }> = [
+  { code: 'pt-BR', label: 'Português', nativeLabel: 'Português (Brasil)' },
+  { code: 'en', label: 'English', nativeLabel: 'English' },
+  { code: 'es', label: 'Español', nativeLabel: 'Español' }
 ]
 
 const BACKEND_TO_CODE: Record<BackendLanguage, LanguageCode> = {

@@ -1,4 +1,14 @@
 {
+  "ui": {
+    "show": "Show password",
+    "hide": "Hide password",
+    "skip": "Skip to content",
+    "headline": "No one has to pray alone.",
+    "groups": "Search my groups…",
+    "all": "All",
+    "unread": "Unread",
+    "edit": "Write"
+  },
   "avatar": {
     "viewProfileOf": "View {{name}}'s profile"
   },
@@ -702,11 +712,11 @@
     "intro": "Write from the heart. Your community will read and pray with you.",
     "titleLabel": "Title",
     "titleHint": "short summary",
-    "titlePlaceholder": "E.g.: For my father's treatment",
+    "titlePlaceholder": "What would you like prayer for?",
     "titleHelp": "A short phrase identifying the request. Shown at the top of the card.",
     "bodyLabel": "Request",
     "bodyHint": "tell it in your words",
-    "bodyPlaceholder": "Share the context, how you're feeling and how the community can intercede for you.",
+    "bodyPlaceholder": "Share your request…",
     "bodyHelp": "At least {{min}} characters. Go into as much detail as you're comfortable with.",
     "categoryLabel": "Category",
     "categoryHelp": "Helps other people filter requests on the feed.",
@@ -716,7 +726,7 @@
     "groupsCount": "{{selected}} of {{total}}",
     "loadingGroups": "Loading your groups…",
     "noGroups": "You're not part of any groups yet. Create or join a group, or pick another visibility above.",
-    "anonymousLabel": "Post anonymously",
+    "anonymousLabel": "Anonymous",
     "anonymousHelp": "Your name and photo won't appear on the card. Moderators can still identify you for safety.",
     "footPublic": "Public requests go through moderation before appearing on the feed.",
     "footPrivate": "Only you will see this request.",

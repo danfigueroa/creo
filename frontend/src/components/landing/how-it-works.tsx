@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, m, useReducedMotion, useScroll, useSpring } from 'motion/react'
@@ -109,7 +110,7 @@ function TraditionMock() {
       <div className="lp-mock__trads">
         {options.map((o, i) => (
           <div key={o.value} className={`opt ${picked === i ? 'is-on' : ''}`}>
-            <span className="opt__mark">{o.emoji}</span>
+            <span className="opt__mark"><SymbolIcon name={o.value} /></span>
             <span className="min-w-0">
               <span className="opt__label">{o.label}</span>
               <span className="opt__desc">{o.description}</span>
@@ -219,7 +220,7 @@ function PrayedMock() {
           >
             <Avatar user={p} size="xs" />
             <span className="lp-mock__person">{p.displayName}</span>
-            <span className="lp-mock__action">{actions[i % actions.length].emoji} {actions[i % actions.length].label}</span>
+            <span className="lp-mock__action"><SymbolIcon name={actions[i % actions.length].type} /> {actions[i % actions.length].label}</span>
           </m.li>
         ))}
       </ul>

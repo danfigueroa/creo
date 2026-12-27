@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -96,7 +97,8 @@ export function VerseSharePage() {
 
   return (
     <PageShell>
-      <main className="detail">
+      <main className="detail reading">
+        <Link className="detail__back" to="/feed"><SymbolIcon name="back" size={18} />{t('nav.mural')}</Link>
         {shareQuery.isLoading && <span className="pv-shimmer block h-24 w-full rounded" />}
         {shareQuery.isError && <p className="pv-muted">{t('verse.notFound')}</p>}
 
@@ -136,6 +138,7 @@ export function VerseSharePage() {
             </header>
 
             <blockquote className="verse">
+              <SymbolIcon name="EVANGELICAL" size={36} />
               {share.verse.text ? (
                 <p className="verse__text">{share.verse.text}</p>
               ) : (
@@ -163,8 +166,8 @@ export function VerseSharePage() {
                   disabled={prayMutation.isPending}
                   onClick={() => prayMutation.mutate(action.type)}
                 >
-                  <span className="rx__emoji" aria-hidden>
-                    {action.emoji}
+                  <span className="rx__symbol" aria-hidden>
+                    <SymbolIcon name={action.type} />
                   </span>
                   <span className="rx__label">{action.label}</span>
                   {(share.prayerTypeCounts?.[action.type] ?? 0) > 0 && (

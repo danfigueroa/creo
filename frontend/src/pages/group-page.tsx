@@ -1,3 +1,5 @@
+import { Landscape } from '@/components/landscape'
+import { SymbolIcon } from '@/components/symbol'
 import { ChangeEvent, FormEvent, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -77,7 +79,6 @@ const policyLabel = (policy: JoinPolicy): string => i18n.t(`group.policy.${polic
 const ROLE_RANK: Record<Role, number> = { ADMIN: 3, MODERATOR: 2, MEMBER: 1 }
 
 // Mesmas marcas e ordem do formulário de criação (new-group-page).
-const POLICY_MARKS: Record<JoinPolicy, string> = { OPEN: 'AB', REQUEST: 'SO', INVITE_ONLY: 'CV' }
 const POLICY_ORDER: JoinPolicy[] = ['OPEN', 'REQUEST', 'INVITE_ONLY']
 
 type Tab = 'mural' | 'members' | 'requests' | 'settings'
@@ -129,7 +130,7 @@ export function GroupPage() {
 
   return (
     <PageShell>
-      <main className="canvas">
+      <main className="canvas group-space">
         <GroupHeader details={details} loading={detailsQuery.isLoading} />
 
         <div className="tabs tabs--group" role="tablist" aria-label={t('group.tabsAria')}>
@@ -221,8 +222,8 @@ function GroupHeader({ details, loading }: { details?: GroupDetails; loading: bo
     <header className="ghead">
       <div
         className="ghead__cover"
-        data-art={tone < 120 ? 'caminho' : tone < 240 ? 'lago' : 'paz'}
       >
+        {!details.imageUrl && <Landscape tone={tone} />}
         {details.imageUrl && <img src={details.imageUrl} alt="" referrerPolicy="no-referrer" />}
       </div>
       <div className="ghead__row">
@@ -764,7 +765,7 @@ function SettingsTab({ details }: { details: GroupDetails }) {
               aria-pressed={joinPolicy === value}
               className="choice"
             >
-              <span className="choice__mark">{POLICY_MARKS[value]}</span>
+              <span className="choice__mark"><SymbolIcon name={value} /></span>
               <span className="choice__title">{t(`newGroup.policy.${value}.label`)}</span>
               <span className="choice__desc">{t(`newGroup.policy.${value}.description`)}</span>
             </button>

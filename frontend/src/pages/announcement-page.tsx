@@ -66,6 +66,7 @@ export function AnnouncementPage({ mode }: { mode: 'create' | 'edit' }) {
   const queryClient = useQueryClient()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
+  const [previewOpen, setPreviewOpen] = useState(false)
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
   const [dateStr, setDateStr] = useState('')
@@ -245,7 +246,11 @@ export function AnnouncementPage({ mode }: { mode: 'create' | 'edit' }) {
           </p>
         </div>
 
-        <div className="split">
+        <div className="filters announce-switch">
+          <button aria-pressed={!previewOpen} onClick={() => setPreviewOpen(false)}>{t('ui.edit')}</button>
+          <button aria-pressed={previewOpen} onClick={() => setPreviewOpen(true)}>{t('announce.preview')}</button>
+        </div>
+        <div className="split" data-preview={previewOpen}>
           <form onSubmit={onSubmit} className="form">
             <section className="form-section">
               <h2 className="form-section__h">{t('announce.aboutEvent')}</h2>

@@ -1,17 +1,22 @@
 <!doctype html>
-<!-- Abrir com Chromium em 1200 × 630 após npm ci e capturar em public/og.png. -->
+<!-- Com Vite em execução, abrir /scripts/og-image.html em 1200 × 630 e capturar em public/og.png. -->
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Creo</title>
 <style>
-  @font-face { font-family: Fraunces; src: url(../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2); font-weight: 100 900; }
-  @font-face { font-family: Fraunces; src: url(../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2); font-style: italic; font-weight: 100 900; }
-  body { margin: 0; padding: 84px 72px; color: #352339; background: linear-gradient(90deg,#fff7eade,transparent 72%), url(../public/aurora.webp) center / 100% 100% no-repeat; height: 630px; box-sizing: border-box; font: 600 44px Fraunces; }
+  body { margin: 0; padding: 58px; color: #101d35; height: 630px; box-sizing: border-box; font: 820 48px "DM Sans Variable"; letter-spacing: -.055em; display:grid; grid-template-columns: 1fr 1fr; align-items:center; }
   img { vertical-align: middle; margin-right: 12px; }
-  h1 { margin: 64px 0 0; font: 500 84px/1.05 Fraunces; letter-spacing: -.05em; }
-  em { color: #aa4425; }
+  h1 { margin: 44px 0; font: 820 82px/.99 "DM Sans Variable"; letter-spacing: -.07em; text-wrap: balance; }
 </style>
-<body><img width="58" src="../public/creo-app-icon.svg" alt="">Creo
-<h1>Ninguém precisa<br>rezar <em>sozinho.</em></h1>
+<body>
+<div><img width="58" height="58" src="/creo-app-icon.svg" alt="">Creo<h1>Ninguém precisa rezar sozinho.</h1></div>
+<div id="art"></div>
+<script type="module">
+  import '@fontsource-variable/dm-sans'
+  import { createElement } from 'react'
+  import { createRoot } from 'react-dom/client'
+  import { Flight } from '../src/components/flight.tsx'
+  createRoot(document.querySelector('#art')).render(createElement(Flight))
+</script>
 </body>
 </html>

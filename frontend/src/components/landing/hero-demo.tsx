@@ -53,6 +53,7 @@ export function HeroDemo({ tradition }: { tradition: Tradition }) {
     let tick = 0
     const timer = window.setInterval(() => {
       tick++
+      if (tick >= 2) window.clearInterval(timer)
       const i = pickAction()
       setCounts((c) => c.map((v, k) => (k === i ? v + 1 : v)))
       setPops((p) => p.map((v, k) => (k === i ? tick : v)))

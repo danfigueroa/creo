@@ -42,9 +42,6 @@ type Suggestion = {
   sharedGroups: number
 }
 
-// Abaixo disso a grade inteira cabe na tela e o filtro só ocupa espaço.
-const FILTER_MIN_FRIENDS = 6
-
 function matches(friend: Friend, term: string): boolean {
   const needle = term.trim().replace(/^@+/, '').toLowerCase()
   if (!needle) return true
@@ -110,6 +107,7 @@ export function FriendsPage() {
     if (ok) removeFriend.mutate(friend.userId)
   }
 
+  const [discover, setDiscover] = useState(false)
   const friends = friendsQuery.data ?? []
   const requests = requestsQuery.data ?? []
   const suggestions = suggestionsQuery.data ?? []
@@ -150,23 +148,29 @@ export function FriendsPage() {
           )}
         </AnimatePresence>
 
-        <section aria-labelledby="friends-list-h">
+        {suggestions.length > 0 && friends.length > 0 && (
+          <div className="filters">
+            <button aria-pressed={!discover} onClick={() => setDiscover(false)}>{t('friends.myFriends')} · {friends.length}</button>
+            <button aria-pressed={discover} onClick={() => setDiscover(true)}>{t('friends.suggestTitle')}</button>
+          </div>
+        )}
+        <section hidden={discover && suggestions.length > 0 && friends.length > 0} aria-labelledby="friends-list-h">
           <div className="canvas__bar">
             <h2 id="friends-list-h" className="canvas__h">
               {t('friends.myFriends')}
               {friends.length > 0 && <span className="canvas__count">{friends.length}</span>}
             </h2>
-            {friends.length >= FILTER_MIN_FRIENDS && (
+            {friends.length > 0 && (
               <label className="canvas__filter">
                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden>
                   <circle cx="6" cy="6" r="4.2" stroke="currentColor" strokeWidth="1.3" />
                   <line x1="9.2" y1="9.2" x2="12" y2="12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
                 </svg>
                 <input
+                  aria-label={t('friends.filterPlaceholder')}
                   value={filter}
                   onChange={(e) => setFilter(e.target.value)}
                   placeholder={t('friends.filterPlaceholder')}
-                  aria-label={t('friends.filterPlaceholder')}
                 />
               </label>
             )}
@@ -218,7 +222,7 @@ export function FriendsPage() {
           )}
         </section>
 
-        {suggestions.length > 0 && (
+        {suggestions.length > 0 && (discover || !friends.length) && (
           <section className="people__suggest" aria-labelledby="friends-suggest-h">
             <h2 id="friends-suggest-h" className="canvas__h">{t('friends.suggestTitle')}</h2>
             <ul className="suggest-row">

@@ -1,3 +1,4 @@
+import { Flight } from '@/components/flight'
 import { useCallback, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -61,15 +62,8 @@ export function LandingPage() {
 
       <main>
         <section className="lp-hero" aria-label={t('landing.heroAria')}>
-          <div className="sunlight" aria-hidden />
           <m.div className="lp-hero__copy" variants={heroStagger} initial="hidden" animate="show">
-            <m.p className="lp-pill" variants={fadeUp}>
-              <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" aria-hidden>
-                <path d="M2 15h22M6 18h14M7 15a6 6 0 0 1 12 0M13 2v3M5 5l2 2m14-2-2 2M2 10l2 1m20-1-2 1"/>
-              </svg>
-              {t('landing.heroEyebrow')}
-            </m.p>
-            <m.h1 className="lp-hero__title" variants={fadeUp} dangerouslySetInnerHTML={{ __html: t('landing.title') }} />
+            <m.h1 className="lp-hero__title" variants={fadeUp}>{t('ui.headline')}</m.h1>
             <m.p className="lp-hero__lede" variants={fadeUp}>
               {t('landing.lede')}
             </m.p>
@@ -82,6 +76,7 @@ export function LandingPage() {
               </button>
             </m.div>
           </m.div>
+          <Flight />
         </section>
         <ul className="lp-trust">
           {(['trustFree', 'trustPrivate', 'trustTraditions', 'trustLangs'] as const).map((k) => (

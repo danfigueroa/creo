@@ -1,3 +1,5 @@
+import { PasswordField } from '@/components/password-field'
+import { Flight } from '@/components/flight'
 import { FormEvent, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -106,7 +108,9 @@ export function AuthResetPage() {
   }
 
   return (
-    <div className="auth-solo">
+    <main className="access">
+      <div className="access__art"><Flight /><p>{t('ui.headline')}</p></div>
+      <div className="auth-solo">
       <div className="auth-solo__top">
         <Link to="/" className="welcome__brand" aria-label={t('shell.brandAria')}>
           <img src="/creo-app-icon.svg" alt="" aria-hidden className="brand-mark" />
@@ -137,10 +141,8 @@ export function AuthResetPage() {
 
         {(status === 'ready' || status === 'saving' || status === 'done') && (
           <form onSubmit={onSubmit} className="welcome__form">
-            <label className="welcome__field">
-              <span className="welcome__label">{t('reset.newPassword')}</span>
-              <input
-                type="password"
+            <PasswordField
+                label={t('reset.newPassword')} name="password"
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -148,18 +150,14 @@ export function AuthResetPage() {
                 minLength={PASSWORD_MIN}
                 disabled={status !== 'ready'}
               />
-            </label>
-            <label className="welcome__field">
-              <span className="welcome__label">{t('reset.confirmPassword')}</span>
-              <input
-                type="password"
+            <PasswordField
+                label={t('reset.confirmPassword')} name="confirmPassword"
                 autoComplete="new-password"
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="••••••••"
                 disabled={status !== 'ready'}
               />
-            </label>
 
             <button type="submit" className="btn btn--primary welcome__cta" disabled={status !== 'ready'}>
               {status === 'saving' ? t('common.saving') : status === 'done' ? t('reset.done') : t('reset.savePassword')}
@@ -170,6 +168,7 @@ export function AuthResetPage() {
           </form>
         )}
       </section>
-    </div>
+      </div>
+    </main>
   )
 }

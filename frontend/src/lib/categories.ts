@@ -4,18 +4,8 @@ export type PrayerCategory = 'HEALTH' | 'FAMILY' | 'WORK' | 'GRIEF' | 'THANKSGIV
 
 export type PrayerCategoryOption = {
   value: PrayerCategory
-  emoji: string
   label: string
   hint: string
-}
-
-const CATEGORY_EMOJI: Record<PrayerCategory, string> = {
-  HEALTH: '🩺',
-  FAMILY: '👨‍👩‍👧',
-  WORK: '💼',
-  GRIEF: '🕯️',
-  THANKSGIVING: '🙏',
-  OTHER: '✨'
 }
 
 const CATEGORY_ORDER: PrayerCategory[] = ['HEALTH', 'FAMILY', 'WORK', 'GRIEF', 'THANKSGIVING', 'OTHER']
@@ -25,19 +15,14 @@ const CATEGORY_ORDER: PrayerCategory[] = ['HEALTH', 'FAMILY', 'WORK', 'GRIEF', '
 export function prayerCategoryOptions(): PrayerCategoryOption[] {
   return CATEGORY_ORDER.map((value) => ({
     value,
-    emoji: CATEGORY_EMOJI[value],
     label: i18n.t(`categories.${value}.label`),
     hint: i18n.t(`categories.${value}.hint`)
   }))
 }
 
 export function categoryLabel(value: string): string {
-  if ((value as PrayerCategory) in CATEGORY_EMOJI) {
+  if (CATEGORY_ORDER.includes(value as PrayerCategory)) {
     return i18n.t(`categories.${value}.label`)
   }
   return value
-}
-
-export function categoryEmoji(value: string): string {
-  return CATEGORY_EMOJI[value as PrayerCategory] ?? '✨'
 }

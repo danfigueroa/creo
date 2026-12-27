@@ -1,3 +1,5 @@
+import { Landscape } from '@/components/landscape'
+import { SymbolIcon } from '@/components/symbol'
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -216,8 +218,8 @@ export function ProfilePage() {
   return (
     <PageShell>
       <main className="profile">
-        <div className="profile__cover" />
         <div className="profile__head">
+          <div className="profile-sky"><Landscape tone={175} /></div>
           <Avatar user={previewUser} size="xl" />
           <div className="profile__idblock">
             {loading ? (
@@ -231,7 +233,7 @@ export function ProfilePage() {
                 <div className="profile__meta">
                   <span>@{username || profile.data?.username || 'username'}</span>
                 </div>
-                {profile.data?.bio && <p className="profile__bio">"{profile.data.bio}"</p>}
+                {profile.data?.bio && <p className="profile__bio">{profile.data.bio}</p>}
                 {/* Estado atual de tradição e idioma direto no header — antes só
                     dava para descobrir rolando até o fim da página. */}
                 <div className="profile__chips">
@@ -242,7 +244,7 @@ export function ProfilePage() {
                       onClick={() => goTo('prefs')}
                       aria-label={t('profile.changeTradition')}
                     >
-                      <span aria-hidden>{profile.data.tradition === 'EVANGELICAL' ? '🕊️' : '📿'}</span>
+                      <span aria-hidden><SymbolIcon name={profile.data.tradition} /></span>
                       {traditionLabel(profile.data.tradition)}
                     </button>
                   )}
@@ -252,7 +254,7 @@ export function ProfilePage() {
                     onClick={() => goTo('prefs')}
                     aria-label={t('profile.changeLanguage')}
                   >
-                    <span aria-hidden>{activeLanguage.flag}</span>
+                    <span aria-hidden><SymbolIcon name="PUBLIC" /></span>
                     {activeLanguage.nativeLabel}
                   </button>
                 </div>
@@ -474,7 +476,7 @@ function PreferencesSection({ tradition }: { tradition?: Tradition }) {
                 onClick={() => traditionMutation.mutate(option.value)}
                 className={`opt ${active ? 'is-on' : ''}`}
               >
-                <span className="opt__mark" aria-hidden>{option.emoji}</span>
+                <span className="opt__mark" aria-hidden><SymbolIcon name={option.value} /></span>
                 <span className="min-w-0">
                   <span className="opt__label">{option.label}</span>
                   <span className="opt__desc">{option.description}</span>
@@ -503,7 +505,7 @@ function PreferencesSection({ tradition }: { tradition?: Tradition }) {
                 onClick={() => changeLanguage(lang.code)}
                 className={`opt ${active ? 'is-on' : ''}`}
               >
-                <span className="opt__mark" aria-hidden>{lang.flag}</span>
+                <span className="opt__mark" aria-hidden><SymbolIcon name="PUBLIC" /></span>
                 <span className="min-w-0">
                   <span className="opt__label">{lang.nativeLabel}</span>
                 </span>

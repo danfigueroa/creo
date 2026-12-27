@@ -121,9 +121,9 @@ only when it changed.
 
 ## Authentication screens
 
-The landing page holds the whole auth flow in `<AuthDialog>` (right-side
-drawer, full screen ≤ 640 px) with `<AuthCard>`: password login, magic link,
-signup, resend confirmation, captcha. `/?auth=entrar|criar` opens the drawer
+The landing page holds the whole auth flow in `<AuthDialog>` (centered panel on desktop,
+bottom sheet on mobile) with `<AuthCard>`: password login, magic link,
+signup, resend confirmation, captcha. `/?auth=entrar|criar` opens the panel
 directly. The tradition picked in the landing playground pre-selects signup
 (only if the visitor actually clicked one).
 
@@ -146,10 +146,9 @@ directly. The tradition picked in the landing playground pre-selects signup
 
 ## Design system
 
-[Aurora](./aurora/README.md) uses warm porcelain (#FCF9F6), plum ink
-(#352339), terracotta highlights and illustrated landscapes. Fraunces and
-DM Sans are bundled locally with Fontsource. See `src/aurora.css` for
-component layouts, artwork, responsive behavior and interaction states.
+[Creo social](./social/README.md) uses white, dark ink, cobalt and yellow.
+DM Sans and Fraunces are bundled locally. See `src/social.css` and
+`src/publish.css` for responsive layout, interaction and motion.
 
 - **Tokens** on `:root` in `index.css`: surfaces (`--bg`, `--bg-soft`,
   `--card`, `--card-2`), ink scale (`--ink`, `--ink-2`, `--ink-3`, `--muted`,
@@ -157,7 +156,7 @@ component layouts, artwork, responsive behavior and interaction states.
   `--mono`), radii (`--r-1`…`--r-4`, `--r-pill`), shadows. Old names
   (`--primary`, `--panel`...) are aliases to the new values, so Tailwind
   utilities like `bg-primary` keep working.
-- **Classes**: `.feed` (720 px desktop content), `.tabs` + `.tab.is-on`, `.post*`,
+- **Classes**: `.feed` (central timeline), `.tabs` + `.tab.is-on`, `.post*`,
   `.rx*` (reaction pills with pop/burst animation), `.cat-pill`, `.btn*`,
   `.iconbtn`, `.pager*`, `.canvas` (non-feed pages; `.canvas--wide` 1040 px),
   `.form` / `.field*` / `.choice-grid`, `.plist` / `.prow` / `.friend-card`,
@@ -171,7 +170,7 @@ component layouts, artwork, responsive behavior and interaction states.
   or group name, so they are stable without stored colors.
 - Forms are vertical. Opaque `<select>`s are replaced by grids of radio cards
   (`aria-pressed`).
-- No emojis in narrative text; emojis are fine as UI icons.
+- No emojis in narrative text; use SymbolIcon for interface icons.
 
 ## Mobile (≤ 900 px)
 
@@ -198,13 +197,13 @@ depends on the sidebar must use 900 px.
   `duration`, `fadeUp`, `popIn`, `fade`, `revealUp`, `springSoft`,
   `stagger(i)`. Movement is restrained: 120–400 ms for interaction feedback. The opening light fades over six seconds.
 - Reduced motion: `<MotionConfig reducedMotion="user">` for JS, and a
-  `prefers-reduced-motion` block at the end of `index.css` plus overrides in `aurora.css` for CSS keyframes.
+  `prefers-reduced-motion` block at the end of `index.css` plus overrides in `social.css` and `publish.css` for CSS keyframes.
 - Patterns: lists with `MotionItem` + `useSettledKey`
   (`components/motion-list.tsx`) inside `<AnimatePresence mode="popLayout">`;
   numbers with `<CountUp>` (animates on change, never on mount); overlays with
   `<AnimatePresence>{open && <m.div ...>}` (do not go back to
   `if (!open) return null`, which kills the exit animation).
-- Reaction pop/burst and `.tabs__ink` stay in CSS on purpose.
+- Reaction pop/burst and tab styles stay in CSS on purpose.
 
 ## Internationalization
 
@@ -218,7 +217,7 @@ Portuguese is the primary language: copy is written there first.
 ## Landing page
 
 `pages/landing-page.tsx` + `components/landing/` shows the product with
-fictional data (`demo-data.ts`) and no API calls: sticky nav, hero with a live
+fictional data (`demo-data.ts`) and no API calls: sticky nav, illustrated hero and live
 mockup (`hero-demo.tsx`, paused off-screen and under reduced motion), "how it
 works" with a scroll-driven sticky mockup, reactions/tradition playground and
 privacy diagram, feature bento, FAQ and final CTA. The reaction pills use the

@@ -1,3 +1,5 @@
+import { PasswordField } from '@/components/password-field'
+import { Flight } from '@/components/flight'
 import { FormEvent, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -265,7 +267,9 @@ export function AuthPage() {
   }
 
   return (
-    <div className="auth-solo">
+    <main className="access">
+      <div className="access__art"><Flight /><p>{t('ui.headline')}</p></div>
+      <div className="auth-solo">
       <div className="auth-solo__top">
         <Link to="/" className="welcome__brand" aria-label={t('shell.brandAria')}>
           <img src="/creo-app-icon.svg" alt="" aria-hidden className="brand-mark" />
@@ -286,7 +290,7 @@ export function AuthPage() {
           <div className="welcome__form">
             <label className="welcome__field">
               <span className="welcome__label">{t('landing.email')}</span>
-              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('landing.emailPlaceholder')} type="email" autoComplete="email" />
+              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('landing.emailPlaceholder')} type="email" name="email" spellCheck={false} autoComplete="email" />
             </label>
             <TurnstileWidget captcha={captcha} />
             <button type="button" className="btn btn--primary welcome__cta" disabled={isLoading} onClick={onResetPassword}>
@@ -305,17 +309,15 @@ export function AuthPage() {
           <form onSubmit={onSubmit} className="welcome__form">
             <label className="welcome__field">
               <span className="welcome__label">{t('landing.email')}</span>
-              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('landing.emailPlaceholder')} type="email" autoComplete="email" />
+              <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('landing.emailPlaceholder')} type="email" name="email" spellCheck={false} autoComplete="email" />
             </label>
-            <label className="welcome__field">
-              <div className="welcome__label-row">
-                <span className="welcome__label">{t('landing.password')}</span>
-                <button className="welcome__link-quiet" onClick={() => setShowReset(true)} type="button">
+            <PasswordField
+                label={t('landing.password')} name="password"
+                recovery={<button className="welcome__link-quiet" onClick={() => setShowReset(true)} type="button">
                   {t('landing.forgotPassword')}
-                </button>
-              </div>
-              <input value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" type="password" autoComplete="current-password" />
-            </label>
+                </button>}
+                value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••"  autoComplete="current-password"
+              />
 
             <TurnstileWidget captcha={captcha} />
 
@@ -360,6 +362,7 @@ export function AuthPage() {
         <blockquote>{t('landing.quote')}</blockquote>
         <figcaption>{t('landing.quoteRef')}</figcaption>
       </figure>
-    </div>
+      </div>
+    </main>
   )
 }

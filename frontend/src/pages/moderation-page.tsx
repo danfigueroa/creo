@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -33,6 +34,7 @@ export function ModerationPage() {
   const queryClient = useQueryClient()
   const toast = useToast()
   const confirm = useConfirm()
+  const [groupFilter, setGroupFilter] = useState('')
   const [reasonDrafts, setReasonDrafts] = useState<Record<string, string>>({})
 
   const queue = useQuery({
@@ -43,6 +45,9 @@ export function ModerationPage() {
     }
   })
 
+  const groups = new Map(queue.data?.map(item => [item.groupId, item.groupName]))
+  const filter = groups.has(groupFilter) ? groupFilter : ''
+  const pending = (queue.data ?? []).filter(item => !filter || item.groupId === filter)
   const action = useMutation({
     mutationFn: async (vars: { requestId: string; action: ModerationAction; reason?: string }) => {
       await api.post(`/moderation/${vars.requestId}/${vars.action}`, { reason: vars.reason ?? '' })
@@ -100,14 +105,18 @@ export function ModerationPage() {
           <p className="feed__sub">{t('mod.sub')}</p>
         </div>
 
+        {groups.size > 0 && <div className="filters">
+          <button aria-pressed={!filter} onClick={() => setGroupFilter('')}>{t('nav.groups')} · {queue.data?.length}</button>
+          {[...groups].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => setGroupFilter(id)}>{name}</button>)}
+        </div>}
         <div className="posts">
           {queue.isLoading && [0, 1, 2].map((i) => <span key={i} className="pv-shimmer block h-40 rounded-2xl" />)}
           {!queue.isLoading && (queue.data ?? []).length === 0 && (
             <div className="canvas__empty">
-              <p className="canvas__empty-title">{t('mod.empty')}</p>
+              <SymbolIcon name="check" size={42} /><p className="canvas__empty-title">{t('mod.empty')}</p>
             </div>
           )}
-          {(queue.data ?? []).map((item) => {
+          {pending.map((item) => {
             const draft = reasonDrafts[item.id] ?? ''
             const busy = action.isPending && action.variables?.requestId === item.id
             return (

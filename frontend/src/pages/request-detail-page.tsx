@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -186,7 +187,8 @@ export function RequestDetailPage() {
       await requestQuery.refetch()
       await client.invalidateQueries({ queryKey: ['feed'] })
     },
-    onError: (err: any) => {
+    onError: (err: any, type) => {
+      setOptimisticActive(prev => ({ ...prev, [type]: !prev[type] }))
       setError(err?.response?.data?.error?.message || t('reqDetail.prayError'))
     }
   })
@@ -263,7 +265,7 @@ export function RequestDetailPage() {
     <PageShell>
       <main className="detail">
         <button type="button" className="detail__back" onClick={() => navigate(-1)}>
-          <span aria-hidden>←</span> {t('reqDetail.back')}
+          <SymbolIcon name="back" size={18} /> {t('reqDetail.back')}
         </button>
 
         {requestQuery.isLoading && (
@@ -342,7 +344,7 @@ export function RequestDetailPage() {
                     color: (CATEGORY_PALETTE[data.category] || CATEGORY_PALETTE.OTHER).fg
                   }}
                 >
-                  {categoryLabel(data.category)}
+                  <SymbolIcon name={data.category} size={15} />{categoryLabel(data.category)}
                 </span>
               </header>
 
@@ -350,7 +352,7 @@ export function RequestDetailPage() {
               <p className="detail__body">{data.body}</p>
 
               {total > 0 && (
-                <div className="detail__total">
+                <div className="detail__total"><SymbolIcon name="I_PRAYED" />
                   <CountUp value={total} className="detail__total-num" />
                   <span className="detail__total-label">{t('reqDetail.totalLabel')}</span>
                 </div>
@@ -364,6 +366,7 @@ export function RequestDetailPage() {
                     <button
                       key={action.type}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => handlePress(action)}
                       disabled={pray.isPending}
                       className={`rx ${active ? 'rx--on' : ''}`}
@@ -376,8 +379,8 @@ export function RequestDetailPage() {
                         } as Record<string, string>
                       }
                     >
-                      <span className="rx__emoji" aria-hidden>
-                        {action.emoji}
+                      <span className="rx__symbol" aria-hidden>
+                        <SymbolIcon name={action.type} />
                       </span>
                       <span className="rx__label">{action.label}</span>
                       {count > 0 && <span className="rx__count">{count}</span>}
@@ -553,8 +556,8 @@ export function RequestDetailPage() {
 
             {/* Compartilhar com */}
             {isOwner && (
-              <section className="detail__section">
-                <h2 className="detail__h2">{t('reqDetail.shareWith')}</h2>
+              <details className="detail__section">
+                <summary className="detail__h2">{t('reqDetail.shareWith')}</summary>
                 <div className="share">
                   {(groupsQuery.data ?? []).map((g) => {
                     const isShared = (data.groupIds ?? []).includes(g.id)
@@ -562,7 +565,7 @@ export function RequestDetailPage() {
                       <button
                         key={g.id}
                         type="button"
-                        className="share__chip"
+                        className="share__chip" aria-pressed={isShared}
                         style={isShared ? { borderColor: 'var(--ink)', color: 'var(--ink)' } : undefined}
                         disabled={toggleGroup.isPending}
                         onClick={() => {
@@ -584,7 +587,7 @@ export function RequestDetailPage() {
                     </span>
                   )}
                 </div>
-              </section>
+              </details>
             )}
 
             {/* Marcar como atendido — graça alcançada */}

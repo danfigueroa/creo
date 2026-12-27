@@ -1,3 +1,5 @@
+import { PasswordField } from '@/components/password-field'
+import { SymbolIcon } from '@/components/symbol'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -309,7 +311,7 @@ export function AuthCard({
             <label className="welcome__field">
               <span className="welcome__label">{t('landing.email')}</span>
               <input
-                type="email"
+                type="email" name="email" spellCheck={false} autoComplete="email"
                 placeholder={t('landing.emailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -317,21 +319,16 @@ export function AuthCard({
               />
             </label>
 
-            <label className="welcome__field">
-              <div className="welcome__label-row">
-                <span className="welcome__label">{t('landing.password')}</span>
-                <Link className="welcome__link-quiet" to="/auth?reset=1">
+            <PasswordField
+                label={t('landing.password')} name="password" autoComplete="current-password"
+                recovery={<Link className="welcome__link-quiet" to="/auth?reset=1">
                   {t('landing.forgotPassword')}
-                </Link>
-              </div>
-              <input
-                type="password"
+                </Link>}
                 placeholder="••••••••"
                 value={pass}
                 onChange={(e) => setPass(e.target.value)}
                 required
               />
-            </label>
 
             <TurnstileWidget captcha={captcha} />
 
@@ -451,11 +448,11 @@ export function AuthCard({
             {t('landing.signUpSub')}
           </p>
 
-          <form className="welcome__form" onSubmit={onSignUp}>
+          <form className="welcome__form signup" onSubmit={onSignUp}>
             <label className="welcome__field">
               <span className="welcome__label">{t('landing.name')}</span>
               <input
-                type="text"
+                type="text" name="name" autoComplete="name"
                 placeholder={t('landing.namePlaceholder')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -474,7 +471,7 @@ export function AuthCard({
                 </span>
               </div>
               <input
-                type="text"
+                type="text" autoComplete="username" name="username" autoCapitalize="none" spellCheck={false}
                 placeholder={t('landing.usernamePlaceholder')}
                 value={username}
                 onChange={(e) => setUsername(e.target.value.replace(/^@+/, '').replace(/\s/g, '').toLowerCase())}
@@ -486,7 +483,7 @@ export function AuthCard({
             <label className="welcome__field">
               <span className="welcome__label">{t('landing.email')}</span>
               <input
-                type="email"
+                type="email" name="email" spellCheck={false} autoComplete="email"
                 placeholder={t('landing.emailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -494,10 +491,9 @@ export function AuthCard({
               />
             </label>
 
-            <label className="welcome__field">
-              <span className="welcome__label">{t('landing.password')}</span>
-              <input
-                type="password"
+            <PasswordField
+                label={t('landing.password')} name="password"
+                help={t('landing.passwordMin', { min: PASSWORD_MIN })}
                 placeholder={t('landing.passwordPlaceholder')}
                 value={pass}
                 onChange={(e) => setPass(e.target.value)}
@@ -505,8 +501,6 @@ export function AuthCard({
                 minLength={PASSWORD_MIN}
                 required
               />
-              <span className="welcome__hint">{t('landing.passwordMin', { min: PASSWORD_MIN })}</span>
-            </label>
 
             <div className="welcome__field">
               <span className="welcome__label">{t('landing.tradition')}</span>
@@ -521,7 +515,7 @@ export function AuthCard({
                       aria-pressed={active}
                       className={`opt ${active ? 'is-on' : ''}`}
                     >
-                      <span className="opt__mark" aria-hidden>{option.emoji}</span>
+                      <span className="opt__mark" aria-hidden><SymbolIcon name={option.value} /></span>
                       <span className="min-w-0">
                         <span className="opt__label">{option.label}</span>
                         <span className="opt__desc">{option.description}</span>

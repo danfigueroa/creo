@@ -1,8 +1,11 @@
+import { Landscape } from '@/components/landscape'
+import { SymbolIcon } from '@/components/symbol'
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { PageShell } from '@/components/page-shell'
-import { GroupMark } from '@/components/group-mark'
+import { GroupMark, groupTone } from '@/components/group-mark'
 import { api } from '@/lib/api'
 import { MotionItem } from '@/components/motion-list'
 
@@ -26,7 +29,9 @@ export function GroupsPage() {
     }
   })
 
-  const items = groupsQuery.data ?? []
+  const [filter, setFilter] = useState('')
+  const all = groupsQuery.data ?? []
+  const items = all.filter(group => group.name.toLocaleLowerCase().includes(filter.trim().toLocaleLowerCase()))
   const isLoading = groupsQuery.isLoading
   const isError = groupsQuery.isError
 
@@ -44,6 +49,14 @@ export function GroupsPage() {
           </Link>
         </div>
 
+        {all.length > 0 && (
+          <label className="directory-search">
+            <SymbolIcon name="search" />
+            <input type="search" value={filter} onChange={event => setFilter(event.target.value)}
+              aria-label={t('ui.groups')} placeholder={t('ui.groups')} />
+          </label>
+        )}
+        {all.length > 0 && !items.length && <p role="status">{t('shell.noGroupsFound')}</p>}
         {isError && (
           <p role="alert" className="canvas__alert">
             {t('groups.loadError')}
@@ -64,7 +77,7 @@ export function GroupsPage() {
           </div>
         )}
 
-        {!isLoading && !isError && items.length === 0 && (
+        {!isLoading && !isError && all.length === 0 && (
           <div className="canvas__empty">
             <p className="canvas__empty-title">{t('groups.emptyTitle')}</p>
             <p className="canvas__empty-sub">{t('groups.emptySub')}</p>
@@ -79,6 +92,7 @@ export function GroupsPage() {
             {items.map((group, index) => (
               <MotionItem key={group.id} index={index}>
                 <Link to={`/groups/${group.id}`} className="group-card">
+                  <div className="group-cover"><Landscape tone={groupTone(group.name)} /></div>
                   <GroupMark name={group.name} imageUrl={group.imageUrl} size={48} />
                   <div className="group-card__body">
                     <div className="group-card__head">

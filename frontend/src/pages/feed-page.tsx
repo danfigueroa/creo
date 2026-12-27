@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
@@ -250,32 +251,8 @@ export function FeedPage() {
   return (
     <PageShell>
       <main className="feed">
-        <div data-art="paz" className="feed__head">
-          <div className="feed__eyebrow">{t('feed.eyebrow')}</div>
-          <h1 className="feed__title">{t('feed.title')}</h1>
-          <p className="feed__sub">
-            {t('feed.sub')}
-          </p>
-        </div>
-
+        <h1 className="feed__title">{t('nav.mural')}</h1>
         <FriendRequestBanner />
-
-        <div className="tabs" role="tablist" aria-label={t('feed.scopeAria')}>
-          {tabs.map((tab) => (
-            <button
-              key={tab.scope}
-              role="tab"
-              type="button"
-              aria-selected={tab.scope === scope}
-              className={`tab ${tab.scope === scope ? 'is-on' : ''}`}
-              onClick={() => changeScope(tab.scope)}
-              onMouseEnter={() => prefetchScope(tab.scope)}
-              onFocus={() => prefetchScope(tab.scope)}
-            >
-              {t(tab.labelKey)}
-            </button>
-          ))}
-        </div>
 
         {/* No mobile a sidebar some, então o versículo do dia entra aqui. */}
         {profileQuery.data?.id && (
@@ -304,16 +281,26 @@ export function FeedPage() {
                 <span className="composer__placeholder">{t('feed.composerPlaceholder')}</span>
               </div>
             </div>
-            <div className="composer__foot">
-              <div className="composer__cats">
-                <span className="composer__hint">{t('feed.composerHint')}</span>
-              </div>
-              <div className="composer__actions">
-                <span className="btn btn--primary">{t('feed.composerPost')}</span>
-              </div>
-            </div>
+            <SymbolIcon name="edit" />
           </button>
         )}
+
+        <div className="tabs" role="tablist" aria-label={t('feed.scopeAria')}>
+          {tabs.map((tab) => (
+            <button
+              key={tab.scope}
+              role="tab"
+              type="button"
+              aria-selected={tab.scope === scope}
+              className={`tab ${tab.scope === scope ? 'is-on' : ''}`}
+              onClick={() => changeScope(tab.scope)}
+              onMouseEnter={() => prefetchScope(tab.scope)}
+              onFocus={() => prefetchScope(tab.scope)}
+            >
+              {t(tab.labelKey)}
+            </button>
+          ))}
+        </div>
 
         <AnimatePresence mode="wait" initial={false}>
           {showSkeleton ? (

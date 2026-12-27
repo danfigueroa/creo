@@ -5,7 +5,6 @@ export type Tradition = 'CATHOLIC' | 'EVANGELICAL'
 
 export type PrayerAction = {
   type: string
-  emoji: string
   label: string
   glyph: GlyphKind
   bg: string
@@ -17,7 +16,6 @@ export type PrayerAction = {
 const catholicActions: PrayerAction[] = [
   {
     type: 'HAIL_MARY',
-    emoji: '🙏',
     label: 'Ave Maria',
     glyph: 'rose',
     bg: 'oklch(0.94 0.03 25)',
@@ -27,7 +25,6 @@ const catholicActions: PrayerAction[] = [
   },
   {
     type: 'OUR_FATHER',
-    emoji: '✝️',
     label: 'Pai Nosso',
     glyph: 'sun',
     bg: 'oklch(0.94 0.03 75)',
@@ -37,7 +34,6 @@ const catholicActions: PrayerAction[] = [
   },
   {
     type: 'GLORY_BE',
-    emoji: '✨',
     label: 'Glória',
     glyph: 'diamond',
     bg: 'oklch(0.95 0.04 95)',
@@ -47,7 +43,6 @@ const catholicActions: PrayerAction[] = [
   },
   {
     type: 'ROSARY_DECADE',
-    emoji: '📿',
     label: 'Terço',
     glyph: 'beads',
     bg: 'oklch(0.94 0.03 145)',
@@ -57,7 +52,6 @@ const catholicActions: PrayerAction[] = [
   },
   {
     type: 'ROSARY_FULL',
-    emoji: '🕊️',
     label: 'Rosário',
     glyph: 'ring',
     bg: 'oklch(0.94 0.03 340)',
@@ -70,7 +64,6 @@ const catholicActions: PrayerAction[] = [
 const evangelicalActions: PrayerAction[] = [
   {
     type: 'I_PRAYED',
-    emoji: '🙏',
     label: 'Orei',
     glyph: 'rose',
     bg: 'oklch(0.94 0.03 25)',
@@ -80,7 +73,6 @@ const evangelicalActions: PrayerAction[] = [
   },
   {
     type: 'INTERCESSION',
-    emoji: '🤲',
     label: 'Intercedi',
     glyph: 'sun',
     bg: 'oklch(0.94 0.03 220)',
@@ -90,7 +82,6 @@ const evangelicalActions: PrayerAction[] = [
   },
   {
     type: 'GRATITUDE',
-    emoji: '🙌',
     label: 'Gratidão',
     glyph: 'diamond',
     bg: 'oklch(0.95 0.04 60)',
@@ -100,7 +91,6 @@ const evangelicalActions: PrayerAction[] = [
   },
   {
     type: 'FASTING',
-    emoji: '🌾',
     label: 'Jejum',
     glyph: 'beads',
     bg: 'oklch(0.94 0.03 145)',
@@ -110,7 +100,6 @@ const evangelicalActions: PrayerAction[] = [
   },
   {
     type: 'CRYING_OUT',
-    emoji: '🔥',
     label: 'Clamor',
     glyph: 'ring',
     bg: 'oklch(0.94 0.03 340)',
@@ -120,7 +109,6 @@ const evangelicalActions: PrayerAction[] = [
   },
   {
     type: 'PURPOSE',
-    emoji: '🤝',
     label: 'Propósito',
     glyph: 'flame',
     bg: 'oklch(0.94 0.03 285)',
@@ -157,7 +145,6 @@ export type TraditionOption = {
   value: Tradition
   label: string
   description: string
-  emoji: string
 }
 
 export function traditionOptions(): TraditionOption[] {
@@ -166,13 +153,11 @@ export function traditionOptions(): TraditionOption[] {
       value: 'CATHOLIC',
       label: i18n.t('traditions.CATHOLIC.label'),
       description: i18n.t('traditions.CATHOLIC.description'),
-      emoji: '📿'
     },
     {
       value: 'EVANGELICAL',
       label: i18n.t('traditions.EVANGELICAL.label'),
       description: i18n.t('traditions.EVANGELICAL.description'),
-      emoji: '🕊️'
     }
   ]
 }

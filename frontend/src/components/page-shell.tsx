@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -68,51 +69,7 @@ const NAV: Array<{ id: NavKind; labelKey: string; to: string; badge?: 'unread' |
 ]
 
 function NavIcon({ kind }: { kind: NavKind }) {
-  switch (kind) {
-    case 'mural':
-      return (
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-          <rect x="2.5" y="3" width="13" height="3" rx="0.6" stroke="currentColor" strokeWidth="1.4" />
-          <rect x="2.5" y="8" width="13" height="3" rx="0.6" stroke="currentColor" strokeWidth="1.4" />
-          <rect x="2.5" y="13" width="13" height="2" rx="0.6" stroke="currentColor" strokeWidth="1.4" />
-        </svg>
-      )
-    case 'notifs':
-      return (
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-          <path d="M4.5 13V8.5a4.5 4.5 0 0 1 9 0V13l1 1.5h-11L4.5 13Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-          <path d="M7.5 16a1.5 1.5 0 0 0 3 0" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      )
-    case 'amigos':
-      return (
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-          <circle cx="9" cy="6.5" r="2.6" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M3.5 14.5C4.5 12 6.6 11 9 11s4.5 1 5.5 3.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      )
-    case 'grupos':
-      return (
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-          <circle cx="6" cy="7" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-          <circle cx="12.5" cy="7" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-          <path
-            d="M2.5 14.5c.7-2 2-2.8 3.5-2.8s2.8.8 3.5 2.8M9 14.5c.7-2 2-2.8 3.5-2.8s2.8.8 3.5 2.8"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-          />
-        </svg>
-      )
-    case 'criar':
-      return (
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-          <circle cx="9" cy="9" r="6.5" stroke="currentColor" strokeWidth="1.4" />
-          <line x1="9" y1="6" x2="9" y2="12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <line x1="6" y1="9" x2="12" y2="9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-        </svg>
-      )
-  }
+  return <SymbolIcon name={kind} size={22} />
 }
 
 type SearchResultsProps = {
@@ -266,6 +223,18 @@ export function PageShell({ children }: PropsWithChildren) {
   const [requestedGroups, setRequestedGroups] = useState<Record<string, boolean>>({})
   const menuRef = useRef<HTMLDivElement | null>(null)
   const searchRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    function focusSearch(event: KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return
+      if (event.defaultPrevented || document.querySelector('dialog[open], [role="dialog"]')) return
+      event.preventDefault()
+      const input = searchRef.current?.querySelector('input')
+      if (input?.getClientRects().length) input.focus()
+      else setSheetOpen(true)
+    }
+    document.addEventListener('keydown', focusSearch)
+    return () => document.removeEventListener('keydown', focusSearch)
+  }, [])
 
   const profileQuery = useQuery({
     queryKey: ['profile', 'me'],
@@ -510,6 +479,7 @@ export function PageShell({ children }: PropsWithChildren) {
 
   return (
     <div className="app">
+      <a className="skip" href="#content">{t('ui.skip')}</a>
       <aside className="side">
         <Link to="/feed" className="side__brand" aria-label={t('shell.brandAria')}>
           <img src="/creo-app-icon.svg" alt="" aria-hidden className="brand-mark" />
@@ -521,7 +491,7 @@ export function PageShell({ children }: PropsWithChildren) {
             <NavLink
               key={n.id}
               to={n.to}
-              end={n.id === 'mural'}
+              end={n.id === 'mural' || (n.id === 'grupos' && location.pathname === '/groups/new')}
               className={({ isActive }) => `navitem ${isActive ? 'is-on' : ''}`}
             >
               <span className="navitem__icon">
@@ -538,25 +508,9 @@ export function PageShell({ children }: PropsWithChildren) {
           ))}
         </nav>
 
-        <div className="side__divider" />
-
-        <DailyVerse />
-
-        <div className="side__divider" />
-
-        {friendsTop.length > 0 && (
-          <div className="side__praying">
-            <div className="side__eyebrow">{t('shell.prayingNow')}</div>
-            <ul className="praylist">
-              {friendsTop.map((friend) => (
-                <li key={friend.userId}>
-                  <Avatar user={friend} size="xs" />
-                  <Link to={`/u/${friend.username}`}>{friend.displayName || friend.username}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <button className="btn btn--primary side__compose" type="button" onClick={() => openComposer()}>
+          <SymbolIcon name="edit" size={18} />{t('shell.newIntention')}
+        </button>
 
         <div className="side__foot" ref={menuRef}>
           <button type="button" className="side__me" onClick={() => setMenuOpen((v) => !v)}>
@@ -617,7 +571,7 @@ export function PageShell({ children }: PropsWithChildren) {
               <line x1="9.2" y1="9.2" x2="12" y2="12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
             </svg>
             <input
-              placeholder={t('shell.searchPlaceholder')}
+              aria-label={t('shell.searchPlaceholder')} placeholder={t('shell.searchPlaceholder')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onFocus={() => setSearchOpen(true)}
@@ -666,10 +620,29 @@ export function PageShell({ children }: PropsWithChildren) {
         {/* Transição de rota só de entrada: cada página monta o próprio shell, e
             segurar a rota anterior para animar a saída exigiria reestruturar o
             router. O fade curto já tira o "estalo" da troca de tela. */}
-        <m.div className="page" key={location.pathname} variants={fadeUp} initial="hidden" animate="show">
+        <m.div id="content" tabIndex={-1} className="page" key={location.pathname} variants={fadeUp} initial="hidden" animate="show">
           {children}
         </m.div>
       </div>
+
+      <aside className="community">
+        <DailyVerse />
+
+        {friendsTop.length > 0 && (
+          <div className="side__praying">
+            <div className="side__eyebrow">{t('shell.prayingNow')}</div>
+            <ul className="praylist">
+              {friendsTop.map((friend) => (
+                <li key={friend.userId}>
+                  <Avatar user={friend} size="xs" />
+                  <Link to={`/u/${friend.username}`}>{friend.displayName || friend.username}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+      </aside>
 
       {/* "Criar grupo" is intentionally absent: /groups already carries two CTAs
           to /groups/new, and a fifth nav slot would crowd a 320px screen. */}
@@ -745,7 +718,7 @@ export function PageShell({ children }: PropsWithChildren) {
               </svg>
               <input
                 autoFocus
-                placeholder={t('shell.searchPlaceholder')}
+                aria-label={t('shell.searchPlaceholder')} placeholder={t('shell.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -759,6 +732,7 @@ export function PageShell({ children }: PropsWithChildren) {
       </AnimatePresence>
 
       <NewRequestModal
+        author={profileForAvatar}
         open={composerOpen}
         onClose={closeComposer}
         defaultGroupId={composerDefaultGroupId ?? undefined}

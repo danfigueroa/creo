@@ -1,3 +1,4 @@
+import { Flight } from '@/components/flight'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { api } from '@/lib/api'
@@ -51,12 +52,13 @@ export function DailyVerse({ placement = 'side' }: Props) {
   }
 
   const data = query.data
-  if (!data) {
+  if (!data?.verse) {
     return null
   }
 
   return (
     <section className={`daily ${placement === 'feed' ? 'daily--feed' : ''}`} aria-label={t('verse.ofTheDay')}>
+      <div className="daily__art"><Flight /></div>
       <div className="side__eyebrow">{t('verse.ofTheDay')}</div>
       {data.verse.text ? (
         <p className="daily__text">{data.verse.text}</p>

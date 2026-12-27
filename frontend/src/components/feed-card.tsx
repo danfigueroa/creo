@@ -1,3 +1,4 @@
+import { SymbolIcon } from '@/components/symbol'
 import { ReactNode, memo, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -314,7 +315,7 @@ function PrayerCard({
               </span>
             )}
             <span className="cat-pill" style={categoryStyle(item.category)}>
-              {categoryLabel(item.category)}
+              <SymbolIcon name={item.category} size={14} />{categoryLabel(item.category)}
             </span>
           </div>
         </div>
@@ -403,14 +404,14 @@ function ReactionPill({ action, count, triggered, triggerKey, disabled, onPress 
       style={styleVars}
       aria-label={`${action.label}${count ? `, ${count}` : ''}`}
     >
-      <span className="rx__emoji" aria-hidden>
-        {action.emoji}
+      <span className="rx__symbol" aria-hidden>
+        <SymbolIcon name={action.type} />
       </span>
       <span className="rx__label">{action.label}</span>
       {count > 0 && <span className="rx__count">{count}</span>}
       {bursts.map((id) => (
         <span key={id} className="rx__burst" aria-hidden>
-          {action.emoji}
+          <SymbolIcon name={action.type} />
         </span>
       ))}
     </button>

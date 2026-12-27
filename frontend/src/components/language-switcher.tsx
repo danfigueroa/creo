@@ -42,7 +42,6 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               color: active ? 'var(--bg)' : 'var(--ink-2)'
             }}
           >
-            <span aria-hidden>{lang.flag}</span>
             <span>{lang.code === 'pt-BR' ? 'PT' : lang.code.toUpperCase()}</span>
           </button>
         )

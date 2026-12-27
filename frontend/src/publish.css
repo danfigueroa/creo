@@ -1,0 +1,134 @@
+/* The editor scrolls independently. The audience summary and submit button stay visible. */
+.publish {
+  color: var(--ink);
+  background: white;
+  width: min(588px, 100% - 32px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  margin: auto;
+  box-shadow: 0 20px 90px #07112433;
+}
+.publish::backdrop { background: #08142980; }
+.publish form { display: flex; flex-direction: column; max-height: min(90dvh,840px); }
+.publish header,.publish footer,.writer,.publish header button,.publish button,.writer label,.audience__groups label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.publish header,.publish footer { justify-content: space-between; flex: none; }
+.publish header { padding: 10px 16px 10px 24px; border-bottom: 1px solid var(--line); }
+.publish h2 { font-size: 18px; letter-spacing: -.025em; font-weight: 750; }
+.publish header button,.mask {
+  border-radius: 50%;
+  background: var(--bg-soft);
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+.mask { display: grid; place-items: center; }
+.publish__content {
+  padding: 18px 24px;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.publish fieldset { min-inline-size: 0; }
+.writer { margin-bottom: 14px; gap: 10px; font-size: 15px; }
+.writer strong { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.writer label { margin-left: auto; font-size: 13px; cursor: pointer; min-height: 40px; }
+.writer input {
+  appearance: none;
+  width: 36px;
+  height: 22px;
+  border-radius: 12px;
+  background: #78869a;
+  padding: 3px;
+  cursor: pointer;
+}
+.writer input:before { content: ''; display: block; background: white; width: 16px; height: 16px; border-radius: 50%; transition: transform .22s; }
+.writer input:checked { background: var(--blue); }
+.writer input:checked:before { transform: translateX(14px); }
+.identity-note { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.publish [data-editor],.publish textarea {
+  display: block;
+  width: 100%;
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  resize: vertical;
+  caret-color: var(--blue);
+  outline: none;
+}
+.publish #pv-title { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.publish :is(input,textarea)::placeholder { color: var(--muted-2); }
+.publish :is([data-editor],textarea):focus-visible { box-shadow: -3px 0 var(--blue); padding-left: 8px; }
+.publish small { display: block; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.publish legend { font-weight: 700; font-size: 14px; margin-bottom: 9px; }
+.topics,.audience { margin-top: 14px; }
+.topics > div,.audience__buttons,.audience__groups { display: flex; flex-wrap: wrap; gap: 6px; }
+.topics button,.audience button {
+  min-height: 40px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #dae0eb;
+  gap: 6px;
+  justify-content: center;
+}
+.topics button { border-radius: 22px; }
+.topics button:hover,.audience button:hover,.publish header button:hover { background: var(--bg-soft); }
+.topics button[aria-pressed=true],.audience button[aria-pressed=true] { background: #edf3ff; color: #1745c0; border-color: var(--blue); }
+.topics [data-symbol=HEALTH] { color: #cb355c; }
+.topics [data-symbol=FAMILY] { color: #0d7b63; }
+.topics [data-symbol=WORK] { color: #2959de; }
+.topics [data-symbol=GRIEF] { color: #6a55a5; }
+.topics [data-symbol=THANKSGIVING] { color: #ab5608; }
+.audience button { flex: 1 0 auto; }
+.audience__groups { margin-top: 10px; overflow-wrap: anywhere; padding: 4px; font-size: 13px; color: var(--muted); }
+.audience__groups label { cursor: pointer; min-height: 36px; padding: 3px 12px 3px 1px; overflow-wrap: anywhere; }
+.audience__groups input { flex-shrink: 0; width: 17px; height: 17px; accent-color: var(--blue); }
+.publish footer { border-top: 1px solid var(--line-2); padding: 16px 24px; gap: 16px; }
+.publish footer div { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.publish footer [role=alert] { color: #ac1836; }
+.publish footer button { min-height: 44px; font-size: 14px; justify-content: center; }
+.spinner { width: 16px; height: 16px; border: 2px solid; border-top-color: transparent; border-radius: 50%; }
+@media (max-width: 600px) {
+  .publish { margin: auto 0 0; width: 100%; border-radius: 20px 20px 0 0; }
+  .publish form { max-height: 96dvh; }
+  .publish header { padding: 9px 12px 9px 16px; }
+  .publish__content { padding: 12px 16px; }
+  .publish #pv-title { font-size: 17px; }
+  .publish textarea { height: 86px; }
+  .publish footer { padding: 12px 16px calc(12px + var(--safe-b)); gap: 8px; flex-wrap: wrap; }
+  .publish footer div { flex: 1 1 135px; font-size: 12px; }
+  .publish footer button { flex: 1; padding-inline: 12px; }
+  .topics > div,.audience__buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .audience__buttons:has(:nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .topics button,.audience button { flex-direction: column; padding: 6px 2px; font-size: 12px; gap: 4px; line-height: 1.12; border-radius: 10px; }
+  .topics button { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .publish[open] { animation: sheet .32s cubic-bezier(.18,.84,.28,1); }
+  .publish[open]::backdrop { animation: shade .22s ease-out; }
+  .spinner { animation: rotate .75s linear infinite; }
+  .audience__groups,.identity-note,.mask { animation: sheet .22s ease-out; }
+  .publish button[aria-pressed=true] .symbol path { animation: trace .4s ease-out; }
+  .publish button:active { transform: scale(.96); }
+}
+@keyframes sheet { from { transform: translateY(32px); opacity: 0; } }
+@keyframes shade { from { opacity: 0; } }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@keyframes trace { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+@media (min-width:601px) {
+  .topics > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .topics button { justify-content: flex-start; gap: 10px; padding-left: 16px; border-radius: 10px; }
+}

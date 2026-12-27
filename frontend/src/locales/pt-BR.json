@@ -1,4 +1,14 @@
 {
+  "ui": {
+    "show": "Mostrar senha",
+    "hide": "Ocultar senha",
+    "skip": "Pular para o conteúdo",
+    "headline": "Ninguém precisa rezar sozinho.",
+    "groups": "Buscar nos meus grupos…",
+    "all": "Todas",
+    "unread": "Não lidas",
+    "edit": "Escrever"
+  },
   "avatar": {
     "viewProfileOf": "Ver perfil de {{name}}"
   },
@@ -702,11 +712,11 @@
     "intro": "Escreva com o coração. Sua comunidade vai ler e orar com você.",
     "titleLabel": "Título",
     "titleHint": "resumo curto",
-    "titlePlaceholder": "Ex.: Pelo tratamento do meu pai",
+    "titlePlaceholder": "Pelo que você quer pedir oração?",
     "titleHelp": "Frase curta que identifique o pedido. Aparece no topo do card.",
     "bodyLabel": "Pedido",
     "bodyHint": "conte com suas palavras",
-    "bodyPlaceholder": "Compartilhe o contexto, o que está sentindo e como a comunidade pode interceder por você.",
+    "bodyPlaceholder": "Conte seu pedido em poucas palavras…",
     "bodyHelp": "Mínimo {{min}} caracteres. Vá no detalhe que se sentir confortável.",
     "categoryLabel": "Categoria",
     "categoryHelp": "Ajuda outras pessoas a filtrar pedidos no mural.",
@@ -716,7 +726,7 @@
     "groupsCount": "{{selected}} de {{total}}",
     "loadingGroups": "Carregando seus grupos…",
     "noGroups": "Você ainda não participa de grupos. Crie ou entre em um grupo, ou escolha outra visibilidade acima.",
-    "anonymousLabel": "Publicar como anônimo",
+    "anonymousLabel": "Anônimo",
     "anonymousHelp": "Seu nome e foto não aparecem no card. Moderadores ainda conseguem identificar para fins de segurança.",
     "footPublic": "Pedidos públicos passam por moderação antes de aparecer no mural.",
     "footPrivate": "Apenas você verá este pedido.",

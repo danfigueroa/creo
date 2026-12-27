@@ -1,3 +1,5 @@
+import { Landscape } from '@/components/landscape'
+import { SymbolIcon } from '@/components/symbol'
 import { useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -10,7 +12,7 @@ import { useConfirm } from '@/components/confirm-dialog'
 import { api } from '@/lib/api'
 import { errorMessage } from '@/lib/api-error'
 import { prayerActionsFor, traditionLabel, type Tradition } from '@/lib/traditions'
-import { categoryEmoji, categoryLabel, prayerCategoryOptions } from '@/lib/categories'
+import { categoryLabel, prayerCategoryOptions } from '@/lib/categories'
 
 type FriendshipState = 'SELF' | 'FRIEND' | 'PENDING_OUT' | 'PENDING_IN' | 'NONE' | 'BLOCKED_BY_ME' | 'BLOCKED_BY_THEM'
 
@@ -161,8 +163,8 @@ export function PublicProfilePage() {
     return (
       <PageShell>
         <main className="profile">
-          <div className="profile__cover" />
           <div className="profile__head">
+          <div className="profile-sky"><Landscape tone={175} /></div>
             <span className="pv-shimmer h-20 w-20 shrink-0 rounded-full" />
             <div className="profile__idblock">
               <span className="pv-shimmer mb-2 block h-8 w-56 rounded" />
@@ -203,18 +205,18 @@ export function PublicProfilePage() {
   return (
     <PageShell>
       <main className="profile">
-        <div className="profile__cover" />
         <div className="profile__head">
+          <div className="profile-sky"><Landscape tone={175} /></div>
           <Avatar user={owner} size="xl" />
           <div className="profile__idblock">
             <h1 className="profile__name">{owner.displayName}</h1>
             <div className="profile__meta">
               <span>@{owner.username}</span>
             </div>
-            {owner.bio && <p className="profile__bio">"{owner.bio}"</p>}
+            {owner.bio && <p className="profile__bio">{owner.bio}</p>}
             <div className="profile__chips">
               <span className="profile__chip">
-                <span aria-hidden>{owner.tradition === 'EVANGELICAL' ? '🕊️' : '📿'}</span>
+                <span aria-hidden><SymbolIcon name={owner.tradition} /></span>
                 {traditionLabel(owner.tradition)}
               </span>
             </div>
@@ -342,7 +344,7 @@ export function PublicProfilePage() {
         </section>
       ) : status !== 'SELF' && (
         <section className="pcard">
-          <h2 className="pcard__title">🔒 {t('pubProfile.statsLocked')}</h2>
+          <h2 className="pcard__title"><SymbolIcon name="PRIVATE" /> {t('pubProfile.statsLocked')}</h2>
           <p className="pcard__sub">{t('pubProfile.statsLockedSub', { name: owner.displayName })}</p>
         </section>
       )}
@@ -355,7 +357,6 @@ export function PublicProfilePage() {
             {(() => {
               const known = prayerCategoryOptions().map((option) => ({
                 key: option.value as string,
-                emoji: option.emoji,
                 label: option.label,
                 count: stats.prayerActionsByCategory[option.value] ?? 0
               }))
@@ -363,7 +364,7 @@ export function PublicProfilePage() {
               // Defensivo: categoria que o backend conheça e o front ainda não.
               const unknown = Object.entries(stats.prayerActionsByCategory)
                 .filter(([key]) => !knownKeys.has(key))
-                .map(([key, count]) => ({ key, emoji: categoryEmoji(key), label: categoryLabel(key), count }))
+                .map(([key, count]) => ({ key, label: categoryLabel(key), count }))
               const rows = [...known, ...unknown].filter((row) => row.count > 0)
               if (rows.length === 0) {
                 return <p className="private__hint" style={{ margin: 0 }}>{t('pubProfile.noCategories')}</p>
@@ -372,7 +373,7 @@ export function PublicProfilePage() {
               return rows.map((row) => (
                 <div key={row.key} className="bd-row">
                   <span className="bd-row__label">
-                    <span aria-hidden>{row.emoji}</span>
+                    <span aria-hidden><SymbolIcon name={row.key} /></span>
                     <span>{row.label}</span>
                   </span>
                   <span className="bd-row__count">{row.count}</span>

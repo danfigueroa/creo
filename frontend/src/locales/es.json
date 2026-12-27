@@ -1,4 +1,14 @@
 {
+  "ui": {
+    "show": "Mostrar contraseña",
+    "hide": "Ocultar contraseña",
+    "skip": "Ir al contenido",
+    "headline": "Nadie tiene que orar solo.",
+    "groups": "Buscar en mis grupos…",
+    "all": "Todas",
+    "unread": "Sin leer",
+    "edit": "Escribir"
+  },
   "avatar": {
     "viewProfileOf": "Ver perfil de {{name}}"
   },
@@ -702,11 +712,11 @@
     "intro": "Escribe desde el corazón. Tu comunidad leerá y orará contigo.",
     "titleLabel": "Título",
     "titleHint": "resumen breve",
-    "titlePlaceholder": "Ej.: Por el tratamiento de mi padre",
+    "titlePlaceholder": "¿Por qué quieres pedir oración?",
     "titleHelp": "Frase corta que identifique la intención. Aparece en la parte superior de la tarjeta.",
     "bodyLabel": "Intención",
     "bodyHint": "cuéntalo con tus palabras",
-    "bodyPlaceholder": "Comparte el contexto, lo que sientes y cómo la comunidad puede interceder por ti.",
+    "bodyPlaceholder": "Cuéntanos tu petición…",
     "bodyHelp": "Mínimo {{min}} caracteres. Detalla lo que te sientas cómodo compartiendo.",
     "categoryLabel": "Categoría",
     "categoryHelp": "Ayuda a otras personas a filtrar intenciones en el muro.",
@@ -716,7 +726,7 @@
     "groupsCount": "{{selected}} de {{total}}",
     "loadingGroups": "Cargando tus grupos…",
     "noGroups": "Aún no participas en grupos. Crea o únete a un grupo, o elige otra visibilidad arriba.",
-    "anonymousLabel": "Publicar como anónimo",
+    "anonymousLabel": "Anónimo",
     "anonymousHelp": "Tu nombre y foto no aparecen en la tarjeta. Los moderadores aún pueden identificarte por seguridad.",
     "footPublic": "Las intenciones públicas pasan por moderación antes de aparecer en el muro.",
     "footPrivate": "Solo tú verás esta intención.",
