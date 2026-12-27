@@ -1,3 +1,4 @@
+import { GroupInvites } from '@/components/group-invites'
 import { Landscape } from '@/components/landscape'
 import { SymbolIcon } from '@/components/symbol'
 import { ChangeEvent, FormEvent, useMemo, useRef, useState } from 'react'
@@ -161,7 +162,10 @@ export function GroupPage() {
           <MembersTab groupId={id} myRole={myRole} viewerId={profileQuery.data?.id} />
         )}
         {tab === 'requests' && canSee(myRole, 'MODERATOR') && (
-          <RequestsTab groupId={id} />
+          <>
+            {myRole === 'ADMIN' && details?.joinPolicy === 'INVITE_ONLY' && <GroupInvites key={id} groupId={id} />}
+            <RequestsTab groupId={id} />
+          </>
         )}
         {tab === 'settings' && canSee(myRole, 'ADMIN') && details && (
           <SettingsTab details={details} />

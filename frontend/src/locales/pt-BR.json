@@ -1,4 +1,18 @@
 {
+  "invite": {
+    "title": "Convites do grupo",
+    "help": "Cada link vale por 48 horas e aceita uma solicitação. Confira a identidade antes de aprovar. A data indica o vencimento.",
+    "create": "Criar convite",
+    "copy": "Copie agora. O link só aparece uma vez.",
+    "error": "Convite indisponível. Verifique o acesso ou solicite outro link.",
+    "pending": "Pendente",
+    "used": "Usado",
+    "revoked": "Revogado",
+    "expired": "Expirado",
+    "revoke": "Revogar",
+    "login": "Entrar para revisar",
+    "approval": "A entrada depende de aprovação. O administrador verá seu perfil."
+  },
   "guide": {
     "next": "Avançar",
     "open": "Guia do Creo",

@@ -8,7 +8,7 @@ Plano aprovado em 27/12/2026. Base de comparação 0516d0e. Ordem A a G da ficha
 - [x] B. Público — B1 alinhar guia e editor, B2 revisar criação e edição, B3 conferir idiomas e mudanças de alcance.
 - [x] C. Acolhimento — C1 definir referência de 24 h, C2 prototipar sugestões com dados fictícios, C3 medir com grupos voluntários antes de liberar piloto.
 - [x] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
-- [ ] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
+- [x] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
 - [ ] F. Denúncias — F1 definir triagem e responsabilidades, F2 recebimento e análise, F3 verificar privacidade e conflitos de interesse antes da expansão.
 - [ ] G. Para orar — G1 prototipar lista privada, G2 simular atualizações e perda de acesso, G3 validar sem lembretes externos.
 
@@ -35,3 +35,7 @@ Abra prototipos/acolhimento.html localmente. Teste passar, registrar, alternar t
 ### D — Simula audiência restrita e revogação entre amigos
 
 Abra prototipos/amigos.html. Escolha duas amizades, revise, simule o envio e revogue uma. Recomece e guarde em privado. O teste node docs/technical/prototipos/check.cjs passou para seleção vazia e revogação. Nenhuma permissão de produção mudou. Entrevistas devem confirmar se os participantes preveem corretamente os destinatários e se um grupo já atende à necessidade.
+
+### E — Implementa convites individuais com aprovação de entrada e expiração
+
+Aplicar 000022_group_invites antes do uso. O administrador de um grupo Somente convite abre Solicitações, gera um link e copia na hora. O servidor guarda apenas o hash. O fragmento da URL fica na sessão durante o login. A prévia revela só o nome do grupo. Confirmar consome uma vez e cria solicitação pendente. A aprovação reativa como membro. Reverter com down somente após retirar as rotas, pois apaga o histórico. OpenAPI e três idiomas atualizados. CREO_TEST_SOCKET=<diretório do socket privado> go test -count=1 ./... em backend passou em PostgreSQL descartável, incluindo usuário sem permissão, expiração, revogação, prévia, uso repetido, aprovação e remoção. Go build, TypeScript e diff passaram. Login real por provedor externo pendente.

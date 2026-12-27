@@ -1,4 +1,18 @@
 {
+  "invite": {
+    "title": "Invitaciones al grupo",
+    "help": "Cada enlace admite una solicitud durante 48 horas. Verifica la identidad antes de aprobar. La fecha indica el vencimiento.",
+    "create": "Crear invitación",
+    "copy": "Copia ahora. El enlace solo aparece una vez.",
+    "error": "Invitación no disponible. Comprueba el acceso o pide otro enlace.",
+    "pending": "Pendiente",
+    "used": "Usada",
+    "revoked": "Revocada",
+    "expired": "Caducada",
+    "revoke": "Revocar",
+    "login": "Entrar para revisar",
+    "approval": "Se requiere aprobación. El administrador verá tu perfil."
+  },
   "guide": {
     "next": "Siguiente",
     "open": "Guía de Creo",

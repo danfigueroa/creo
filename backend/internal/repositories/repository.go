@@ -42,6 +42,7 @@ var ErrVerseNotFound = errors.New("verse not found")
 var ErrVerseShareNotFound = errors.New("verse share not found")
 
 type Repository interface {
+	InviteStore
 	GetUserByID(ctx context.Context, userID string) (models.User, error)
 	GetUserByUsername(ctx context.Context, username string) (models.User, error)
 	UpdateUserProfile(ctx context.Context, userID, displayName, username string, avatarURL *string, setAvatar bool, bio *string, setBio bool) (models.User, error)
@@ -1470,7 +1471,7 @@ func (r *PostgresRepository) ApproveGroupJoinRequest(ctx context.Context, actorU
 	_, err = tx.Exec(ctx, `
 		INSERT INTO group_memberships (group_id, user_id, role)
 		VALUES ($1, $2, 'MEMBER')
-		ON CONFLICT (group_id, user_id) DO UPDATE SET deleted_at = NULL, updated_at = NOW()
+		ON CONFLICT (group_id, user_id) DO UPDATE SET role = 'MEMBER', deleted_at = NULL, updated_at = NOW() WHERE group_memberships.deleted_at IS NOT NULL
 	`, groupID, userID)
 	if err != nil {
 		return err

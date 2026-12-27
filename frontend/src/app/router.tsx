@@ -1,3 +1,4 @@
+import { InvitePage } from '@/components/group-invites'
 import { ComponentType, lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { AuthPage } from '@/pages/auth-page'
@@ -90,6 +91,7 @@ function lazyRoute(element: JSX.Element) {
 
 export const router = createBrowserRouter([
   { path: '/', element: <PublicEntry /> },
+  { path: '/invite', element: <InvitePage /> },
   { path: '/auth', element: <AuthPage /> },
   { path: '/auth/reset', element: <AuthResetPage /> },
   {

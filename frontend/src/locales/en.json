@@ -1,4 +1,18 @@
 {
+  "invite": {
+    "title": "Group invitations",
+    "help": "Each link allows one request within 48 hours. Verify the person before approval. Dates show expiry.",
+    "create": "Create invite",
+    "copy": "Copy now. The link is only shown once.",
+    "error": "Invite unavailable. Check access or request a new link.",
+    "pending": "Pending",
+    "used": "Used",
+    "revoked": "Revoked",
+    "expired": "Expired",
+    "revoke": "Revoke",
+    "login": "Sign in to review",
+    "approval": "Joining requires approval. The administrator will see your profile."
+  },
   "guide": {
     "next": "Next",
     "open": "Creo guide",

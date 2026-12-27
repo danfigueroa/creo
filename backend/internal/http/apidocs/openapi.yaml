@@ -949,6 +949,48 @@ paths:
         "409": { $ref: "#/components/responses/LastAdmin" }
         "500": { $ref: "#/components/responses/InternalError" }
 
+  /groups/{id}/invites:
+    parameters:
+      - $ref: "#/components/parameters/GroupId"
+    get:
+      tags: [Grupos]
+      summary: Histórico do administrador de grupo INVITE_ONLY
+      responses:
+        "200": {description: "items com id, expiresAt e state (pending, used, revoked ou expired)"}
+        "404": {description: INVITE_UNAVAILABLE}
+    post:
+      tags: [Grupos]
+      summary: Gerar convite individual por 48 horas
+      responses:
+        "200": {description: "items com um convite e token exibido somente na criação"}
+        "404": {description: INVITE_UNAVAILABLE}
+  /groups/{id}/invites/{invite}:
+    parameters:
+      - $ref: "#/components/parameters/GroupId"
+      - {name: invite, in: path, required: true, schema: {type: string, format: uuid}}
+    delete:
+      tags: [Grupos]
+      summary: Revogar convite pendente
+      responses:
+        "200": {description: Revogado}
+        "404": {description: INVITE_UNAVAILABLE}
+  /invites/redeem:
+    post:
+      tags: [Grupos]
+      summary: Consultar nome do grupo ou solicitar entrada sob aprovação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: {type: string, minLength: 64, maxLength: 64}
+                confirm: {type: boolean, default: false}
+      responses:
+        "200": {description: "name do grupo. Apenas confirm=true consome o convite."}
+        "404": {description: INVITE_UNAVAILABLE}
   /groups/{id}/join-requests:
     parameters:
       - $ref: "#/components/parameters/GroupId"
