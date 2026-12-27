@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creo — Amigos escolhidos</title><link rel="stylesheet" href="cuidado.css">
+<main><small>CREO / SIMULAÇÃO LOCAL</small><h1>Amigos escolhidos</h1>
+<article><small>SEU PEDIDO / AUTORIA VISÍVEL</small><h2>Pela recuperação de um familiar</h2>
+<p>Somente os amigos escolhidos verão o pedido e as atualizações. Eles não verão os demais destinatários. Não há reenvio pela Creo, mas alguém pode copiar o texto.</p></article>
+<section id="choices"></section><p id="notice" role="status"></p>
+<button onclick="location.reload()">Recomeçar</button></main>
+<script>
+const friends=['Ana Lima','Davi Rocha','Rute Santos']
+const chosen=new Set()
+let phase='select'
+function select(i){
+ if(phase!=='select'||!friends[i])return
+ if(chosen.has(i))chosen.delete(i);else chosen.add(i)
+ draw()
+}
+function advance(next){
+ if(next==='review'&&!chosen.size)return
+ if(next==='sent'&&phase!=='review')return
+ phase=next
+ draw()
+}
+function revoke(i){
+ chosen.delete(i)
+ notice.textContent='Acesso revogado. Refazer a amizade não restaura a permissão.'
+ draw()
+}
+function draw(){
+ const list=[...chosen].map(i=>friends[i]).join(', ')||'Só você'
+ if(phase==='select'){
+ choices.innerHTML='<fieldset><legend>Amizades aceitas</legend>'+friends.map((name,i)=>
+ `<label><input type="checkbox" ${chosen.has(i)?'checked':''} onchange="select(${i})"> ${name}</label>`).join('')+'</fieldset>'+
+ `<button onclick="advance('review')" ${chosen.size?'':'disabled'}>Revisar</button><button onclick="chosen.clear();advance('private')">Guardar em privado</button>`
+ }else if(phase==='review'){
+ choices.innerHTML=`<h2>Quem poderá ler?</h2><p>${list}</p><button onclick="advance('sent')">Simular envio</button><button onclick="advance('select')">Editar</button>`
+ }else{
+ choices.innerHTML=`<h2>Acesso simulado</h2><p>${list}</p>`+[...chosen].map(i=>`<button onclick="revoke(${i})">Revogar acesso de ${friends[i]}</button>`).join('')
+ }
+}
+draw()
+</script></html>

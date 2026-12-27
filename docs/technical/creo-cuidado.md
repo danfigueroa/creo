@@ -7,7 +7,7 @@ Plano aprovado em 27/12/2026. Base de comparação 0516d0e. Ordem A a G da ficha
 - [x] A. Meus pedidos — A1 consulta exclusiva do autor, A2 paginação e abas por atendimento, A3 verificar transições e isolamento.
 - [x] B. Público — B1 alinhar guia e editor, B2 revisar criação e edição, B3 conferir idiomas e mudanças de alcance.
 - [x] C. Acolhimento — C1 definir referência de 24 h, C2 prototipar sugestões com dados fictícios, C3 medir com grupos voluntários antes de liberar piloto.
-- [ ] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
+- [x] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
 - [ ] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
 - [ ] F. Denúncias — F1 definir triagem e responsabilidades, F2 recebimento e análise, F3 verificar privacidade e conflitos de interesse antes da expansão.
 - [ ] G. Para orar — G1 prototipar lista privada, G2 simular atualizações e perda de acesso, G3 validar sem lembretes externos.
@@ -31,3 +31,7 @@ Editor geral inicia privado, exceto ao abrir de um grupo. Guia, resumo, FAQ e av
 ### C — Prototipa sugestões de oração sem usar pedidos reais
 
 Abra prototipos/acolhimento.html localmente. Teste passar, registrar, alternar tradição e simular resposta em outro grupo. node docs/technical/prototipos/check.cjs passou com limite de três e exclusões. C3 pendente de participantes. Calcular a proporção de pedidos ativos compartilhados que receberam oração de outra conta em até 24 h desde a primeira visibilidade, contando cada pedido uma vez e separando retiradas precoces. Não inferir a data de visibilidade pela criação de pedidos moderados. Referência proposta de +10 pontos percentuais sem sobrecarga. O protótipo não mede dados reais.
+
+### D — Simula audiência restrita e revogação entre amigos
+
+Abra prototipos/amigos.html. Escolha duas amizades, revise, simule o envio e revogue uma. Recomece e guarde em privado. O teste node docs/technical/prototipos/check.cjs passou para seleção vazia e revogação. Nenhuma permissão de produção mudou. Entrevistas devem confirmar se os participantes preveem corretamente os destinatários e se um grupo já atende à necessidade.
