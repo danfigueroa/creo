@@ -9,7 +9,7 @@
 const friends=['Ana Lima','Davi Rocha','Rute Santos']
 const chosen=new Set()
 let phase='select'
-function select(i){
+function toggleFriend(i){
  if(phase!=='select'||!friends[i])return
  if(chosen.has(i))chosen.delete(i);else chosen.add(i)
  draw()
@@ -29,7 +29,7 @@ function draw(){
  const list=[...chosen].map(i=>friends[i]).join(', ')||'Só você'
  if(phase==='select'){
  choices.innerHTML='<fieldset><legend>Amizades aceitas</legend>'+friends.map((name,i)=>
- `<label><input type="checkbox" ${chosen.has(i)?'checked':''} onchange="select(${i})"> ${name}</label>`).join('')+'</fieldset>'+
+ `<label><input type="checkbox" ${chosen.has(i)?'checked':''} onchange="toggleFriend(${i})"> ${name}</label>`).join('')+'</fieldset>'+
  `<button onclick="advance('review')" ${chosen.size?'':'disabled'}>Revisar</button><button onclick="chosen.clear();advance('private')">Guardar em privado</button>`
  }else if(phase==='review'){
  choices.innerHTML=`<h2>Quem poderá ler?</h2><p>${list}</p><button onclick="advance('sent')">Simular envio</button><button onclick="advance('select')">Editar</button>`

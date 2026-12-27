@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creo — Para orar</title><link rel="stylesheet" href="cuidado.css">
+<main><small>CREO / SIMULAÇÃO LOCAL</small><h1>Para orar</h1>
+<p>Guardar é privado. Não registra oração nem avisa o autor. Todos os dados desta demonstração são fictícios e se perdem ao recarregar.</p>
+<section id="personal"></section><h2>Mural do grupo</h2><section id="feed"></section>
+<p role="status" id="notice"></p>
+<button id="news" onclick="update()">Simular novidade do autor</button>
+<button id="leave" onclick="lose()">Simular saída do grupo</button>
+<button onclick="location.reload()">Recomeçar</button></main>
+<script>
+const items=[{title:'Pela cirurgia de sexta'},{title:'Pelo primeiro dia na escola'}]
+function act(i,key){
+ const item=items[i]
+ if(!item)return
+ if(key==='saved'&&item.saved){item.muted=false;item.read=true}
+ item[key]=!item[key]
+ notice.textContent=key==='saved'?(item.saved?'Guardado na sua lista.':'Removido da lista.'):key==='prayed'?'Registro simulado.':'Preferência atualizada.'
+ draw()
+}
+function update(){
+ if(!items.length)return
+ items[0].text='A cirurgia terminou. Obrigada pelas orações.'
+ items[0].read=false
+ draw()
+}
+function lose(){
+ items.length=0
+ news.disabled=leave.disabled=true
+ notice.textContent='Você saiu do grupo. Seus pedidos guardados desse grupo foram removidos.'
+ draw()
+}
+function draw(){
+ personal.innerHTML=items.map((x,i)=>x.saved?`<article>
+ <small>${x.text&&!x.read&&!x.muted?'NOVIDADE':'SÓ VOCÊ'}</small><h2>${x.title}</h2>
+ ${x.text?`<p>${x.text}</p>`:''}
+ <button onclick="act(${i},'prayed')">${x.prayed?'Desfazer oração':'Orei'}</button>
+ <button onclick="act(${i},'muted')">${x.muted?'Reativar novidades':'Silenciar novidades'}</button>
+ <button onclick="act(${i},'saved')">Remover</button></article>`:'').join('')||'<p>Ainda não há pedidos guardados.</p>'
+ feed.innerHTML=items.map((x,i)=>`<article><h2>${x.title}</h2><p>Orações registradas por você — ${Number(!!x.prayed)}</p>
+ <button onclick="act(${i},'saved')" ${x.saved?'disabled':''}>${x.saved?'Guardado':'Guardar para orar'}</button></article>`).join('')||'<p>Grupo indisponível.</p>'
+}
+draw()
+</script></html>
