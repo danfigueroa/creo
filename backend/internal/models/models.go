@@ -660,3 +660,11 @@ func WrapVerseShares(items []VerseShare) []FeedItem {
 	}
 	return out
 }
+
+type OwnRequest struct {
+	ID        string    `json:"id"`
+	Title     string    `json:"title"`
+	Body      string    `json:"body"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"createdAt"`
+}

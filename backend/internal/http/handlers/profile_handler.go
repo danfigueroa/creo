@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"strconv"
 
 	"parish-viva/backend/internal/http/middleware"
 	"parish-viva/backend/internal/http/shared"
@@ -196,4 +197,30 @@ func (h *ProfileHandler) UsernameAvailability(w http.ResponseWriter, r *http.Req
 		return
 	}
 	shared.WriteJSON(w, http.StatusOK, map[string]any{"available": available})
+}
+
+func (h *ProfileHandler) ListOwnRequests(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	page := 1
+	var err error
+	if q.Has("page") {
+		page, err = strconv.Atoi(q.Get("page"))
+	}
+	state := q.Get("state")
+	if err != nil || page < 1 || page > 1000000 || (state != "open" && state != "answered") {
+		shared.WriteError(w, 400, "INVALID_QUERY", "Invalid page or state", nil)
+		return
+	}
+	if err := ensureAuthUser(h.service, r); err != nil {
+		writeAuthSyncError(w, err)
+		return
+	}
+	userID := middleware.GetString(r.Context(), middleware.ContextKeyUserID)
+	items, more, err := h.service.ListOwnRequests(r.Context(), userID, state == "answered", page)
+	if err != nil {
+		shared.WriteError(w, 500, "INTERNAL_ERROR", "Unexpected error", nil)
+		return
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	shared.WriteJSON(w, 200, map[string]any{"items": items, "hasMore": more})
 }

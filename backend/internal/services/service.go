@@ -1662,3 +1662,15 @@ func (s *Service) ListFriendsFeed(ctx context.Context, userID string, limit, off
 	}
 	return page, prayerCount + verseCount, nil
 }
+
+func (s *Service) ListOwnRequests(ctx context.Context, userID string, answered bool, page int) ([]models.OwnRequest, bool, error) {
+	const size = 20
+	items, err := s.repo.ListOwnRequests(ctx, userID, answered, size+1, (page-1)*size)
+	if err != nil {
+		return nil, false, err
+	}
+	if len(items) > size {
+		return items[:size], true, nil
+	}
+	return items, false, nil
+}

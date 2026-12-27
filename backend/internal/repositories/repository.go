@@ -71,6 +71,7 @@ type Repository interface {
 	EnrichPrayerRequests(ctx context.Context, viewerUserID string, items []*models.PrayerRequest) error
 	RecordPrayerAction(ctx context.Context, in models.ReactionInput) error
 	ListPrayerActionsByRequest(ctx context.Context, viewerUserID, requestID string) ([]models.PrayerActionRecord, error)
+	ListOwnRequests(ctx context.Context, userID string, answered bool, limit, offset int) ([]models.OwnRequest, error)
 	ListMyPrayers(ctx context.Context, userID string, limit, offset int) ([]models.MyPrayerEntry, error)
 	CreatePrayerRequestUpdate(ctx context.Context, requestID, authorID, body string) (models.PrayerRequestUpdate, error)
 	ListPrayerRequestUpdates(ctx context.Context, viewerUserID, requestID string) ([]models.PrayerRequestUpdate, models.PrayerRequestAccess, error)
@@ -4069,4 +4070,25 @@ func (r *PostgresRepository) CountPublicVerseShares(ctx context.Context, viewerU
 		SELECT COUNT(*)::bigint
 	`+verseShareFrom+verseWherePublic("$1"), viewerUserID).Scan(&total)
 	return total, err
+}
+
+func (r *PostgresRepository) ListOwnRequests(ctx context.Context, userID string, answered bool, limit, offset int) ([]models.OwnRequest, error) {
+	rows, err := r.db.Query(ctx, `
+ SELECT id::text, title, left(body,141), status, created_at
+ FROM prayer_requests
+ WHERE author_id=$1 AND deleted_at IS NULL AND (answered_at IS NOT NULL)=$2
+ ORDER BY created_at DESC, prayer_requests.id DESC LIMIT $3 OFFSET $4`, userID, answered, limit, offset)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := make([]models.OwnRequest, 0, limit)
+	for rows.Next() {
+		var item models.OwnRequest
+		if err := rows.Scan(&item.ID, &item.Title, &item.Body, &item.Status, &item.CreatedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, item)
+	}
+	return items, rows.Err()
 }

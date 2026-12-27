@@ -273,6 +273,36 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "500": { $ref: "#/components/responses/InternalError" }
 
+  /me/requests:
+    get:
+      tags: [Perfil]
+      summary: Meus pedidos por atendimento, incluindo privados e anônimos
+      description: Até 20 pedidos por página, mais recentes primeiro. open inclui todos sem answered_at independentemente da moderação.
+      parameters:
+        - {name: state, in: query, required: true, schema: {type: string, enum: [open, answered]}}
+        - {name: page, in: query, schema: {type: integer, default: 1, minimum: 1, maximum: 1000000}}
+      responses:
+        "200":
+          description: Página exclusiva do autor
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, hasMore]
+                properties:
+                  hasMore: {type: boolean}
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string, format: uuid}
+                        title: {type: string}
+                        body: {type: string, maxLength: 141, description: Prévia}
+                        status: {type: string}
+                        createdAt: {type: string, format: date-time}
+        "400": {description: INVALID_QUERY}
+        "401": {description: Autenticação obrigatória}
   /me/prayers:
     get:
       tags: [Perfil]

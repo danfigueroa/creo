@@ -521,11 +521,7 @@ function PreferencesSection({ tradition }: { tradition?: Tradition }) {
 
 type ActivityTab = 'ativas' | 'encerradas' | 'rezadas' | 'linha'
 
-type FeedItemRaw =
-  | { kind: 'PRAYER_REQUEST'; createdAt: string; prayerRequest: { id: string; authorId: string; title: string; body: string; status: string; category: string; createdAt: string } }
-  | { kind: 'ANNOUNCEMENT'; createdAt: string; announcement: unknown }
-
-type FeedResponse = { items: FeedItemRaw[] }
+type OwnRequest = { id: string; title: string; body: string; status: string; createdAt: string }
 
 type MyPrayerEntry = {
   requestId: string
@@ -548,24 +544,20 @@ function ProfileActivityTabs({ userId }: { userId?: string }) {
   const { t } = useTranslation()
   const [tab, setTab] = useState<ActivityTab>('ativas')
 
-  const homeQuery = useQuery({
-    queryKey: ['feed', 'home', 'profile-activity'],
-    enabled: !!userId,
-    queryFn: async () => (await api.get<FeedResponse>('/feed/home', { params: { limit: 50 } })).data
+  const [page, setPage] = useState(1)
+  const state = tab === 'encerradas' ? 'answered' : 'open'
+  const requests = useQuery({
+    queryKey: ['feed', 'own-requests', userId, state, page],
+    enabled: !!userId && (tab === 'ativas' || tab === 'encerradas'),
+    queryFn: async () => (await api.get<{ items: OwnRequest[]; hasMore: boolean }>('/me/requests', { params: { state, page } })).data,
+    staleTime: 0
   })
 
   const myPrayers = useQuery({
-    queryKey: ['me', 'prayers'],
+    queryKey: ['me', 'prayers', userId],
     enabled: !!userId && tab === 'rezadas',
     queryFn: async () => (await api.get<{ items: MyPrayerEntry[] }>('/me/prayers')).data.items ?? []
   })
-
-  const myItems = (homeQuery.data?.items ?? [])
-    .filter((it) => it.kind === 'PRAYER_REQUEST' && it.prayerRequest.authorId === userId)
-    .map((it) => (it as Extract<FeedItemRaw, { kind: 'PRAYER_REQUEST' }>).prayerRequest)
-
-  const ativas = myItems.filter((p) => p.status === 'ACTIVE' || p.status === 'PENDING_REVIEW')
-  const encerradas = myItems.filter((p) => p.status !== 'ACTIVE' && p.status !== 'PENDING_REVIEW')
 
   return (
     <>
@@ -577,7 +569,7 @@ function ProfileActivityTabs({ userId }: { userId?: string }) {
             role="tab"
             aria-selected={tab === tabItem.id}
             className={`tab tab--auto ${tab === tabItem.id ? 'is-on' : ''}`}
-            onClick={() => setTab(tabItem.id)}
+            onClick={() => { setPage(1); setTab(tabItem.id) }}
           >
             {t(tabItem.labelKey)}
           </button>
@@ -585,11 +577,22 @@ function ProfileActivityTabs({ userId }: { userId?: string }) {
       </div>
 
       <div className="profile__panel">
-        {tab === 'ativas' && (
-          <ProfilePostsList items={ativas} loading={homeQuery.isLoading} emptyText={t('profile.emptyActive')} />
-        )}
-        {tab === 'encerradas' && (
-          <ProfilePostsList items={encerradas} loading={homeQuery.isLoading} emptyText={t('profile.emptyClosed')} />
+        {(tab === 'ativas' || tab === 'encerradas') && (
+          <>
+            {requests.isError ? (
+              <button className="pager__btn" onClick={() => requests.refetch()}>{t('profile.retryRequests')}</button>
+            ) : (
+              <ProfilePostsList items={requests.data?.items ?? []} loading={requests.isLoading}
+                emptyText={t(page > 1 ? 'profile.noMore' : tab === 'ativas' ? 'profile.emptyActive' : 'profile.emptyClosed')} />
+            )}
+            {(page > 1 || requests.data?.hasMore) && (
+              <div className="pager">
+                <button className="pager__btn" disabled={page === 1} onClick={() => setPage(page - 1)}>{t('common.previous')}</button>
+                <span aria-live="polite">{page}</span>
+                <button className="pager__btn" disabled={!requests.data?.hasMore} onClick={() => setPage(page + 1)}>{t('common.next')}</button>
+              </div>
+            )}
+          </>
         )}
         {tab === 'rezadas' && (
           <PrivatePrayedList items={myPrayers.data ?? []} loading={myPrayers.isLoading} />
@@ -609,7 +612,7 @@ function ProfilePostsList({
   loading,
   emptyText
 }: {
-  items: Array<{ id: string; title: string; body: string; status: string; createdAt: string; category: string }>
+  items: OwnRequest[]
   loading: boolean
   emptyText: string
 }) {
@@ -628,6 +631,7 @@ function ProfilePostsList({
             <Link to={`/requests/${p.id}`} className="private__title" style={{ color: 'var(--ink)' }}>
               {p.title}
             </Link>
+            {p.status !== 'ACTIVE' && <div className="private__hint">{t(`profile.review.${p.status}`)}</div>}
             <p style={{ color: 'var(--muted)', fontSize: 13, margin: '4px 0 0', lineHeight: 1.4 }}>
               {p.body.length > 140 ? p.body.slice(0, 140) + '…' : p.body}
             </p>
