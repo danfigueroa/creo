@@ -1,0 +1,86 @@
+.prayer-button:active { transform: scale(.94); }
+.prayer-button:has(.prayer-fx) {
+  opacity: 1;
+  z-index: 4;
+  background: var(--rx-bg);
+  color: var(--rx-fg);
+  border-color: var(--rx-dot);
+}
+.prayer-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  animation: prayer-finish 1040ms both;
+}
+.prayer-fx > * { position: absolute; }
+.prayer-halo {
+  width: 52px;
+  height: 52px;
+  border: 3px solid var(--rx-dot);
+  border-radius: 50%;
+  animation: prayer-ring .62s ease-out both;
+}
+.prayer-medal {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: var(--rx-fg);
+  background: var(--rx-bg);
+  border: 3px solid white;
+  box-shadow: 0 5px 16px #12213a24, inset 0 0 0 2px var(--rx-dot);
+  animation: prayer-rise 1s both;
+}
+.rx .prayer-medal .symbol { width: 32px; height: 32px; animation: none; }
+.prayer-fx i {
+  width: 13px;
+  height: 16px;
+  background: #ffb51b;
+  clip-path: polygon(50% 0,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);
+  animation: prayer-rays .72s calc(.1s + var(--delay)) cubic-bezier(.18,.68,.24,1) both;
+}
+.prayer-fx i:nth-child(even) {
+  background: var(--rx-dot);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  clip-path: none;
+}
+.prayer-button:has(.prayer-fx) .rx__count { animation: prayer-tick .44s ease-out; }
+@keyframes prayer-finish { 0%,90% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes prayer-tick { 40% { transform: scale(1.5) translateY(-2px) } }
+@keyframes prayer-ring {
+  from { transform: scale(.25) }
+  to { transform: scale(1.9); opacity: 0 }
+}
+@keyframes prayer-rise {
+  0% { transform: translateY(0) scale(.15) rotate(-22deg); opacity: 0 }
+  12% { opacity: 1 }
+  33% { transform: translateY(-74px) scale(1.14) rotate(8deg) }
+  52% { transform: translateY(-65px) scale(1) rotate(-3deg) }
+  74% { transform: translateY(-70px); opacity: 1 }
+  100% { transform: translateY(-104px) scale(.55); opacity: 0 }
+}
+@keyframes prayer-rays {
+  from { transform: translateY(-40px) rotate(var(--angle)) translateY(-8px) scale(.1); opacity: 0 }
+  30% { opacity: 1 }
+  70% { transform: translateY(-70px) rotate(var(--angle)) translateY(-44px); opacity: 1 }
+  to { transform: translateY(-66px) rotate(var(--angle)) translateY(-52px) scale(.1); opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prayer-fx > * { display: none }
+  .prayer-button:has(.prayer-fx) .rx__count { animation: none }
+  .prayer-button:active { transform: none }
+}
+@media (max-width: 400px) {
+  .prayer-fx { transform: scale(.85); }
+}
+/* A transformed child can still expand the scrollable area in WebKit. */
+:is(.post__reactions, .detail__reactions):has(.prayer-fx) {
+  overflow-x: clip;
+  overflow-y: visible;
+  overflow-clip-margin: 12px;
+}

@@ -1,3 +1,4 @@
+import { PrayerButton } from '@/components/prayer-button'
 import { SymbolIcon } from '@/components/symbol'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -151,29 +152,8 @@ export function VerseSharePage() {
 
             <div className="post__reactions" style={{ marginTop: 16 }}>
               {prayerActions.map((action) => (
-                <button
-                  key={action.type}
-                  type="button"
-                  className={`rx ${(share.prayerTypeCounts?.[action.type] ?? 0) > 0 ? 'rx--on' : ''}`}
-                  style={
-                    {
-                      ['--rx-bg' as any]: action.bg,
-                      ['--rx-border' as any]: action.border,
-                      ['--rx-fg' as any]: action.fg,
-                      ['--rx-dot' as any]: action.dot
-                    } as Record<string, string>
-                  }
-                  disabled={prayMutation.isPending}
-                  onClick={() => prayMutation.mutate(action.type)}
-                >
-                  <span className="rx__symbol" aria-hidden>
-                    <SymbolIcon name={action.type} />
-                  </span>
-                  <span className="rx__label">{action.label}</span>
-                  {(share.prayerTypeCounts?.[action.type] ?? 0) > 0 && (
-                    <span className="rx__count">{share.prayerTypeCounts?.[action.type]}</span>
-                  )}
-                </button>
+                <PrayerButton key={action.type} action={action} count={share.prayerTypeCounts?.[action.type] ?? 0}
+                  disabled={prayMutation.isPending} onPress={() => prayMutation.mutate(action.type)} />
               ))}
             </div>
 

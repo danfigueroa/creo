@@ -553,6 +553,11 @@
     "answerError": "Não foi possível marcar como atendido."
   },
   "notif": {
+    "prayers": "Orações",
+    "readOne": "Marcar como lida",
+    "filtered": "Nenhuma notificação neste filtro",
+    "failed": "Não foi possível atualizar suas notificações.",
+    "caughtUp": "Você já leu todas as notificações.",
     "verseSharePrayed": "{{name}} rezou com o versículo que você compartilhou",
     "eyebrow": "Comunidade",
     "sub": "Quem rezou, quem atualizou, quem se aproximou.",

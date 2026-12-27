@@ -553,6 +553,11 @@
     "answerError": "No se pudo marcar como respondida."
   },
   "notif": {
+    "prayers": "Oraciones",
+    "readOne": "Marcar como leída",
+    "filtered": "Sin notificaciones para este filtro",
+    "failed": "No se pudieron actualizar tus notificaciones.",
+    "caughtUp": "Ya leíste todas tus notificaciones.",
     "verseSharePrayed": "{{name}} rezó con el versículo que compartiste",
     "eyebrow": "Comunidad",
     "sub": "Quién oró, quién actualizó, quién se acercó.",

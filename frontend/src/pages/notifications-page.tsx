@@ -1,3 +1,4 @@
+import { InboxArt } from '@/components/inbox-art'
 import { SymbolIcon } from '@/components/symbol'
 import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -69,10 +70,26 @@ export function NotificationsPage() {
 
   const requests = pendingCount > 0 ? requestsQuery.data ?? [] : []
   const unread = listQuery.data?.unreadCount ?? 0
-  const [onlyNew, setOnlyNew] = useState(false)
-  const visible = sections.filter(section => !onlyNew || section.key === 'new')
-  const isEmpty = !listQuery.isLoading && visible.length === 0 && requests.length === 0
-
+  const filters = {
+    all: t('ui.all'), unread: t('ui.unread'), prayers: t('notif.prayers'),
+    friends: t('nav.friends'), groups: t('nav.groups')
+  }
+  type Filter = keyof typeof filters
+  const [filter, setFilter] = useState<Filter>('all')
+  const showRequests = filter === 'all' || filter === 'friends' || filter === 'unread'
+  const visible = sections.map(section => ({
+    ...section, items: section.items.filter(n => {
+      switch (filter) {
+        case 'unread': return !n.readAt
+        case 'prayers': return n.type === 'PRAYED' || n.type === 'VERSE_SHARE_PRAYED'
+        case 'friends': return n.subjectType === 'FRIENDSHIP'
+        case 'groups': return n.subjectType === 'GROUP'
+        default: return true
+      }
+    })
+  })).filter(section => section.items.length)
+  const isEmpty = !listQuery.isLoading && !listQuery.isError && !visible.length &&
+    !(showRequests && (requests.length || (pendingCount && requestsQuery.isLoading)))
   function onSelect(n: Notification) {
     if (!n.readAt) markRead.mutate(n.id)
     navigate(targetPath(n))
@@ -81,28 +98,37 @@ export function NotificationsPage() {
   return (
     <PageShell>
       <main className="notifs">
-        <div data-art="paz" className="feed__head">
-          <div className="feed__eyebrow">{t('notif.eyebrow')}</div>
-          <h1 className="feed__title">{t('nav.notifications')}</h1>
-          <p className="feed__sub">{t('notif.sub')}</p>
-          {unread > 0 && (
-            <button
-              type="button"
-              className="npanel__action notifs__markall"
-              onClick={() => markAllRead.mutate()}
-              disabled={markAllRead.isPending}
-            >
-              {t('notif.markAllRead')}
+        <header className="inbox-head">
+          <div>
+            <h1>{t('nav.notifications')}</h1>
+            {unread > 0 ? (
+              <button type="button" onClick={() => markAllRead.mutate()} disabled={markAllRead.isPending}>
+                <SymbolIcon name="check" size={17} /> {t('notif.markAllRead')}
+              </button>
+            ) : listQuery.isSuccess && <p>{t('notif.caughtUp')}</p>}
+          </div>
+          <InboxArt quiet={!unread} />
+        </header>
+        <div className="inbox-filters">
+          {(Object.keys(filters) as Filter[]).map(key => (
+            <button key={key} aria-pressed={filter === key} onClick={() => setFilter(key)}>
+              {filters[key]}{key === 'unread' && <span>{unread}</span>}
             </button>
-          )}
+          ))}
         </div>
-
-        <div className="filters">
-          <button aria-pressed={!onlyNew} onClick={() => setOnlyNew(false)}>{t('ui.all')}</button>
-          <button aria-pressed={onlyNew} onClick={() => setOnlyNew(true)}>{t('ui.unread')} · {unread}</button>
-        </div>
+        {(listQuery.isError || markRead.isError || markAllRead.isError || (pendingCount > 0 && requestsQuery.isError)) && (
+          <div role="alert" className="inbox-error">
+            {t('notif.failed')}
+            <button onClick={() => {
+              markRead.reset()
+              markAllRead.reset()
+              void listQuery.refetch()
+              if (pendingCount) void requestsQuery.refetch()
+            }}>{t('common.retry')}</button>
+          </div>
+        )}
         <AnimatePresence initial={false}>
-          {requests.length > 0 && (
+          {showRequests && requests.length > 0 && (
             <m.section
               key="requests"
               className="people__requests"
@@ -136,12 +162,11 @@ export function NotificationsPage() {
         )}
 
         {isEmpty && (
-          <div style={{ padding: '40px 0', textAlign: 'center' }}>
-            <SymbolIcon name="bell" size={38} />
-            <p style={{ fontFamily: 'var(--serif)', fontSize: 22, color: 'var(--ink)', margin: 0 }}>
-              {t('notif.emptyTitle')}
-            </p>
-            <p style={{ color: 'var(--muted)', fontSize: 14, marginTop: 8 }}>{t('notif.emptySub')}</p>
+          <div className="inbox-empty" role="status">
+            <SymbolIcon name={filter === 'unread' ? 'check' : 'bell'} size={32} />
+            <h2>{t(filter === 'all' || filter === 'unread' ? 'notif.emptyTitle' : 'notif.filtered')}</h2>
+            {filter === 'all' ? <p>{t('notif.emptySub')}</p> :
+              <button onClick={() => setFilter('all')}>{t('notif.seeAll')}</button>}
           </div>
         )}
 
@@ -153,7 +178,7 @@ export function NotificationsPage() {
                 // Posição corrida na página inteira, para o stagger atravessar
                 // as faixas em vez de reiniciar.
                 const position =
-                  sections.slice(0, secIdx).reduce((sum, prev) => sum + prev.items.length, 0) + itemIdx
+                  visible.slice(0, secIdx).reduce((sum, prev) => sum + prev.items.length, 0) + itemIdx
                 return (
                   <m.li
                     key={n.id}
@@ -161,6 +186,12 @@ export function NotificationsPage() {
                     animate={{ opacity: 1, y: 0, transition: { ...baseTransition, delay: stagger(position) } }}
                   >
                     <NotificationItem notification={n} onSelect={onSelect} />
+                    {!n.readAt && (
+                      <button className="inbox-read" aria-label={t('notif.readOne')} title={t('notif.readOne')}
+                        disabled={markRead.isPending || markAllRead.isPending} onClick={() => markRead.mutate(n.id)}>
+                        <SymbolIcon name="check" size={17} />
+                      </button>
+                    )}
                   </m.li>
                 )
               })}

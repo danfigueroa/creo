@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Avatar } from '@/components/avatar'
-import { Glyph } from '@/components/glyph'
+import { SymbolIcon } from '@/components/symbol'
 import { prayerActionByType } from '@/lib/traditions'
 import { copyFor, relativeTime, type Notification } from '@/lib/notifications'
 
@@ -22,15 +22,25 @@ export function NotificationItem({ notification: n, onSelect, compact }: Props) 
   const action =
     n.type === 'PRAYED' || n.type === 'VERSE_SHARE_PRAYED' ? prayerActionByType(n.payload?.actionType) : undefined
 
+  const icon = action?.type ?? ({
+    GROUP: 'GROUP_ONLY', FRIENDSHIP: 'FRIENDS', MILESTONE: 'THANKSGIVING',
+    VERSE_SHARE: 'EVANGELICAL', PRAYER_REQUEST: 'I_PRAYED'
+  }[n.subjectType] ?? 'bell')
+  const text = copyFor(n)
+  const actor = n.actor?.displayName || n.actor?.username
   return (
     <button
       type="button"
       onClick={() => onSelect(n)}
       className={`notif${compact ? ' notif--compact' : ''}${unread ? ' notif--unread' : ''}`}
     >
-      <Avatar user={actorUser} size={compact ? 'sm' : 'md'} />
+      <span className="inbox-face" data-kind={n.subjectType} aria-hidden>
+        {n.actor && <Avatar user={actorUser} size={compact ? 'sm' : 'md'} />}
+        <span className={n.actor ? 'inbox-badge' : 'inbox-icon'}><SymbolIcon name={icon} size={n.actor ? 14 : 22} /></span>
+      </span>
       <div className="notif__body">
-        <div className="notif__line">{copyFor(n)}</div>
+        <div className="notif__line">{actor && text.startsWith(actor)
+          ? <><strong>{actor}</strong>{text.slice(actor.length)}</> : text}</div>
         <div className="notif__meta">
           {action && (
             <span
@@ -38,7 +48,7 @@ export function NotificationItem({ notification: n, onSelect, compact }: Props) 
               style={{ '--rx-bg': action.bg, '--rx-border': action.border, '--rx-fg': action.fg } as CSSProperties}
             >
               <span className="notif__rx-glyph">
-                <Glyph kind={action.glyph} size={11} />
+                <SymbolIcon name={action.type} size={12} />
               </span>
               {action.label}
             </span>

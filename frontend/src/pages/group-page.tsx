@@ -277,7 +277,6 @@ function GroupMural({
   const navigate = useNavigate()
   const canPostAnnouncement = !!myRole && ROLE_RANK[myRole] >= ROLE_RANK.MODERATOR
   const [page, setPage] = useState(1)
-  const [lastHit, setLastHit] = useState<{ subjectId: string; actionType: string; fxID: number } | null>(null)
   const openComposer = useComposerStore((state) => state.openComposer)
   const pageSize = 10
 
@@ -331,7 +330,6 @@ function GroupMural({
           )
         })
       }
-      setLastHit({ subjectId, actionType, fxID: Date.now() })
       return { previous }
     },
     onError: (_e, _v, ctx) => {
@@ -395,7 +393,6 @@ function GroupMural({
                 prayerActions={prayerActions}
                 onPray={(subjectId, actionType, kind) => prayMutation.mutate({ subjectId, actionType, kind })}
                 isPrayPending={prayMutation.isPending}
-                lastPrayerHit={lastHit}
                 groupNameById={groupNameById}
                 formatDate={formatDate}
               />

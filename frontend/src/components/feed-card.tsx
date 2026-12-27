@@ -1,3 +1,4 @@
+import { PrayerButton } from '@/components/prayer-button'
 import { SymbolIcon } from '@/components/symbol'
 import { ReactNode, memo, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
@@ -140,7 +141,6 @@ export function flattenFeedItem(raw: RawFeedItem): FeedCardItem {
   return { kind: 'ANNOUNCEMENT', ...raw.announcement }
 }
 
-type PrayerHit = { subjectId: string; actionType: string; fxID: number } | null
 
 type FeedCardProps = {
   item: FeedCardItem
@@ -148,7 +148,6 @@ type FeedCardProps = {
   prayerActions: PrayerAction[]
   onPray: (subjectId: string, actionType: string, kind: FeedSubjectKind) => void
   isPrayPending: boolean
-  lastPrayerHit: PrayerHit
   groupNameById: Map<string, string>
   formatDate: (value: string) => string
 }
@@ -264,7 +263,6 @@ function PrayerCard({
   prayerActions,
   onPray,
   isPrayPending,
-  lastPrayerHit,
   formatDate
 }: PrayerCardProps) {
   const { t } = useTranslation()
@@ -334,12 +332,10 @@ function PrayerCard({
       <footer className="post__foot" onClick={(e) => e.stopPropagation()}>
         <div className="post__reactions">
           {prayerActions.map((action) => (
-            <ReactionPill
+            <PrayerButton
               key={`${item.id}-${action.type}`}
               action={action}
               count={item.prayerTypeCounts?.[action.type] ?? 0}
-              triggered={lastPrayerHit?.subjectId === item.id && lastPrayerHit?.actionType === action.type}
-              triggerKey={lastPrayerHit?.fxID}
               disabled={isPrayPending}
               onPress={() => onPray(item.id, action.type, 'PRAYER_REQUEST')}
             />
@@ -353,68 +349,6 @@ function PrayerCard({
         )}
       </footer>
     </article>
-  )
-}
-
-type ReactionPillProps = {
-  action: PrayerAction
-  count: number
-  triggered: boolean
-  triggerKey?: number
-  disabled: boolean
-  onPress: () => void
-}
-
-function ReactionPill({ action, count, triggered, triggerKey, disabled, onPress }: ReactionPillProps) {
-  const [bursts, setBursts] = useState<number[]>([])
-  const [pop, setPop] = useState(false)
-  const seenTrigger = useRef<number | undefined>(undefined)
-
-  // External trigger: when an optimistic prayer happens (parent set lastPrayerHit
-  // with a fresh fxID for this action), play the burst once for that key.
-  useEffect(() => {
-    if (!triggered || !triggerKey || seenTrigger.current === triggerKey) return
-    seenTrigger.current = triggerKey
-    setPop(true)
-    const popTimer = window.setTimeout(() => setPop(false), 380)
-    setBursts((b) => [...b, triggerKey])
-    const burstTimer = window.setTimeout(
-      () => setBursts((b) => b.filter((x) => x !== triggerKey)),
-      900
-    )
-    return () => {
-      window.clearTimeout(popTimer)
-      window.clearTimeout(burstTimer)
-    }
-  }, [triggered, triggerKey])
-
-  const styleVars = {
-    ['--rx-bg' as any]: action.bg,
-    ['--rx-border' as any]: action.border,
-    ['--rx-fg' as any]: action.fg,
-    ['--rx-dot' as any]: action.dot
-  } as Record<string, string>
-
-  return (
-    <button
-      type="button"
-      onClick={onPress}
-      disabled={disabled}
-      className={`rx ${count > 0 ? 'rx--on' : ''} ${pop ? 'rx--pop' : ''}`}
-      style={styleVars}
-      aria-label={`${action.label}${count ? `, ${count}` : ''}`}
-    >
-      <span className="rx__symbol" aria-hidden>
-        <SymbolIcon name={action.type} />
-      </span>
-      <span className="rx__label">{action.label}</span>
-      {count > 0 && <span className="rx__count">{count}</span>}
-      {bursts.map((id) => (
-        <span key={id} className="rx__burst" aria-hidden>
-          <SymbolIcon name={action.type} />
-        </span>
-      ))}
-    </button>
   )
 }
 
@@ -681,7 +615,7 @@ type VerseCardProps = Omit<FeedCardProps, 'item'> & { item: VerseFeedItem }
 // VerseCard renders a shared verse of the day. It reuses the `.post` shell,
 // header and reaction footer of PrayerCard — only the middle differs: the verse
 // itself is the hero, and the author's comment sits under it.
-function VerseCard({ item, viewerId, prayerActions, onPray, isPrayPending, lastPrayerHit, formatDate }: VerseCardProps) {
+function VerseCard({ item, viewerId, prayerActions, onPray, isPrayPending, formatDate }: VerseCardProps) {
   const { t } = useTranslation()
   const isOwner = viewerId === item.authorId
   const fullDate = formatDate(item.createdAt)
@@ -746,12 +680,10 @@ function VerseCard({ item, viewerId, prayerActions, onPray, isPrayPending, lastP
       <footer className="post__foot" onClick={(e) => e.stopPropagation()}>
         <div className="post__reactions">
           {prayerActions.map((action) => (
-            <ReactionPill
+            <PrayerButton
               key={`${item.id}-${action.type}`}
               action={action}
               count={item.prayerTypeCounts?.[action.type] ?? 0}
-              triggered={lastPrayerHit?.subjectId === item.id && lastPrayerHit?.actionType === action.type}
-              triggerKey={lastPrayerHit?.fxID}
               disabled={isPrayPending}
               onPress={() => onPray(item.id, action.type, 'VERSE_SHARE')}
             />

@@ -1,3 +1,4 @@
+import { PrayerButton } from '@/components/prayer-button'
 import { SymbolIcon } from '@/components/symbol'
 import { useEffect, useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -363,28 +364,8 @@ export function RequestDetailPage() {
                   const count = data.prayerTypeCounts?.[action.type] ?? 0
                   const active = !!optimisticActive[action.type]
                   return (
-                    <button
-                      key={action.type}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => handlePress(action)}
-                      disabled={pray.isPending}
-                      className={`rx ${active ? 'rx--on' : ''}`}
-                      style={
-                        {
-                          '--rx-bg': action.bg,
-                          '--rx-border': action.border,
-                          '--rx-fg': action.fg,
-                          '--rx-dot': action.dot
-                        } as Record<string, string>
-                      }
-                    >
-                      <span className="rx__symbol" aria-hidden>
-                        <SymbolIcon name={action.type} />
-                      </span>
-                      <span className="rx__label">{action.label}</span>
-                      {count > 0 && <span className="rx__count">{count}</span>}
-                    </button>
+                    <PrayerButton key={action.type} action={action} count={count} active={active}
+                      disabled={pray.isPending} onPress={() => handlePress(action)} />
                   )
                 })}
               </div>

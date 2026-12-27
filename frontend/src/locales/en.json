@@ -553,6 +553,11 @@
     "answerError": "Couldn't mark as answered."
   },
   "notif": {
+    "prayers": "Prayers",
+    "readOne": "Mark as read",
+    "filtered": "No notifications in this filter",
+    "failed": "Could not update your notifications.",
+    "caughtUp": "You’ve read all your notifications.",
     "verseSharePrayed": "{{name}} prayed with the verse you shared",
     "eyebrow": "Community",
     "sub": "Who prayed, who updated, who reached out.",

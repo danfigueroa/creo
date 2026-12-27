@@ -50,7 +50,6 @@ function formatPostDate(value: string) {
 export function FeedPage() {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const [lastPrayerHit, setLastPrayerHit] = useState<{ subjectId: string; actionType: string; fxID: number } | null>(null)
   const openComposer = useComposerStore((s) => s.openComposer)
   const [searchParams, setSearchParams] = useSearchParams()
   const rawScope = searchParams.get('scope') as FeedScope | null
@@ -120,7 +119,6 @@ export function FeedPage() {
           )
         })
       }
-      setLastPrayerHit({ subjectId, actionType, fxID: Date.now() })
       return { previous }
     },
     onError: (_err, _vars, ctx) => {
@@ -164,14 +162,6 @@ export function FeedPage() {
   // Troca de aba/página faz crossfade da lista inteira; refetch da mesma página
   // não (a chave não muda) — só os itens novos ou removidos se animam.
   const listKey = useSettledKey(`${scope}-${page}`, !!feedData && !query.isPlaceholderData)
-
-  useEffect(() => {
-    if (!lastPrayerHit) {
-      return
-    }
-    const timer = window.setTimeout(() => setLastPrayerHit(null), 900)
-    return () => window.clearTimeout(timer)
-  }, [lastPrayerHit])
 
   // Prefetch de outra aba só quando o usuário sinaliza intenção (hover/focus),
   // em vez de disparar 3 GETs extras a cada mount/troca de página.
@@ -354,7 +344,6 @@ export function FeedPage() {
                       prayerActions={prayerActions}
                       onPray={handlePray}
                       isPrayPending={prayMutation.isPending}
-                      lastPrayerHit={lastPrayerHit}
                       groupNameById={groupNameById}
                       formatDate={formatPostDate}
                     />
