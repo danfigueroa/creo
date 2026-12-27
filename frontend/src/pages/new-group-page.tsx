@@ -87,7 +87,7 @@ export function NewGroupPage() {
   return (
     <PageShell>
       <main className="canvas">
-        <div className="feed__head">
+        <div data-art="lago" className="feed__head">
           <div className="feed__eyebrow">{t('newGroup.eyebrow')}</div>
           <h1 className="feed__title">{t('newGroup.title')}</h1>
           <p className="feed__sub">{t('newGroup.sub')}</p>

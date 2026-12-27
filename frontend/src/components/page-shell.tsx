@@ -580,21 +580,21 @@ export function PageShell({ children }: PropsWithChildren) {
               <Link
                 to="/profile"
                 onClick={() => setMenuOpen(false)}
-                className="block px-4 py-2.5 text-sm text-[var(--ink-2)] hover:bg-[rgba(14,74,83,0.06)] hover:text-[var(--ink)]"
+                className="block px-4 py-2.5 text-sm text-[var(--ink-2)] hover:bg-[rgba(53,35,57,0.06)] hover:text-[var(--ink)]"
               >
                 {t('shell.viewProfile')}
               </Link>
               <Link
                 to="/profile?s=prefs"
                 onClick={() => setMenuOpen(false)}
-                className="block px-4 py-2.5 text-sm text-[var(--ink-2)] hover:bg-[rgba(14,74,83,0.06)] hover:text-[var(--ink)]"
+                className="block px-4 py-2.5 text-sm text-[var(--ink-2)] hover:bg-[rgba(53,35,57,0.06)] hover:text-[var(--ink)]"
               >
                 {t('shell.language')}
               </Link>
               <button
                 type="button"
                 onClick={onLogout}
-                className="block w-full px-4 py-2.5 text-left text-sm text-[var(--ink-2)] hover:bg-[rgba(14,74,83,0.06)] hover:text-[var(--ink)]"
+                className="block w-full px-4 py-2.5 text-left text-sm text-[var(--ink-2)] hover:bg-[rgba(53,35,57,0.06)] hover:text-[var(--ink)]"
               >
                 {t('shell.logout')}
               </button>
@@ -652,8 +652,12 @@ export function PageShell({ children }: PropsWithChildren) {
                 <line x1="11.8" y1="11.8" x2="15" y2="15" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
               </svg>
             </button>
-            <button type="button" className="btn btn--primary top__new" onClick={() => openComposer()}>
-              {t('shell.newIntention')}
+            <button type="button" className="btn btn--primary top__new" aria-label={t('shell.newIntention')} onClick={() => openComposer()}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <line x1="12" y1="6" x2="12" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span>{t('shell.newIntention')}</span>
             </button>
             <NotificationBell unread={unreadCount} friendRequests={friendRequestCount} ring={bellRing} />
           </div>
@@ -662,9 +666,9 @@ export function PageShell({ children }: PropsWithChildren) {
         {/* Transição de rota só de entrada: cada página monta o próprio shell, e
             segurar a rota anterior para animar a saída exigiria reestruturar o
             router. O fade curto já tira o "estalo" da troca de tela. */}
-        <m.main key={location.pathname} variants={fadeUp} initial="hidden" animate="show">
+        <m.div className="page" key={location.pathname} variants={fadeUp} initial="hidden" animate="show">
           {children}
-        </m.main>
+        </m.div>
       </div>
 
       {/* "Criar grupo" is intentionally absent: /groups already carries two CTAs
@@ -711,15 +715,6 @@ export function PageShell({ children }: PropsWithChildren) {
           <span>{t('shell.profile')}</span>
         </NavLink>
       </nav>
-
-      {/* Mobile counterpart of the topbar's "Nova intenção" button, which scrolls
-          away with the bar. Hidden above 900px by CSS. */}
-      <button type="button" className="fab" onClick={() => openComposer()} aria-label={t('shell.newIntention')}>
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <line x1="12" y1="6" x2="12" y2="18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <line x1="6" y1="12" x2="18" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        </svg>
-      </button>
 
       <AnimatePresence>
       {sheetOpen && (

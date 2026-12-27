@@ -118,7 +118,7 @@ export function FriendsPage() {
   return (
     <PageShell>
       <main className="canvas">
-        <div className="feed__head">
+        <div data-art="caminho" className="feed__head">
           <div className="feed__eyebrow">{t('friends.eyebrow')}</div>
           <h1 className="feed__title">{t('friends.title')}</h1>
           <p className="feed__sub">{t('friends.sub')}</p>

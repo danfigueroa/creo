@@ -247,7 +247,7 @@ export function NewRequestModal({ open, onClose, onCreated, defaultGroupId }: Pr
                     className={`flex items-start gap-3 rounded-2xl border px-3 py-3 text-left transition ${
                       active
                         ? 'border-primary bg-primary/10 shadow-[0_10px_24px_-16px_var(--fx-ring)]'
-                        : 'border-primary bg-panel hover:bg-primary/5'
+                        : 'border-primary/15 bg-panel hover:bg-primary/5'
                     }`}
                   >
                     <span className="text-xl leading-none" aria-hidden>{option.emoji}</span>
@@ -276,7 +276,7 @@ export function NewRequestModal({ open, onClose, onCreated, defaultGroupId }: Pr
                     className={`flex h-full flex-col gap-2 rounded-2xl border px-4 py-3 text-left transition ${
                       active
                         ? 'border-primary bg-primary/10 shadow-[0_10px_24px_-16px_var(--fx-ring)]'
-                        : 'border-primary bg-panel hover:bg-primary/5'
+                        : 'border-primary/15 bg-panel hover:bg-primary/5'
                     }`}
                   >
                     <span className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold ${active ? 'bg-primary text-onPrimary' : 'bg-primary/10 text-primary'}`}>
@@ -291,7 +291,7 @@ export function NewRequestModal({ open, onClose, onCreated, defaultGroupId }: Pr
           </div>
 
           {visibility === 'GROUP_ONLY' && (
-            <div className="rounded-2xl border border-primary bg-panel p-4">
+            <div className="rounded-2xl border border-primary/15 bg-panel p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{t('request.selectGroupsLabel')}</p>
                 {hasGroups && (
@@ -329,7 +329,7 @@ export function NewRequestModal({ open, onClose, onCreated, defaultGroupId }: Pr
             </div>
           )}
 
-          <div className="rounded-2xl border border-primary bg-panel p-4">
+          <div className="rounded-2xl border border-primary/15 bg-panel p-4">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 checked={allowAnonymous}
@@ -366,7 +366,7 @@ export function NewRequestModal({ open, onClose, onCreated, defaultGroupId }: Pr
             </div>
           </div>
 
-          {error && <p role="alert" className="rounded-xl border border-primary bg-panel px-3 py-2 text-sm text-primary">{error}</p>}
+          {error && <p role="alert" className="rounded-xl border border-primary/15 bg-panel px-3 py-2 text-base sm:text-sm text-primary">{error}</p>}
           </div>
         </form>
       </m.div>

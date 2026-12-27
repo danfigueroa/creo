@@ -3,18 +3,18 @@
 @tailwind utilities;
 
 :root {
-  /* Editorial palette — warm cream surfaces + deep teal ink. Single-color identity. */
-  --bg: #F0E6D0;
-  --bg-soft: #F6EDD8;
-  --card: #FBF4DF;
-  --card-2: #FCF7E5;
-  --ink: #0E4A53;
-  --ink-2: #1B6470;
-  --ink-3: #3F8089;
-  --muted: #6F8084;
-  --muted-2: #93A0A3;
-  --line: rgba(14, 74, 83, 0.08);
-  --line-2: rgba(14, 74, 83, 0.14);
+  /* Aurora — plum, terracotta and porcelain. */
+  --bg: #FCF9F6;
+  --bg-soft: #F8EFF0;
+  --card: #FFFFFF;
+  --card-2: #FCF4EC;
+  --ink: #352339;
+  --ink-2: #593D57;
+  --ink-3: #954326;
+  --muted: #705F6D;
+  --muted-2: #827080;
+  --line: rgba(53, 35, 57, 0.08);
+  --line-2: rgba(53, 35, 57, 0.14);
 
   /* Aliases — old token names map to the new palette so existing class users
      (text-primary, bg-panel, border-primary/40, etc.) keep working. */
@@ -29,56 +29,55 @@
   --text: var(--ink);
   --text-muted: var(--muted);
   --on-primary: var(--bg);
-  --bg-rgb: 240 230 208;
-  --bg-soft-rgb: 246 237 216;
-  --panel-rgb: 251 244 223;
-  --primary-rgb: 14 74 83;
-  --primary-strong-rgb: 27 100 112;
-  --secondary-rgb: 14 74 83;
-  --accent-rgb: 14 74 83;
-  --slate-rgb: 111 128 132;
-  --muted-rgb: 111 128 132;
-  --on-primary-rgb: 240 230 208;
-  --ink-rgb: 14 74 83;
-  --shadow-rgb: 14, 74, 83;
+  --bg-rgb: 252 249 246;
+  --bg-soft-rgb: 248 239 240;
+  --panel-rgb: 255 255 255;
+  --primary-rgb: 53 35 57;
+  --primary-strong-rgb: 89 61 87;
+  --secondary-rgb: 53 35 57;
+  --accent-rgb: 53 35 57;
+  --slate-rgb: 112 95 109;
+  --muted-rgb: 112 95 109;
+  --on-primary-rgb: 252 249 246;
+  --ink-rgb: 53 35 57;
+  --shadow-rgb: 53, 35, 57;
   --chip-border: var(--line-2);
   --chip-bg: transparent;
   --chip-text: var(--muted);
-  --chip-hover-bg: rgba(14, 74, 83, 0.06);
+  --chip-hover-bg: rgba(53, 35, 57, 0.06);
   --chip-active-bg: var(--ink);
   --chip-active-border: var(--ink);
   --chip-active-text: var(--bg);
-  --fx-ring: rgba(14, 74, 83, 0.35);
-  --fx-rgb: 14, 74, 83;
+  --fx-ring: rgba(53, 35, 57, 0.35);
+  --fx-rgb: 53, 35, 57;
   --count-muted: var(--muted);
   --count-hit: var(--ink);
-  --bg-radial-a: rgba(14, 74, 83, 0.05);
-  --bg-radial-b: rgba(14, 74, 83, 0.04);
+  --bg-radial-a: rgba(53, 35, 57, 0.05);
+  --bg-radial-b: rgba(53, 35, 57, 0.04);
 
   /* New design tokens (radii + shadows) */
   --r-1: 6px;
   --r-2: 10px;
-  --r-3: 14px;
-  --r-4: 18px;
+  --r-3: 20px;
+  --r-4: 26px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 0 rgba(14, 74, 83, 0.04);
-  --shadow-2: 0 8px 24px -10px rgba(14, 74, 83, 0.18), 0 2px 4px rgba(14, 74, 83, 0.04);
+  --shadow-1: 0 1px 0 rgba(53, 35, 57, 0.04);
+  --shadow-2: 0 8px 24px -10px rgba(53, 35, 57, 0.18), 0 2px 4px rgba(53, 35, 57, 0.04);
 
   /* Type stack */
-  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --serif: "Fraunces Variable", Georgia, serif;
+  --sans: "DM Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Fixed-chrome metrics. Every page canvas reserves its bottom clearance from
-     --chrome-b instead of hardcoding a number, so the mobile tab bar and the
-     compose FAB only have to be measured in one place. Requires
+     --chrome-b instead of hardcoding a number, so the mobile tab bar only has to be measured in one place. Requires
      viewport-fit=cover in index.html for --safe-b to resolve to anything. */
   --safe-b: env(safe-area-inset-bottom, 0px);
   --tabbar-h: 0px; /* desktop has no tab bar; the mobile query raises it */
   --chrome-b: calc(var(--tabbar-h) + var(--safe-b) + 24px);
 
   /* Stacking scale — keep new overlays on these steps.
-     5 sticky topbar (desktop) · 40 mobile tab bar · 41 compose FAB ·
+     5 sticky topbar · 40 mobile tab bar ·
      45 dropdowns and card menus · 60 mobile search sheet ·
      90 confirm dialog · 100 modal veil · 110 toasts */
 }
@@ -535,7 +534,7 @@ textarea::placeholder {
 }
 
 .navitem:hover {
-  background: rgba(14, 74, 83, 0.06);
+  background: rgba(53, 35, 57, 0.06);
   color: var(--ink);
 }
 
@@ -626,7 +625,7 @@ textarea::placeholder {
   font-family: inherit;
   color: inherit;
 }
-.side__me:hover { background: rgba(14, 74, 83, 0.06); }
+.side__me:hover { background: rgba(53, 35, 57, 0.06); }
 .side__me-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; flex: 1; }
 .side__me-name { font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side__me-handle { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -832,16 +831,7 @@ textarea::placeholder {
 }
 .npanel__foot:hover { background: var(--card-2); color: var(--ink); }
 
-/* ---------- Stage main: shared canvas for non-feed pages ----------------- */
-
-.stage > main {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 32px 36px 80px;
-}
-
-/* The .feed canvas is narrower (720px) for an editorial reading column. */
+.page { min-width: 0; }
 
 .feed {
   width: 100%;
@@ -849,10 +839,6 @@ textarea::placeholder {
   margin: 0 auto;
   padding: 40px 36px 80px;
 }
-
-/* Avoid double padding when a page uses .feed inside .stage > main. */
-.stage > main > .feed:only-child { padding: 0; }
-.stage > main:has(> .feed) { padding: 8px 36px 60px; }
 
 .feed__head { margin-bottom: 28px; }
 
@@ -892,7 +878,6 @@ textarea::placeholder {
   gap: 4px;
   border-bottom: 1px solid var(--line);
   margin: 28px 0 24px;
-  --tab-w: 96px;
 }
 
 .tab {
@@ -900,7 +885,6 @@ textarea::placeholder {
   font-size: 14px;
   font-weight: 500;
   color: var(--muted);
-  width: var(--tab-w);
   text-align: left;
   position: relative;
   transition: color 160ms ease;
@@ -911,18 +895,6 @@ textarea::placeholder {
 }
 .tab:hover { color: var(--ink-2); }
 .tab.is-on { color: var(--ink); font-weight: 600; }
-
-.tabs__ink {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: var(--tab-w);
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px 2px 0 0;
-  transform: translateX(calc(var(--idx) * (var(--tab-w) + 4px)));
-  transition: transform 280ms cubic-bezier(.7,.1,.2,1);
-}
 
 /* ---------- Composer ----------------------------------------------------- */
 
@@ -1086,7 +1058,7 @@ textarea::placeholder {
   border-radius: var(--r-pill);
   white-space: nowrap;
   color: var(--ink);
-  background: rgba(14, 74, 83, 0.1);
+  background: rgba(53, 35, 57, 0.1);
   border: 1px solid var(--ink);
   margin-right: 8px;
 }
@@ -1101,7 +1073,7 @@ textarea::placeholder {
   letter-spacing: 0.10em;
   text-transform: uppercase;
   color: var(--muted);
-  background: rgba(14, 74, 83, 0.06);
+  background: rgba(53, 35, 57, 0.06);
   border: 1px solid var(--line-2);
   border-radius: var(--r-pill);
   white-space: nowrap;
@@ -1182,7 +1154,7 @@ textarea::placeholder {
   cursor: pointer;
   font-family: inherit;
 }
-.post__edit:hover { color: var(--ink); background: rgba(14, 74, 83, 0.06); }
+.post__edit:hover { color: var(--ink); background: rgba(53, 35, 57, 0.06); }
 
 .post__title {
   font-family: var(--serif);
@@ -1374,7 +1346,7 @@ textarea::placeholder {
   font-size: inherit;
 }
 .pager__btn:disabled { color: var(--muted-2); cursor: default; }
-.pager__btn:not(:disabled):hover { background: rgba(14, 74, 83, 0.06); color: var(--ink); }
+.pager__btn:not(:disabled):hover { background: rgba(53, 35, 57, 0.06); color: var(--ink); }
 
 .pager__nums { display: flex; gap: 4px; }
 .pager__num {
@@ -1388,7 +1360,7 @@ textarea::placeholder {
   cursor: pointer;
   font-family: inherit;
 }
-.pager__num:not(.is-on):hover { background: rgba(14, 74, 83, 0.06); color: var(--ink); }
+.pager__num:not(.is-on):hover { background: rgba(53, 35, 57, 0.06); color: var(--ink); }
 .pager__num.is-on {
   background: var(--ink);
   color: var(--bg);
@@ -1399,13 +1371,13 @@ textarea::placeholder {
 
 @media (max-width: 900px) {
   /* Raising --tabbar-h on :root re-resolves --chrome-b (also declared on :root),
-     so every canvas picks up the tab bar + FAB clearance at once. */
+     so every canvas picks up the tab bar clearance at once. */
   :root {
     /* .mobile-tabbar sets this as an explicit height, so the token is the real
-       measurement rather than a guess — the FAB offset, the toast offset and
+       measurement rather than a guess — the toast offset and
        --chrome-b are all derived from it. */
     --tabbar-h: 62px;
-    --chrome-b: calc(var(--tabbar-h) + var(--safe-b) + 88px);
+    --chrome-b: calc(var(--tabbar-h) + var(--safe-b) + 24px);
   }
 
   .app { grid-template-columns: 1fr; }
@@ -1415,13 +1387,7 @@ textarea::placeholder {
   .stage { border-left: 0; }
   .feed { padding: 28px 20px var(--chrome-b); }
 
-  /* The topbar scrolls away with the page: the fixed bottom tab bar is the only
-     persistent chrome. It also collapses to a single opaque row — the previous
-     rules put .top__search and .top__actions on `grid-column: 1 / -1`, which
-     auto-flowed them onto separate rows and made a ~140px sticky bar whose
-     translucent background showed the content sliding underneath. */
   .top {
-    position: static;
     gap: 8px;
     padding: 10px 16px;
     background: var(--bg);
@@ -1429,28 +1395,8 @@ textarea::placeholder {
   }
   .top__brand { display: flex; }
   .top__search { display: none; }
-  .top__new { display: none; }
+  .top__new span { display: none; }
   .iconbtn.top__searchbtn { display: grid; }
-
-  .stage > main { padding: 22px 20px var(--chrome-b); }
-  .stage > main:has(> .feed) { padding: 4px 20px var(--chrome-b); }
-
-  /* Fluid tab widths so the four feed tabs always fit (96px each totalled 408px
-     and got silently clipped by body's overflow-x: hidden on a 375px screen).
-     --tab-w must stay a LENGTH, never a percentage: .tabs__ink translates by
-     calc(var(--idx) * (var(--tab-w) + 4px)), and percentages inside translateX
-     resolve against the ink's own width instead of the container, which would
-     leave the underline far short of its tab. The width tracks the container:
-     100vw less the 20px gutters on .stage > main, capped by .feed's own
-     max-width of 720px (without that min(), viewports over 760px let the tabs
-     flex-shrink while the absolutely positioned ink kept the wider value), less
-     the three 4px gaps, split four ways. flex-shrink: 0 keeps sub-pixel
-     rounding from reintroducing the same drift. */
-  .tabs { --tab-w: calc((min(100vw - 40px, 720px) - 12px) / 4); margin: 20px 0 18px; }
-  .tab { font-size: 12.5px; flex-shrink: 0; }
-  /* Skips .tab--auto (/profile), which sets its own width and padding-right
-     further down the file and would otherwise end up asymmetric. */
-  .tab:not(.tab--auto) { padding: 11px 2px; text-align: center; }
 }
 
 /* ============================================================================
@@ -1532,7 +1478,7 @@ textarea::placeholder {
   cursor: pointer;
   font-family: inherit;
 }
-.detail__back:hover { background: rgba(14, 74, 83, 0.06); color: var(--ink); }
+.detail__back:hover { background: rgba(53, 35, 57, 0.06); color: var(--ink); }
 
 .detail__post {
   background: var(--card);
@@ -1543,7 +1489,7 @@ textarea::placeholder {
 }
 .answered-banner {
   border: 1px solid var(--ink);
-  background: rgba(14, 74, 83, 0.06);
+  background: rgba(53, 35, 57, 0.06);
   border-radius: var(--r-2);
   padding: 14px 16px;
   margin-bottom: 20px;
@@ -1706,7 +1652,7 @@ textarea::placeholder {
   cursor: pointer;
   font-family: inherit;
 }
-.update__add:hover { color: var(--ink); border-color: var(--ink-3); background: rgba(14, 74, 83, 0.06); }
+.update__add:hover { color: var(--ink); border-color: var(--ink-3); background: rgba(53, 35, 57, 0.06); }
 
 .share { display: flex; gap: 8px; flex-wrap: wrap; }
 .share__chip {
@@ -2356,7 +2302,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   background: var(--card);
   border: 1px solid var(--line-2);
   border-radius: 18px;
-  box-shadow: 0 24px 60px -20px rgba(14, 74, 83, 0.35);
+  box-shadow: 0 24px 60px -20px rgba(53, 35, 57, 0.35);
   display: flex;
   flex-direction: column;
   max-height: 90vh;
@@ -2389,7 +2335,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   border: 0;
   cursor: pointer;
 }
-.modal__close:hover { background: rgba(14, 74, 83, 0.06); color: var(--ink); }
+.modal__close:hover { background: rgba(53, 35, 57, 0.06); color: var(--ink); }
 
 .modal__body { padding: 18px 20px; overflow-y: auto; }
 .modal__row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
@@ -2797,7 +2743,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   cursor: pointer;
   font-family: inherit;
 }
-.onb__back:hover:not(:disabled) { color: var(--ink); background: rgba(14, 74, 83, 0.06); }
+.onb__back:hover:not(:disabled) { color: var(--ink); background: rgba(53, 35, 57, 0.06); }
 .onb__back:disabled { opacity: 0.3; cursor: default; }
 .onb__step-num {
   margin: 0 auto;
@@ -2818,7 +2764,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   cursor: pointer;
   font-family: inherit;
 }
-.onb__skip:hover { color: var(--ink); background: rgba(14, 74, 83, 0.06); }
+.onb__skip:hover { color: var(--ink); background: rgba(53, 35, 57, 0.06); }
 .onb__cta { padding: 10px 22px; }
 
 /* ---------- Welcome (apresentação + login) ------------------------------ */
@@ -3182,37 +3128,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
 }
 
 /* Hero */
-.lp-hero {
-  position: relative;
-  isolation: isolate;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 32px 112px;
-  min-height: min(860px, calc(100svh - 60px));
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 56px;
-  align-items: center;
-}
-.lp-hero__glow {
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(40px);
-  pointer-events: none;
-  animation: lpDrift 18s ease-in-out infinite alternate;
-}
-.lp-hero__glow--a {
-  width: 620px; height: 520px;
-  left: -180px; top: -120px;
-  background: radial-gradient(closest-side, oklch(0.95 0.05 80 / 0.9), transparent);
-}
-.lp-hero__glow--b {
-  width: 560px; height: 560px;
-  right: -160px; bottom: -40px;
-  background: radial-gradient(closest-side, oklch(0.88 0.05 195 / 0.45), transparent);
-  animation-delay: -9s;
-}
+.lp-hero { position: relative; isolation: isolate; }
 @keyframes lpDrift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to   { transform: translate3d(40px, 30px, 0) scale(1.08); }
@@ -3231,14 +3147,14 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   color: var(--ink-2);
   margin: 0 0 26px;
 }
-.lp-pill__dot, .lp-toast__dot {
+.lp-toast__dot {
   position: relative;
   width: 8px; height: 8px;
   border-radius: 50%;
   background: oklch(0.65 0.13 145);
   flex-shrink: 0;
 }
-.lp-pill__dot::after, .lp-toast__dot::after {
+.lp-toast__dot::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -3322,7 +3238,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   z-index: 1;
   margin-top: 64px;
   width: 96%;
-  box-shadow: 0 1px 0 rgba(14, 74, 83, 0.04), 0 40px 80px -36px rgba(14, 74, 83, 0.35);
+  box-shadow: 0 1px 0 rgba(53, 35, 57, 0.04), 0 40px 80px -36px rgba(53, 35, 57, 0.35);
 }
 .lp-demo__post:hover { background: var(--card); border-color: var(--line); }
 .lp-demo__prayed {
@@ -3354,7 +3270,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   color: var(--bg);
   font-size: 13.5px;
   white-space: nowrap;
-  box-shadow: 0 18px 40px -16px rgba(14, 74, 83, 0.55);
+  box-shadow: 0 18px 40px -16px rgba(53, 35, 57, 0.55);
 }
 .lp-toast b { font-weight: 600; }
 .lp-rx-static { cursor: default; }
@@ -3451,7 +3367,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   border: 1px solid var(--line);
   border-radius: var(--r-4);
   padding: 24px;
-  box-shadow: 0 1px 0 rgba(14, 74, 83, 0.04), 0 36px 70px -40px rgba(14, 74, 83, 0.35);
+  box-shadow: 0 1px 0 rgba(53, 35, 57, 0.04), 0 36px 70px -40px rgba(53, 35, 57, 0.35);
 }
 .lp-mock.post:hover { background: var(--card); border-color: var(--line); }
 .lp-mock__trads { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -3572,7 +3488,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
 .lp-seg__label { position: relative; }
 .lp-try__demo { position: relative; }
 .lp-try__post {
-  box-shadow: 0 1px 0 rgba(14, 74, 83, 0.04), 0 40px 80px -40px rgba(14, 74, 83, 0.35);
+  box-shadow: 0 1px 0 rgba(53, 35, 57, 0.04), 0 40px 80px -40px rgba(53, 35, 57, 0.35);
 }
 .lp-try__post:hover { background: var(--card); border-color: var(--line); }
 .lp-try__toast {
@@ -3622,7 +3538,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   width: 18px; height: 18px;
   border-radius: 50%;
   background: var(--card);
-  box-shadow: 0 1px 3px rgba(14, 74, 83, 0.25);
+  box-shadow: 0 1px 3px rgba(53, 35, 57, 0.25);
   transition: transform 240ms cubic-bezier(.2,.7,.2,1);
 }
 .lp-switch input:checked + .lp-switch__track { background: var(--ink); }
@@ -3958,7 +3874,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   padding: 18px 18px 24px;
   background: var(--bg);
   border-radius: 22px;
-  box-shadow: 0 30px 80px -20px rgba(14, 74, 83, 0.45);
+  box-shadow: 0 30px 80px -20px rgba(53, 35, 57, 0.45);
 }
 .lp-auth__top { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px; }
 .lp-auth__close {
@@ -3979,12 +3895,6 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
 /* Os breakpoints do landing são 1100/640, não os 900 do shell autenticado. */
 @media (max-width: 1100px) {
   .lp-nav__links { display: none; }
-  .lp-hero {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    padding: 40px 32px 96px;
-    gap: 24px;
-  }
   .lp-hero__demo { max-width: 560px; width: 100%; margin: 0 auto; }
   .lp-section { padding: 88px 32px; }
   .lp-how__grid { grid-template-columns: 1fr; }
@@ -4003,10 +3913,6 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   .lp-nav__inner { padding: 12px 16px; gap: 12px; }
   .lp-nav__lang { display: none; }
   .lp-nav__actions .btn { padding: 9px 14px; }
-  .lp-hero { padding: 28px 16px 80px; }
-  .lp-hero__title { font-size: 48px; }
-  .lp-hero__lede { font-size: 17px; }
-  .lp-hero__actions .btn { flex: 1 1 100%; }
   .lp-demo { padding: 48px 0 56px; }
   .lp-demo__verse { right: 0; width: 78%; }
   .lp-demo__post { width: 100%; }
@@ -4122,7 +4028,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   color: var(--ink-2);
   cursor: pointer;
 }
-.searchsheet__back:active { background: rgba(14, 74, 83, 0.08); }
+.searchsheet__back:active { background: rgba(53, 35, 57, 0.08); }
 
 .searchsheet__field {
   display: flex;
@@ -4155,32 +4061,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   -webkit-overflow-scrolling: touch;
 }
 
-/* ---------- Compose FAB (mobile) ----------------------------------------- */
-
-/* "Nova intenção" lives in the topbar on desktop, but that bar scrolls away on
-   mobile, so the primary action gets a thumb-reachable button instead. */
-.fab {
-  display: none;
-  position: fixed;
-  right: 16px;
-  bottom: calc(var(--tabbar-h) + var(--safe-b) + 16px);
-  z-index: 41;
-  width: 56px;
-  height: 56px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  box-shadow: var(--shadow-2);
-  cursor: pointer;
-  transition: transform 160ms ease, background 160ms ease;
-}
-.fab:active { transform: scale(0.94); }
-
 @media (max-width: 900px) {
-  .fab { display: grid; }
-
   .mobile-tabbar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -4203,21 +4084,7 @@ button.profile__chip:hover { border-color: var(--ink-3); background: var(--card-
   @supports not (backdrop-filter: blur(1px)) {
     .mobile-tabbar { background: var(--bg); }
   }
-  /* One clearance, owned solely by PageShell's <main>. The six rules this
-     replaces disagreed with each other (.feed got 96px, main:has(> .feed) got
-     80) and, worse, .notifs/.detail/.profile are nested <main> elements inside
-     .stage > main — so each of those pages was adding its own 96px on top of
-     main's 96px. Zeroing the inner canvases keeps the gap single. */
-  .stage > main,
-  .stage > main:has(> .feed) {
-    padding-bottom: var(--chrome-b);
-  }
-  .stage > main > .feed,
-  .stage > main > .notifs,
-  .stage > main > .detail,
-  .stage > main > .profile {
-    padding-bottom: 0;
-  }
+
 }
 
 /* ---------------------------------------------------------------------------
@@ -4801,8 +4668,6 @@ a.group-card:hover .group-card__go { color: var(--ink); transform: translateX(3p
   text-wrap: pretty;
 }
 
-/* Quatro abas com "Configurações": 96px não cabe. */
-.tabs--group { --tab-w: 128px; }
 
 .gmural__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
@@ -4865,7 +4730,6 @@ a.group-card:hover .group-card__go { color: var(--ink); transform: translateX(3p
   .ghead__name { font-size: 26px; }
   .ghead__actions { padding-top: 0; width: 100%; }
   .tabs--group {
-    --tab-w: 116px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -5034,7 +4898,7 @@ textarea.field__control { min-height: 140px; resize: vertical; }
 /* Menos movimento: quem pediu isso no sistema recebe as mesmas mudanças de
    estado, só que instantâneas. As animações em JS (motion) obedecem ao
    <MotionConfig reducedMotion="user"> em app/providers.tsx; isto aqui cobre os
-   keyframes e transitions CSS (rxPop, burst, shimmer, pulse, tabs__ink...).
+   keyframes e transitions CSS (rxPop, burst, shimmer, pulse...).
    0.01ms em vez de 0 para que eventos animationend continuem disparando. */
 @media (prefers-reduced-motion: reduce) {
   *,

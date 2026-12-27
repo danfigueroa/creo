@@ -78,7 +78,7 @@ export function NotificationsPage() {
   return (
     <PageShell>
       <main className="notifs">
-        <div className="feed__head">
+        <div data-art="paz" className="feed__head">
           <div className="feed__eyebrow">{t('notif.eyebrow')}</div>
           <h1 className="feed__title">{t('nav.notifications')}</h1>
           <p className="feed__sub">{t('notif.sub')}</p>

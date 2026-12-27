@@ -246,15 +246,11 @@ export function FeedPage() {
     [prayMutation]
   )
 
-  const activeTabIdx = Math.max(
-    tabs.findIndex((t) => t.scope === scope),
-    0
-  )
 
   return (
     <PageShell>
-      <div className="feed">
-        <div className="feed__head">
+      <main className="feed">
+        <div data-art="paz" className="feed__head">
           <div className="feed__eyebrow">{t('feed.eyebrow')}</div>
           <h1 className="feed__title">{t('feed.title')}</h1>
           <p className="feed__sub">
@@ -279,10 +275,6 @@ export function FeedPage() {
               {t(tab.labelKey)}
             </button>
           ))}
-          <div
-            className="tabs__ink"
-            style={{ ['--idx' as any]: activeTabIdx } as Record<string, string | number>}
-          />
         </div>
 
         {/* No mobile a sidebar some, então o versículo do dia entra aqui. */}
@@ -419,7 +411,7 @@ export function FeedPage() {
             </button>
           </div>
         )}
-      </div>
+      </main>
     </PageShell>
   )
 }

@@ -236,7 +236,7 @@ export function AnnouncementPage({ mode }: { mode: 'create' | 'edit' }) {
   return (
     <PageShell>
       <main className="canvas canvas--wide">
-        <div className="feed__head">
+        <div data-art="caminho" className="feed__head">
           <div className="feed__eyebrow">{mode === 'edit' ? t('announce.editEyebrow') : t('announce.newEyebrow')}</div>
           <h1 className="feed__title">{mode === 'edit' ? t('announce.editTitle') : t('announce.newTitle')}</h1>
           <p className="feed__sub">

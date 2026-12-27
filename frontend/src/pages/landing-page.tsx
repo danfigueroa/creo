@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { m, useScroll, useTransform, type Variants } from 'motion/react'
+import { m, type Variants } from 'motion/react'
 import { LanguageSwitcher } from '@/components/language-switcher'
 import { Glyph, type GlyphKind } from '@/components/glyph'
 import type { AuthTab } from '@/components/landing/auth-card'
@@ -55,22 +55,18 @@ export function LandingPage() {
 
   const startSignUp = useCallback(() => setAuthTab('criar'), [])
 
-  // Parallax leve do mockup ao rolar o hero.
-  const { scrollY } = useScroll()
-  const demoY = useTransform(scrollY, [0, 700], [0, -60])
-
   return (
     <div className="lp" id="top">
       <LandingNav onAuth={setAuthTab} />
 
       <main>
         <section className="lp-hero" aria-label={t('landing.heroAria')}>
-          <span className="lp-hero__glow lp-hero__glow--a" aria-hidden />
-          <span className="lp-hero__glow lp-hero__glow--b" aria-hidden />
-
+          <div className="sunlight" aria-hidden />
           <m.div className="lp-hero__copy" variants={heroStagger} initial="hidden" animate="show">
             <m.p className="lp-pill" variants={fadeUp}>
-              <span className="lp-pill__dot" aria-hidden />
+              <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" aria-hidden>
+                <path d="M2 15h22M6 18h14M7 15a6 6 0 0 1 12 0M13 2v3M5 5l2 2m14-2-2 2M2 10l2 1m20-1-2 1"/>
+              </svg>
               {t('landing.heroEyebrow')}
             </m.p>
             <m.h1 className="lp-hero__title" variants={fadeUp} dangerouslySetInnerHTML={{ __html: t('landing.title') }} />
@@ -79,35 +75,36 @@ export function LandingPage() {
             </m.p>
             <m.div className="lp-hero__actions" variants={fadeUp}>
               <button type="button" className="btn btn--primary lp-btn-lg" onClick={startSignUp}>
-                {t('landing.ctaPrimary')}
+                {t('landing.ctaPrimary')} <span aria-hidden>→</span>
               </button>
               <button type="button" className="btn btn--ghost-out lp-btn-lg" onClick={() => scrollToSection('como-funciona')}>
                 {t('landing.seeHow')} <span aria-hidden>↓</span>
               </button>
             </m.div>
-            <m.ul className="lp-trust" variants={fadeUp}>
-              {(['trustFree', 'trustPrivate', 'trustTraditions', 'trustLangs'] as const).map((k) => (
-                <li key={k}>
-                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
-                    <path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {t(`landing.${k}`)}
-                </li>
-              ))}
-            </m.ul>
-          </m.div>
-
-          <m.div className="lp-hero__demo" style={{ y: demoY }}>
-            <HeroDemo tradition={tradition} />
           </m.div>
         </section>
+        <ul className="lp-trust">
+          {(['trustFree', 'trustPrivate', 'trustTraditions', 'trustLangs'] as const).map((k) => (
+            <li key={k}>
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
+                <path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {t(`landing.${k}`)}
+            </li>
+          ))}
+        </ul>
 
         <section className="lp-section lp-pillars">
-          <m.header className="lp-head lp-head--center" variants={revealUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
-            <m.p className="lp-eyebrow" variants={fadeUp}>{t('landing.pillarsEyebrow')}</m.p>
-            <m.h2 className="lp-h2" variants={fadeUp}>{t('landing.pillarsTitle')}</m.h2>
-            <m.p className="lp-sub" variants={fadeUp}>{t('landing.pillarsSub')}</m.p>
-          </m.header>
+          <div className="intro">
+            <m.header className="lp-head" variants={revealUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
+              <m.p className="lp-eyebrow" variants={fadeUp}>{t('landing.pillarsEyebrow')}</m.p>
+              <m.h2 className="lp-h2" variants={fadeUp}>{t('landing.pillarsTitle')}</m.h2>
+              <m.p className="lp-sub" variants={fadeUp}>{t('landing.pillarsSub')}</m.p>
+            </m.header>
+            <div className="lp-hero__demo">
+              <HeroDemo tradition={tradition} />
+            </div>
+          </div>
           <m.div className="lp-pillars__grid" variants={revealUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
             {PILLARS.map((p) => (
               <m.article key={p.n} className="lp-pillar" variants={fadeUp}>

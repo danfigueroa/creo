@@ -146,10 +146,10 @@ directly. The tradition picked in the landing playground pre-selects signup
 
 ## Design system
 
-Editorial identity: warm cream background (`--bg: #F0E6D0`) and a single ink
-teal (`--ink: #0E4A53`). Light only (the dark theme was dropped in May 2026).
-Fonts: **Source Serif 4** (headlines, post titles, italic placeholders),
-**Geist** (UI), **Geist Mono** (hints like ⌘K).
+[Aurora](./aurora/README.md) uses warm porcelain (#FCF9F6), plum ink
+(#352339), terracotta highlights and illustrated landscapes. Fraunces and
+DM Sans are bundled locally with Fontsource. See `src/aurora.css` for
+component layouts, artwork, responsive behavior and interaction states.
 
 - **Tokens** on `:root` in `index.css`: surfaces (`--bg`, `--bg-soft`,
   `--card`, `--card-2`), ink scale (`--ink`, `--ink-2`, `--ink-3`, `--muted`,
@@ -157,7 +157,7 @@ Fonts: **Source Serif 4** (headlines, post titles, italic placeholders),
   `--mono`), radii (`--r-1`…`--r-4`, `--r-pill`), shadows. Old names
   (`--primary`, `--panel`...) are aliases to the new values, so Tailwind
   utilities like `bg-primary` keep working.
-- **Classes**: `.feed` (720 px canvas), `.tabs` + `.tabs__ink`, `.post*`,
+- **Classes**: `.feed` (720 px desktop content), `.tabs` + `.tab.is-on`, `.post*`,
   `.rx*` (reaction pills with pop/burst animation), `.cat-pill`, `.btn*`,
   `.iconbtn`, `.pager*`, `.canvas` (non-feed pages; `.canvas--wide` 1040 px),
   `.form` / `.field*` / `.choice-grid`, `.plist` / `.prow` / `.friend-card`,
@@ -178,23 +178,14 @@ Fonts: **Source Serif 4** (headlines, post titles, italic placeholders),
 The shell breakpoint is **900 px**, not Tailwind's `sm`/`lg`. Layout that
 depends on the sidebar must use 900 px.
 
-- The only fixed chrome is `.mobile-tabbar` (5 tabs: wall, notifications,
-  friends, groups, profile). The top bar becomes `position: static` and scrolls
-  away. It used to be sticky, took ~140 px and showed content through its
-  translucent background.
-- Never hardcode bottom spacing. Tokens on `:root`: `--safe-b`
-  (`env(safe-area-inset-bottom)`, which only resolves because `index.html` has
-  `viewport-fit=cover`), `--tabbar-h` (0 on desktop, 62 px on mobile, applied
-  as the tab bar's real height), `--chrome-b` (tab bar + safe area + room for
-  the FAB). Only `PageShell`'s `<main>` applies `padding-bottom:
-  var(--chrome-b)`; nested `<main>`s must not add their own.
-- z-index scale (documented in `:root`): 5 sticky top bar · 40 tab bar · 41
-  compose FAB · 45 dropdowns and card menus · 60 mobile search sheet · 90
-  confirm dialog · 100 modal veil · 110 toasts. New overlays use one of these
-  steps.
-- `--tab-w` on `.tabs` must be a length, never a percentage: `.tabs__ink` moves
-  with `translateX(calc(var(--idx) * (var(--tab-w) + 4px)))`, and a percentage
-  inside `translateX` resolves against the ink itself, not the container.
+- The sticky top bar contains search, compose and notifications. A fixed
+  bottom bar has five destinations. Each route owns its single main landmark
+  within the animated `.page` wrapper.
+- Use `--chrome-b` for bottom padding. It combines `--safe-b` from
+  `env(safe-area-inset-bottom)`, `--tabbar-h` (62 px on mobile) and 24 px.
+- Stacking order runs from the top bar (5) through bottom navigation (40),
+  menus (45), search (60), confirmations (90), modal veil (100) and toasts (110).
+- At 640 px and below, group and profile navigation wrap to two columns.
 - Inputs at ≥ 16 px on mobile, otherwise iOS Safari zooms on focus.
 
 ## Animation
@@ -205,10 +196,9 @@ depends on the sidebar must use 900 px.
   lists animate layout. It ships as its own chunk.
 - Presets in `lib/motion.ts`: `ease` (same `.2,.7,.2,1` curve as the CSS),
   `duration`, `fadeUp`, `popIn`, `fade`, `revealUp`, `springSoft`,
-  `stagger(i)`. Movement is restrained: 120–400 ms, no strong bounce, no
-  decorative loops.
+  `stagger(i)`. Movement is restrained: 120–400 ms for interaction feedback. The opening light fades over six seconds.
 - Reduced motion: `<MotionConfig reducedMotion="user">` for JS, and a
-  `prefers-reduced-motion` block at the end of `index.css` for CSS keyframes.
+  `prefers-reduced-motion` block at the end of `index.css` plus overrides in `aurora.css` for CSS keyframes.
 - Patterns: lists with `MotionItem` + `useSettledKey`
   (`components/motion-list.tsx`) inside `<AnimatePresence mode="popLayout">`;
   numbers with `<CountUp>` (animates on change, never on mount); overlays with

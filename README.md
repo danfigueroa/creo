@@ -42,6 +42,7 @@ Every environment variable, migrations and common problems are covered in
 
 | What | Where |
 |---|---|
+| Identidade Aurora, capturas e roteiro de validação | [docs/technical/aurora/](docs/technical/aurora/README.md) |
 | How the system is built and why: architecture, database, backend and frontend patterns, business rules, security, decision log | [docs/technical/](docs/technical/README.md) |
 | API reference (Swagger UI, with a guide to get a test token) | Production: https://www.creo.com.br/_/backend/docs · Local: http://localhost:8080/docs · Spec: [`openapi.yaml`](backend/internal/http/apidocs/openapi.yaml) |
 | Deploy (Vercel, Supabase, email, captcha) | [DEPLOY.md](DEPLOY.md) |

@@ -227,7 +227,7 @@ export function ShareVerseModal({ open, verse: verseProp, onClose, onShared }: P
                     className={`flex h-full flex-col gap-2 rounded-2xl border px-4 py-3 text-left transition ${
                       active
                         ? 'border-primary bg-primary/10 shadow-[0_10px_24px_-16px_var(--fx-ring)]'
-                        : 'border-primary bg-panel hover:bg-primary/5'
+                        : 'border-primary/15 bg-panel hover:bg-primary/5'
                     }`}
                   >
                     <span
@@ -248,7 +248,7 @@ export function ShareVerseModal({ open, verse: verseProp, onClose, onShared }: P
           </div>
 
           {visibility === 'GROUP_ONLY' && (
-            <div className="mt-4 rounded-2xl border border-primary bg-panel p-4">
+            <div className="mt-4 rounded-2xl border border-primary/15 bg-panel p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
                   {t('request.selectGroupsLabel')}
@@ -290,7 +290,7 @@ export function ShareVerseModal({ open, verse: verseProp, onClose, onShared }: P
           {error && (
             <p
               role="alert"
-              className="mt-4 rounded-xl border border-primary bg-panel px-3 py-2 text-sm text-primary"
+              className="mt-4 rounded-xl border border-primary/15 bg-panel px-3 py-2 text-base sm:text-sm text-primary"
             >
               {error}
             </p>

@@ -466,7 +466,7 @@ export function AnnouncementCardLayout({ item, interactive = true, manageMenu }:
       }}
     >
       {item.imageUrl && (
-        <div className="aspect-[16/9] w-full overflow-hidden" style={{ background: 'rgba(14, 74, 83, 0.04)' }}>
+        <div className="aspect-[16/9] w-full overflow-hidden" style={{ background: 'rgba(53, 35, 57, 0.04)' }}>
           <img
             src={item.imageUrl}
             alt=""

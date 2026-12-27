@@ -145,10 +145,6 @@ export function GroupPage() {
               {t(tabItem.labelKey)}
             </button>
           ))}
-          <div
-            className="tabs__ink"
-            style={{ ['--idx' as any]: visibleTabs.findIndex((tabItem) => tabItem.key === tab) } as Record<string, string | number>}
-          />
         </div>
 
         {tab === 'mural' && (
@@ -225,11 +221,7 @@ function GroupHeader({ details, loading }: { details?: GroupDetails; loading: bo
     <header className="ghead">
       <div
         className="ghead__cover"
-        style={
-          details.imageUrl
-            ? undefined
-            : { background: `linear-gradient(135deg, oklch(0.88 0.05 ${tone}) 0%, oklch(0.93 0.03 ${(tone + 50) % 360}) 100%)` }
-        }
+        data-art={tone < 120 ? 'caminho' : tone < 240 ? 'lago' : 'paz'}
       >
         {details.imageUrl && <img src={details.imageUrl} alt="" referrerPolicy="no-referrer" />}
       </div>

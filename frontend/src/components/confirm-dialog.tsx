@@ -100,7 +100,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
                 ref={confirmButtonRef}
                 type="button"
                 onClick={() => handleClose(true)}
-                className={shown.destructive ? 'bg-accent hover:bg-accent/90' : undefined}
+                className={shown.destructive ? 'bg-red-800 hover:bg-red-900' : undefined}
               >
                 {shown.confirmLabel ?? t('common.confirm')}
               </Button>

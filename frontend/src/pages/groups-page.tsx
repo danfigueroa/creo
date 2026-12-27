@@ -33,7 +33,7 @@ export function GroupsPage() {
   return (
     <PageShell>
       <main className="canvas">
-        <div className="feed__head canvas__headrow">
+        <div data-art="lago" className="feed__head canvas__headrow">
           <div>
             <div className="feed__eyebrow">{t('groups.eyebrow')}</div>
             <h1 className="feed__title">{t('groups.title')}</h1>
