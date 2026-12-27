@@ -1,0 +1,36 @@
+const { chromium } = require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({executablePath: process.env.CHROMIUM_PATH,headless:true})
+ try{
+ for(const width of [360,1280]){
+ const p=await browser.newPage({viewport:{width,height:810}})
+ p.setDefaultTimeout(3000)
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ const open=async name=>p.goto('file://'+require('node:path').resolve(__dirname,'../../docs/technical/prototipos')+'/'+name+'.html')
+ const click=async name=>p.getByText(name,{exact:true}).first().click()
+ const check=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+ await open('acolhimento')
+ await click('Passar adiante')
+ await click('Rezei')
+ await check()
+ await open('amigos')
+ await click('Ana Lima')
+ await click('Revisar')
+ await click('Simular envio')
+ await click('Revogar acesso de Ana Lima')
+ await check()
+ await open('lista')
+ await click('Guardar para orar')
+ await click('Simular novidade do autor')
+ await click('Orei')
+ await check()
+ await click('Simular saída do grupo')
+ assert.equal(await p.getByText(/cirurgia/).count(),0)
+ assert.deepEqual(errors,[])
+ console.log(width,'OK')
+ await p.close()
+ }
+ }finally{await browser.close()}
+})()

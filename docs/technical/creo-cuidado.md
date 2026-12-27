@@ -54,3 +54,40 @@ Interface em três idiomas e OpenAPI. O leitor pode ocultar do mural na aba atua
 ### G — Prototipa lista pessoal de oração e verifica os três fluxos no navegador
 
 Abra prototipos/lista.html. Guardar não registra oração. É possível silenciar novidades, registrar, remover e simular perda de acesso. Sem armazenamento ou lembretes externos. O teste de navegador identificou conflito entre select do campo e a função de seleção de amigos em D. Após renomear, os três fluxos passaram em Brave a 360 e 1280 px e no teste de lógica com Node. A validação humana de G3 segue pendente.
+
+## Verificação integrada e entrega
+
+| Entrega | Commit | Situação |
+|---|---|---|
+| Plano | f036fbd | Registrado |
+| A | e23e9ff | Consulta e interface |
+| B | 4e11fc9 | Audiência e moderação |
+| C | 2cc3288 | [Simulação de acolhimento](prototipos/acolhimento.html) |
+| D | 162f552 | [Simulação de amigos](prototipos/amigos.html), corrigida em G |
+| E | 9cb563c | Código pronto para migração 22 |
+| F | 675589e | Código pronto para migração 23 e configuração de equipe |
+| G | 5bf44d8 | [Simulação da lista](prototipos/lista.html) |
+
+Os três HTML abrem localmente na pasta que contém cuidado.css. Usam dados fictícios. Os testes de tela da aplicação também interceptam as chamadas e não acessam o Supabase.
+
+### Como repetir
+
+Na raiz do projeto, com Playwright disponível para Node e Chromium instalado (ou CHROMIUM_PATH definido), executar os comandos abaixo. O segundo terminal usa a raiz do projeto.
+
+```sh
+node docs/technical/prototipos/check.cjs
+node frontend/scripts/check-prototypes.cjs
+cd frontend
+npm run build
+VITE_API_BASE_URL=/mock VITE_SUPABASE_URL= VITE_SUPABASE_ANON_KEY= VITE_CONTENT_REPORTS=true npm run dev -- --host 127.0.0.1 --port 5189 --strictPort
+```
+
+```sh
+node frontend/scripts/check-care.cjs
+```
+
+Resultado em 27/12/2026 — protótipos a 360 e 1280 px e aplicação a 1280 px passaram em Brave. Verificados paginação, troca para Atendidos, resumo privado e público, criação e confirmação de convite e envio de denúncia. O build do frontend passou com aviso de base do Browserslist desatualizada. OpenAPI lida como YAML com 64 caminhos. Os testes com banco usam uma instância PostgreSQL local descartável e apenas as migrações necessárias. Não cobrem login externo, deploy, todas as políticas da instalação Supabase nem a experiência com tecnologia assistiva.
+
+### Antes da liberação
+
+Conferir a versão atual do banco e aplicar as migrações em sequência em ambiente de homologação. Validar com contas de autor, convidado, administrador e revisor independente. Conferir os retornos de login e a abertura de links em celular. Não houve aplicação de migrações em base real nesta entrega. As entrevistas, o piloto e a designação de revisores continuam em aberto.
