@@ -455,25 +455,19 @@ func (r *PostgresRepository) UsernameExists(ctx context.Context, username string
 	return exists, err
 }
 
-func (r *PostgresRepository) CreatePrayerRequest(ctx context.Context, in models.CreatePrayerRequestInput) (models.PrayerRequest, error) {
-	tx, err := r.db.Begin(ctx)
-	if err != nil {
-		return models.PrayerRequest{}, err
-	}
-	defer tx.Rollback(ctx)
-
+func publicationStatus(ctx context.Context, tx pgx.Tx, visibility models.Visibility, groups []string) (string, error) {
 	requiresModeration := false
-	if in.Visibility == models.VisibilityGroupOnly && len(in.GroupIDs) > 0 {
-		err = tx.QueryRow(ctx, `
+	if visibility == models.VisibilityGroupOnly && len(groups) > 0 {
+		err := tx.QueryRow(ctx, `
 			SELECT EXISTS (
 				SELECT 1 FROM groups
 				WHERE id = ANY($1::uuid[])
 				  AND requires_moderation = true
 				  AND deleted_at IS NULL
 			)
-		`, in.GroupIDs).Scan(&requiresModeration)
+		`, groups).Scan(&requiresModeration)
 		if err != nil {
-			return models.PrayerRequest{}, err
+			return "", err
 		}
 	}
 	initialStatus := "ACTIVE"
@@ -481,6 +475,20 @@ func (r *PostgresRepository) CreatePrayerRequest(ctx context.Context, in models.
 		initialStatus = "PENDING_REVIEW"
 	}
 
+	return initialStatus, nil
+}
+
+func (r *PostgresRepository) CreatePrayerRequest(ctx context.Context, in models.CreatePrayerRequestInput) (models.PrayerRequest, error) {
+	tx, err := r.db.Begin(ctx)
+	if err != nil {
+		return models.PrayerRequest{}, err
+	}
+	defer tx.Rollback(ctx)
+
+	initialStatus, err := publicationStatus(ctx, tx, in.Visibility, in.GroupIDs)
+	if err != nil {
+		return models.PrayerRequest{}, err
+	}
 	var pr models.PrayerRequest
 	err = tx.QueryRow(ctx, `
 		INSERT INTO prayer_requests (author_id, title, body, category, visibility, allow_anonymous, status, tradition)
@@ -535,6 +543,10 @@ func (r *PostgresRepository) UpdatePrayerRequest(ctx context.Context, in models.
 	}
 	defer tx.Rollback(ctx)
 
+	initialStatus, err := publicationStatus(ctx, tx, in.Visibility, in.GroupIDs)
+	if err != nil {
+		return models.PrayerRequest{}, err
+	}
 	ct, err := tx.Exec(ctx, `
 		UPDATE prayer_requests
 		SET title = $3,
@@ -542,12 +554,12 @@ func (r *PostgresRepository) UpdatePrayerRequest(ctx context.Context, in models.
 			category = $5,
 			visibility = $6,
 			allow_anonymous = $7,
-			status = 'ACTIVE',
+			status = $8,
 			updated_at = NOW()
 		WHERE id = $1
 		  AND author_id = $2
 		  AND deleted_at IS NULL
-	`, in.RequestID, in.EditorID, in.Title, in.Body, in.Category, in.Visibility, in.AllowAnonymous)
+	`, in.RequestID, in.EditorID, in.Title, in.Body, in.Category, in.Visibility, in.AllowAnonymous, initialStatus)
 	if err != nil {
 		return models.PrayerRequest{}, err
 	}

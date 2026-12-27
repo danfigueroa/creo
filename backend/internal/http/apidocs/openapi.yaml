@@ -547,7 +547,7 @@ paths:
       description: |
         Só o autor edita. Para outro usuário a resposta é `404`. É uma
         substituição completa: todos os campos são revalidados com as mesmas
-        regras da criação.
+        regras da criação. Grupos com moderação recolocam o pedido em PENDING_REVIEW.
       requestBody:
         required: true
         content:

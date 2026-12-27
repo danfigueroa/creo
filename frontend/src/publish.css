@@ -132,3 +132,4 @@
   .topics > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .topics button { justify-content: flex-start; gap: 10px; padding-left: 16px; border-radius: 10px; }
 }
+.publish footer div { max-height: 18dvh; overflow: auto; overflow-wrap: anywhere; }

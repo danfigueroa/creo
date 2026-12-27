@@ -243,6 +243,7 @@ export function RequestDetailPage() {
     },
     onSuccess: async () => {
       await requestQuery.refetch()
+      await client.invalidateQueries({ queryKey: ['feed'] })
     }
   })
 
@@ -535,10 +536,11 @@ export function RequestDetailPage() {
               </section>
             ) : null}
 
-            {/* Compartilhar com */}
-            {isOwner && (
+            {isOwner && data.visibility === 'GROUP_ONLY' && (
               <details className="detail__section">
                 <summary className="detail__h2">{t('reqDetail.shareWith')}</summary>
+                <p>{t('visibility.GROUP_ONLY.description')}</p>
+                {toggleGroup.isError && <p role="alert">{t('reqDetail.updatePublishError')}</p>}
                 <div className="share">
                   {(groupsQuery.data ?? []).map((g) => {
                     const isShared = (data.groupIds ?? []).includes(g.id)
@@ -548,8 +550,13 @@ export function RequestDetailPage() {
                         type="button"
                         className="share__chip" aria-pressed={isShared}
                         style={isShared ? { borderColor: 'var(--ink)', color: 'var(--ink)' } : undefined}
-                        disabled={toggleGroup.isPending}
-                        onClick={() => {
+                        disabled={toggleGroup.isPending || (isShared && data.groupIds?.length === 1)}
+                        onClick={async () => {
+                          if (!isShared && !await confirm({
+                            title: t('reqDetail.shareWith'),
+                            description: t('request.audienceNames', { names: g.name }),
+                            confirmLabel: t('request.addGroup')
+                          })) return
                           const current = data.groupIds ?? []
                           const next = isShared
                             ? current.filter((x) => x !== g.id)

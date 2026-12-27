@@ -36,7 +36,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
   const [category, setCategory] = useState<PrayerCategory>('OTHER')
-  const [visibility, setVisibility] = useState<Visibility>('GROUP_ONLY')
+  const [visibility, setVisibility] = useState<Visibility>(defaultGroupId ? 'GROUP_ONLY' : 'PRIVATE')
   const [groupIds, setGroupIds] = useState<string[]>(defaultGroupId ? [defaultGroupId] : [])
   const [allowAnonymous, setAllowAnonymous] = useState(false)
   const [error, setError] = useState('')
@@ -75,7 +75,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
       setBody('')
       setCategory('OTHER')
       setGroupIds([])
-      setVisibility('GROUP_ONLY')
+      setVisibility(defaultGroupId ? 'GROUP_ONLY' : 'PRIVATE')
       setAllowAnonymous(false)
       onCreated?.(visibility)
       onClose()
@@ -98,6 +98,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
 
   const myGroups = groups.data ?? []
 
+  const selectedNames = myGroups.filter(g => groupIds.includes(g.id)).map(g => g.name)
   const titleCounter = useMemo(() => `${title.trim().length}/${TITLE_MAX}`, [title])
   const bodyCounter = useMemo(() => `${body.trim().length}/${BODY_MAX}`, [body])
 
@@ -108,7 +109,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
     setError('')
     if (defaultGroupId !== previousGroup.current || (!title && !body && defaultGroupId)) {
       setGroupIds(defaultGroupId ? [defaultGroupId] : [])
-      setVisibility('GROUP_ONLY')
+      setVisibility(defaultGroupId ? 'GROUP_ONLY' : 'PRIVATE')
     }
     previousGroup.current = defaultGroupId
   }, [open, defaultGroupId])
@@ -127,7 +128,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
       setError(t('request.bodyRange', { min: BODY_MIN, max: BODY_MAX }))
       return
     }
-    if (visibility === 'GROUP_ONLY' && groupIds.length === 0) {
+    if (visibility === 'GROUP_ONLY' && (!groupIds.length || selectedNames.length !== groupIds.length)) {
       document.getElementById('publish-groups')?.focus()
       setError(t('request.selectGroup'))
       return
@@ -138,7 +139,7 @@ export function NewRequestModal({ open, onClose, onCreated, author, defaultGroup
   if (!open) return null
   const summary = visibility === 'PUBLIC' ? t('request.footPublic')
     : visibility === 'PRIVATE' ? t('request.footPrivate')
-    : groupIds.length ? t('request.footGroups', { count: groupIds.length }) : t('request.footSelectGroup')
+    : selectedNames.length ? t('request.audienceNames', { names: selectedNames.join(', ') }) : t('request.footSelectGroup')
 
   return (
     <PublishDialog heading={t('shell.newIntention')} onSubmit={onSubmit} onClose={onClose}

@@ -5,7 +5,7 @@ Plano aprovado em 27/12/2026. Base de comparação 0516d0e. Ordem A a G da ficha
 ## Etapas e subetapas
 
 - [x] A. Meus pedidos — A1 consulta exclusiva do autor, A2 paginação e abas por atendimento, A3 verificar transições e isolamento.
-- [ ] B. Público — B1 alinhar guia e editor, B2 revisar criação e edição, B3 conferir idiomas e mudanças de alcance.
+- [x] B. Público — B1 alinhar guia e editor, B2 revisar criação e edição, B3 conferir idiomas e mudanças de alcance.
 - [ ] C. Acolhimento — C1 definir referência de 24 h, C2 prototipar sugestões com dados fictícios, C3 medir com grupos voluntários antes de liberar piloto.
 - [ ] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
 - [ ] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
@@ -23,3 +23,7 @@ Recrutar com consentimento duas comunidades (católica e evangélica), cinco par
 ### A — Recupera pedidos do autor por página e separa atendidos da moderação
 
 GET /me/requests usa a identidade da sessão, 20 itens por página e ordenação por data e ID. As abas usam answered_at e sinalizam a moderação separadamente. OpenAPI e três idiomas atualizados. Go test/build, TypeScript e git diff --check passaram. O teste PGHOST=<socket local> python3 backend/scripts/check-own-requests.py passou em banco temporário com 55 pedidos, outro autor, exclusão, empate de datas, moderação e desfazer. Na primeira execução o empate ordenou o alias textual, corrigido qualificando a coluna. Falta validação humana em contas reais.
+
+### B — Explica o alcance dos pedidos e mantém a moderação dos grupos na edição
+
+Editor geral inicia privado, exceto ao abrir de um grupo. Guia, resumo, FAQ e aviso de anonimato em três idiomas. O mural público permite leitura sem login e a criação pública é direta, corrigindo a premissa do documento inicial. Adição de grupo pede confirmação e remoção do último fica desabilitada. PATCH reutiliza a decisão de moderação da criação. Go test/build, TypeScript, leitura dos JSON e diff passaram. Teste humano pendente em celular e leitor de tela.

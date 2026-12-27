@@ -277,8 +277,8 @@
     "ringYou": "You",
     "ringGroups": "Your groups",
     "ringCommunity": "Community",
-    "whoPUBLIC": "The whole community of your tradition can see and pray.",
-    "whoGROUP_ONLY": "Only members of the groups you choose.",
+    "whoPUBLIC": "Anyone can read the public feed, even without an account.",
+    "whoGROUP_ONLY": "Current and future members of the selected groups can read the request and updates.",
     "whoPRIVATE": "Only you. A personal prayer journal.",
     "featuresEyebrow": "Features",
     "featuresTitle": "Everything serves one purpose: keeping people praying for one another.",
@@ -305,7 +305,7 @@
     "q2": "Do I need to belong to a church?",
     "a2": "No. You choose your tradition — Catholic or Evangelical — and can pray with the community, with friends, or join groups from your parish, church or cell group.",
     "q3": "Who sees my requests?",
-    "a3": "You decide on each request: public (the community of your tradition), only the groups you choose, or private (just you). You can change it later.",
+    "a3": "Choose public (even people without an account can read), selected groups or private (only you).",
     "q4": "Can I ask for prayer without identifying myself?",
     "a4": "Yes. Check the anonymous option when creating the intention: it appears without your name or photo, and people pray just the same.",
     "q5": "Can I change my tradition later?",
@@ -763,15 +763,15 @@
   "visibility": {
     "GROUP_ONLY": {
       "label": "Group only",
-      "description": "Only members of the selected groups can see and pray."
+      "description": "Current and future members of the selected groups can read the request and updates."
     },
     "PUBLIC": {
       "label": "Public",
-      "description": "Visible on the public feed after moderation."
+      "description": "Anyone can read the public feed, even without an account."
     },
     "PRIVATE": {
       "label": "Private",
-      "description": "Only you will see it. Useful to record a personal intention."
+      "description": "Only you can see this. Nobody will receive the request."
     }
   },
   "request": {
@@ -793,9 +793,11 @@
     "loadingGroups": "Loading your groups…",
     "noGroups": "You're not part of any groups yet. Create or join a group, or pick another visibility above.",
     "anonymousLabel": "Anonymous",
-    "anonymousHelp": "Your name and photo won't appear on the card. Moderators can still identify you for safety.",
-    "footPublic": "Public requests go through moderation before appearing on the feed.",
-    "footPrivate": "Only you will see this request.",
+    "anonymousHelp": "Your name and photo are hidden on the card. Moderators can identify you. Avoid identifying other people.",
+    "audienceNames": "Current and future members can read the request and updates in {{names}}.",
+    "addGroup": "Add group",
+    "footPublic": "Anyone can read the public feed, even without an account.",
+    "footPrivate": "Only you can see this. Nobody will receive the request.",
     "footGroups_one": "Will be posted to {{count}} group.",
     "footGroups_other": "Will be posted to {{count}} groups.",
     "footSelectGroup": "Select at least one group before posting.",

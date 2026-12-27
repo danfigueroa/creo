@@ -277,8 +277,8 @@
     "ringYou": "Tú",
     "ringGroups": "Tus grupos",
     "ringCommunity": "Comunidad",
-    "whoPUBLIC": "Toda la comunidad de tu tradición puede ver y orar.",
-    "whoGROUP_ONLY": "Solo quienes participan en los grupos que elijas.",
+    "whoPUBLIC": "Cualquiera puede leer el muro público, incluso sin cuenta.",
+    "whoGROUP_ONLY": "Los miembros actuales y futuros de los grupos elegidos podrán leer la petición y sus actualizaciones.",
     "whoPRIVATE": "Solo tú. Un diario de oración personal.",
     "featuresEyebrow": "Funciones",
     "featuresTitle": "Todo sirve a un propósito: que las personas sigan orando unas por otras.",
@@ -305,7 +305,7 @@
     "q2": "¿Necesito pertenecer a alguna iglesia?",
     "a2": "No. Eliges tu tradición — católica o evangélica — y puedes orar con la comunidad, con amigos o unirte a grupos de tu parroquia, iglesia o célula.",
     "q3": "¿Quién ve mis peticiones?",
-    "a3": "Tú decides en cada petición: pública (la comunidad de tu tradición), solo los grupos que elijas, o privada (solo tú). Puedes cambiarlo después.",
+    "a3": "Elige público (incluso sin cuenta se puede leer), grupos seleccionados o privado (solo tú).",
     "q4": "¿Puedo pedir oración sin identificarme?",
     "a4": "Sí. Marca la opción anónima al crear la intención: aparece sin tu nombre ni tu foto, y las personas oran igual.",
     "q5": "¿Puedo cambiar de tradición después?",
@@ -763,15 +763,15 @@
   "visibility": {
     "GROUP_ONLY": {
       "label": "Solo grupo",
-      "description": "Solo los miembros de los grupos seleccionados pueden ver y orar."
+      "description": "Los miembros actuales y futuros de los grupos elegidos podrán leer la petición y sus actualizaciones."
     },
     "PUBLIC": {
       "label": "Público",
-      "description": "Visible en el muro público tras pasar por moderación."
+      "description": "Cualquiera puede leer el muro público, incluso sin cuenta."
     },
     "PRIVATE": {
       "label": "Privado",
-      "description": "Solo tú lo verás. Útil para registrar una intención personal."
+      "description": "Solo tú la verás. Nadie recibirá la petición."
     }
   },
   "request": {
@@ -793,9 +793,11 @@
     "loadingGroups": "Cargando tus grupos…",
     "noGroups": "Aún no participas en grupos. Crea o únete a un grupo, o elige otra visibilidad arriba.",
     "anonymousLabel": "Anónimo",
-    "anonymousHelp": "Tu nombre y foto no aparecen en la tarjeta. Los moderadores aún pueden identificarte por seguridad.",
-    "footPublic": "Las intenciones públicas pasan por moderación antes de aparecer en el muro.",
-    "footPrivate": "Solo tú verás esta intención.",
+    "anonymousHelp": "Tu nombre y foto se ocultan en la tarjeta. Los moderadores pueden identificarte. Evita identificar a otras personas.",
+    "audienceNames": "Los miembros actuales y futuros podrán leer la petición y sus actualizaciones en {{names}}.",
+    "addGroup": "Añadir grupo",
+    "footPublic": "Cualquiera puede leer el muro público, incluso sin cuenta.",
+    "footPrivate": "Solo tú la verás. Nadie recibirá la petición.",
     "footGroups_one": "Se publicará en {{count}} grupo.",
     "footGroups_other": "Se publicará en {{count}} grupos.",
     "footSelectGroup": "Selecciona al menos un grupo antes de publicar.",
