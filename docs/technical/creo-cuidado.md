@@ -1,0 +1,21 @@
+# Creo — acompanhamento de oração
+
+Plano aprovado em 27/12/2026. Base de comparação 0516d0e. Ordem A a G da ficha de decisão. Cada etapa termina com registro neste arquivo, verificação, commit e push. A aprovação de protótipos não libera distribuição em produção. Não enviar dados de oração a serviços de análise.
+
+## Etapas e subetapas
+
+- [ ] A. Meus pedidos — A1 consulta exclusiva do autor, A2 paginação e abas por atendimento, A3 verificar transições e isolamento.
+- [ ] B. Público — B1 alinhar guia e editor, B2 revisar criação e edição, B3 conferir idiomas e mudanças de alcance.
+- [ ] C. Acolhimento — C1 definir referência de 24 h, C2 prototipar sugestões com dados fictícios, C3 medir com grupos voluntários antes de liberar piloto.
+- [ ] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
+- [ ] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
+- [ ] F. Denúncias — F1 definir triagem e responsabilidades, F2 recebimento e análise, F3 verificar privacidade e conflitos de interesse antes da expansão.
+- [ ] G. Para orar — G1 prototipar lista privada, G2 simular atualizações e perda de acesso, G3 validar sem lembretes externos.
+
+## Validação com pessoas
+
+Recrutar com consentimento duas comunidades (católica e evangélica), cinco participantes de cada e duas pessoas sem grupo. Observar tarefas fictícias sem coletar o conteúdo de orações reais. Comparar duas semanas de referência e duas de piloto apenas após aprovação da liberação. Registrar contagens, percepção de acolhimento e tempo da liderança. Interromper diante de exposição indevida. Não há participantes ou resultados confirmados neste registro.
+
+## Histórico
+
+- Planejamento — conferidos os fluxos no código, idiomas pt-BR, en e es e a documentação da API. As cópias locais em Word e PDF ficam fora do Git conforme a configuração do projeto.
