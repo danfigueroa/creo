@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creo — Orar por alguém</title><link rel="stylesheet" href="cuidado.css">
+<main><small>CREO / SIMULAÇÃO LOCAL</small>
+<h1>Orar por alguém</h1>
+<p>Comunidade Esperança. Escolha uma intenção fictícia. Passar adiante não avisa o autor.</p>
+<label>Tradição <select id="tradition"><option>Católica</option><option>Evangélica</option></select></label>
+<section id="cards"></section><p id="notice" role="status"></p>
+<button onclick="elsewhere()">Simular oração de outra pessoa</button><button onclick="location.reload()">Recomeçar</button>
+</main><script>
+const requests = [
+ ['Pela cirurgia de sexta',32],['Por uma nova oportunidade de trabalho',21],['Pela adaptação à escola',9],['Por uma viagem tranquila',3],
+ ['Reservado',44,{private:true}],['Retirado',70,{removed:true}],['Encerrado',88,{answered:true}],['Bloqueado',99,{blocked:true}],['Em análise',100,{pending:true}]
+].map(([title,hours,flags],id)=>({id,title,hours,...flags}))
+function suggestions(items){
+ return items.filter(x=>!x.private&&!x.removed&&!x.answered&&!x.blocked&&!x.pending&&!x.prayed&&!x.passed)
+ .sort((a,b)=>b.hours-a.hours).slice(0,3)
+}
+function render(){
+ const items=suggestions(requests)
+ cards.innerHTML=items.map(x=>`<article><h2>${x.title}</h2><button onclick="act(${x.id},'prayed')">${tradition.selectedIndex?'Orei':'Rezei'}</button><button onclick="act(${x.id},'passed')">Passar adiante</button></article>`).join('')||'<p>Sem outras sugestões nesta sessão.</p>'
+}
+function act(id,key){
+ const item=suggestions(requests).find(x=>x.id===id)
+ if(item)item[key]=true
+ notice.textContent=!item?'Sugestão indisponível.':key==='prayed'?'Oração registrada só nesta simulação.':'Nenhuma oração registrada.'
+ render()
+}
+function elsewhere(){
+ const first=suggestions(requests)[0]
+ if(first){first.prayed=true;notice.textContent='A primeira intenção já recebeu uma oração em outro grupo.';render()}
+}
+tradition.onchange=render
+render()
+</script></html>
