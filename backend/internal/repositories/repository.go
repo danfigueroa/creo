@@ -42,6 +42,7 @@ var ErrVerseNotFound = errors.New("verse not found")
 var ErrVerseShareNotFound = errors.New("verse share not found")
 
 type Repository interface {
+	ReportStore
 	InviteStore
 	GetUserByID(ctx context.Context, userID string) (models.User, error)
 	GetUserByUsername(ctx context.Context, username string) (models.User, error)
@@ -555,7 +556,7 @@ func (r *PostgresRepository) UpdatePrayerRequest(ctx context.Context, in models.
 			category = $5,
 			visibility = $6,
 			allow_anonymous = $7,
-			status = $8,
+			status = CASE WHEN status='REMOVED' THEN status ELSE $8::prayer_status END,
 			updated_at = NOW()
 		WHERE id = $1
 		  AND author_id = $2
@@ -3323,6 +3324,7 @@ func (r *PostgresRepository) ListPrayerRequestUpdates(ctx context.Context, viewe
 		FROM prayer_request_updates pru
 		INNER JOIN users u ON u.id = pru.author_id AND u.deleted_at IS NULL
 		WHERE pru.prayer_request_id = $1::uuid
+		  AND to_jsonb(pru)->>'hidden_at' IS NULL
 		ORDER BY pru.created_at DESC
 	`, requestID)
 

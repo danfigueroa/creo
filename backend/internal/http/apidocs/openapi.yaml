@@ -1605,6 +1605,50 @@ paths:
         "500": { $ref: "#/components/responses/InternalError" }
 
   # ---------------------------------------------------------------- Moderação
+  /requests/{id}/reports:
+    parameters:
+      - $ref: "#/components/parameters/RequestId"
+    post:
+      tags: [Moderação]
+      summary: Denunciar pedido visível ou atualização dele
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: {type: string, enum: [privacy, abuse, fraud, other]}
+                updateId: {type: string, format: uuid}
+      responses:
+        "200": {description: Recebida}
+        "409": {description: REPORT_UNAVAILABLE}
+  /moderation/reports:
+    get:
+      tags: [Moderação]
+      summary: Até 50 denúncias pendentes para revisores independentes
+      responses:
+        "200": {description: "items com id, reason, content, isUpdate e version. Lista vazia sem atribuição."}
+  /moderation/reports/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    patch:
+      tags: [Moderação]
+      summary: Decidir denúncia e registrar revisor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, version]
+              properties:
+                decision: {type: string, enum: [keep, hide]}
+                version: {type: string}
+      responses:
+        "200": {description: Decisão registrada}
+        "409": {description: REPORT_UNAVAILABLE}
   /moderation/queue:
     get:
       tags: [Moderação]

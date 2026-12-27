@@ -1,4 +1,24 @@
 {
+  "reports": {
+    "title": "Report",
+    "received": "Report received for review.",
+    "notice": "Independent reviewers can read the reported content. The author will not receive your name.",
+    "reason": "Reason",
+    "privacy": "Privacy",
+    "abuse": "Harassment",
+    "fraud": "Fraud",
+    "other": "Other",
+    "send": "Send report",
+    "error": "Unavailable. Check for a duplicate report or an available reviewer.",
+    "show": "Show in feed again",
+    "session": "Hide from feed in this tab",
+    "queue": "Reports to review",
+    "update": "Update",
+    "request": "Request",
+    "keep": "Keep content",
+    "hide": "Hide content",
+    "audit": "Your decision and identity will be logged."
+  },
   "invite": {
     "title": "Group invitations",
     "help": "Each link allows one request within 48 hours. Verify the person before approval. Dates show expiry.",

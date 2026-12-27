@@ -1,3 +1,4 @@
+import { ReportButton, reportsEnabled } from '@/components/reports'
 import { PrayerButton } from '@/components/prayer-button'
 import { SymbolIcon } from '@/components/symbol'
 import { useEffect, useMemo, useState } from 'react'
@@ -371,6 +372,7 @@ export function RequestDetailPage() {
                 })}
               </div>
             </article>
+            {reportsEnabled && !isOwner && profileQuery.data && <ReportButton key={data.id} id={data.id} viewer={profileQuery.data.id} />}
 
             {error && (
               <p
@@ -452,6 +454,7 @@ export function RequestDetailPage() {
                     <div key={u.id} className="update">
                       <span className="update__when">{relativeShort(u.createdAt)}</span>
                       <p className="update__text">{u.body}</p>
+                      {reportsEnabled && !isOwner && profileQuery.data && <ReportButton id={data.id} updateId={u.id} viewer={profileQuery.data.id} />}
                     </div>
                   ))}
 

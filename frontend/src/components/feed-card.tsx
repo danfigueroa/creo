@@ -1,3 +1,4 @@
+import { isHidden, reportsEnabled } from '@/components/reports'
 import { PrayerButton } from '@/components/prayer-button'
 import { SymbolIcon } from '@/components/symbol'
 import { ReactNode, memo, useEffect, useRef, useState } from 'react'
@@ -266,6 +267,7 @@ function PrayerCard({
   formatDate
 }: PrayerCardProps) {
   const { t } = useTranslation()
+  if (reportsEnabled && isHidden(viewerId, item.id)) return null
   const isOwner = viewerId === item.authorId
   const fullDate = formatDate(item.createdAt)
   const authorUser = {

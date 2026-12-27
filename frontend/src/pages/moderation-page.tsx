@@ -1,3 +1,4 @@
+import { ReportQueue, reportsEnabled } from '@/components/reports'
 import { SymbolIcon } from '@/components/symbol'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -105,6 +106,7 @@ export function ModerationPage() {
           <p className="feed__sub">{t('mod.sub')}</p>
         </div>
 
+        {reportsEnabled && <ReportQueue />}
         {groups.size > 0 && <div className="filters">
           <button aria-pressed={!filter} onClick={() => setGroupFilter('')}>{t('nav.groups')} · {queue.data?.length}</button>
           {[...groups].map(([id, name]) => <button key={id} aria-pressed={filter === id} onClick={() => setGroupFilter(id)}>{name}</button>)}

@@ -9,7 +9,7 @@ Plano aprovado em 27/12/2026. Base de comparação 0516d0e. Ordem A a G da ficha
 - [x] C. Acolhimento — C1 definir referência de 24 h, C2 prototipar sugestões com dados fictícios, C3 medir com grupos voluntários antes de liberar piloto.
 - [x] D. Amigos escolhidos — D1 prototipar seleção e revisão, D2 testar revogação e compreensão sem distribuir pedidos reais.
 - [x] E. Convites — E1 emissão e revogação, E2 resgate sob aprovação, E3 verificar expiração, reutilização e remoção.
-- [ ] F. Denúncias — F1 definir triagem e responsabilidades, F2 recebimento e análise, F3 verificar privacidade e conflitos de interesse antes da expansão.
+- [x] F. Denúncias — F1 definir triagem e responsabilidades, F2 recebimento e análise, F3 verificar privacidade e conflitos de interesse antes da expansão.
 - [ ] G. Para orar — G1 prototipar lista privada, G2 simular atualizações e perda de acesso, G3 validar sem lembretes externos.
 
 ## Validação com pessoas
@@ -39,3 +39,14 @@ Abra prototipos/amigos.html. Escolha duas amizades, revise, simule o envio e rev
 ### E — Implementa convites individuais com aprovação de entrada e expiração
 
 Aplicar 000022_group_invites antes do uso. O administrador de um grupo Somente convite abre Solicitações, gera um link e copia na hora. O servidor guarda apenas o hash. O fragmento da URL fica na sessão durante o login. A prévia revela só o nome do grupo. Confirmar consome uma vez e cria solicitação pendente. A aprovação reativa como membro. Reverter com down somente após retirar as rotas, pois apaga o histórico. OpenAPI e três idiomas atualizados. CREO_TEST_SOCKET=<diretório do socket privado> go test -count=1 ./... em backend passou em PostgreSQL descartável, incluindo usuário sem permissão, expiração, revogação, prévia, uso repetido, aprovação e remoção. Go build, TypeScript e diff passaram. Login real por provedor externo pendente.
+
+### Operação de denúncias
+
+1. Aplicar 000023 após 000022. Designar revisores independentes e substitutos, registrar os IDs de usuários ativos em report_reviewers por uma conexão administrativa autorizada. Nunca conceder acesso por papel de grupo. Definir a escala de revisão antes de ativar VITE_CONTENT_REPORTS=true no build. A opção vem desligada.
+2. Conferir /moderation diariamente e após alertas da comunidade. Verificar as denúncias na ordem de chegada. Não copiar texto para outros canais. Se houver conflito pessoal, deixar a decisão para outro revisor. Se não houver ninguém independente, nomear substituto antes de continuar. O servidor recusa novos casos sem revisor elegível.
+3. Manter ou retirar o conteúdo após leitura. A decisão grava revisor, horário e ação. A retirada do pedido preserva o registro do autor. A retirada de uma atualização deixa o restante do pedido intacto. A lista mostra o texto atual, sem cópia histórica. Alterações exigem nova conferência. Casos que perderam visibilidade podem permanecer pendentes fora da lista e precisam de revisão operacional dos metadados.
+4. Para suspender, desativar a interface e retirar as atribuições. O rollback SQL apaga o histórico de decisões e é bloqueado se houver atualizações ocultadas. Preferir desativação sem perda. A equipe ainda precisa definir prazos de retenção e revisão de decisões antes da abertura geral.
+
+### F — Adiciona denúncias de pedidos e atualizações com revisão independente
+
+Interface em três idiomas e OpenAPI. O leitor pode ocultar do mural na aba atual. A API verifica a visibilidade e impede julgamento pelo autor, denunciante e lideranças do grupo envolvido. O teste TestReports passou no banco temporário para conflito, acesso privado, atualização inválida, duplicidade, retirada e versão obsoleta. Go build/test, TypeScript e diff passaram. Operação e ativação pendentes conforme instruções acima.

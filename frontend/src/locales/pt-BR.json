@@ -1,4 +1,24 @@
 {
+  "reports": {
+    "title": "Denunciar",
+    "received": "Denúncia recebida para análise.",
+    "notice": "Uma equipe independente poderá ler o conteúdo denunciado. O autor não receberá seu nome.",
+    "reason": "Motivo",
+    "privacy": "Exposição de terceiros",
+    "abuse": "Assédio",
+    "fraud": "Fraude",
+    "other": "Outro",
+    "send": "Enviar denúncia",
+    "error": "Ação indisponível. Confira se o caso já foi enviado ou se há um revisor disponível.",
+    "show": "Voltar a mostrar no mural",
+    "session": "Ocultar do mural nesta aba",
+    "queue": "Denúncias para revisão",
+    "update": "Atualização",
+    "request": "Pedido",
+    "keep": "Manter conteúdo",
+    "hide": "Retirar de circulação",
+    "audit": "A decisão e sua identificação serão registradas."
+  },
   "invite": {
     "title": "Convites do grupo",
     "help": "Cada link vale por 48 horas e aceita uma solicitação. Confira a identidade antes de aprovar. A data indica o vencimento.",
