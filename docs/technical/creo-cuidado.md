@@ -91,3 +91,7 @@ Resultado em 27/12/2026 — protótipos a 360 e 1280 px e aplicação a 1280 px 
 ### Antes da liberação
 
 Conferir a versão atual do banco e aplicar as migrações em sequência em ambiente de homologação. Validar com contas de autor, convidado, administrador e revisor independente. Conferir os retornos de login e a abertura de links em celular. Não houve aplicação de migrações em base real nesta entrega. As entrevistas, o piloto e a designação de revisores continuam em aberto.
+
+### Aplicação no Supabase da Creo — 27/12/2026
+
+Após autorização, o banco configurado para o projeto passou de 21 para 22 e depois 23 via golang-migrate, em conexão de sessão. Cada versão foi confirmada com dirty=false. Verificados RLS nas tabelas group_invites, report_reviewers e content_reports, índices válidos group_invites_recent, report_pending e report_queue, e coluna nullable prayer_request_updates.hidden_at do tipo timestamptz. A aplicação das migrações não designou revisores nem ativou a interface de denúncias. Não foram criados dados de teste no banco real.
