@@ -1,22 +1,33 @@
 <!doctype html>
-<!-- Com Vite em execução, abrir /scripts/og-image.html em 1200 × 630 e capturar em public/og.png. -->
 <html lang="pt-BR">
 <meta charset="utf-8">
 <title>Creo</title>
 <style>
-  body { margin: 0; padding: 58px; color: #101d35; height: 630px; box-sizing: border-box; font: 820 48px "DM Sans Variable"; letter-spacing: -.055em; display:grid; grid-template-columns: 1fr 1fr; align-items:center; }
-  img { vertical-align: middle; margin-right: 12px; }
-  h1 { margin: 44px 0; font: 820 82px/.99 "DM Sans Variable"; letter-spacing: -.07em; text-wrap: balance; }
+  body { margin: 0; background: #f2f7ff; color: #101d35; text-align: center; }
+  svg { position: absolute; inset: 0; z-index: -1; }
+  img { display: block; margin: 68px auto 10px; }
+  h1 { margin: 0; font: 840 138px/1.06 "DM Sans Variable"; letter-spacing: -.075em; }
+  p { margin: 20px auto 0; font: 680 48px/1.08 "DM Sans Variable"; letter-spacing: -.045em; }
 </style>
 <body>
-<div><img width="58" height="58" src="/creo-app-icon.svg" alt="">Creo<h1>Ninguém precisa rezar sozinho.</h1></div>
-<div id="art"></div>
-<script type="module">
-  import '@fontsource-variable/dm-sans'
-  import { createElement } from 'react'
-  import { createRoot } from 'react-dom/client'
-  import { Flight } from '../src/components/flight.tsx'
-  createRoot(document.querySelector('#art')).render(createElement(Flight))
-</script>
+<svg viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+  <circle cx="600" cy="361" r="345" fill="white"/>
+  <g stroke="#ffbe1c" stroke-width="9" stroke-linecap="round">
+    <path d="M774 131v44m-22-22h44M412 208v32m-16-16h32M711 65v17m-8-9h16M215 170v36m-18-18h36"/>
+  </g>
+  <circle cx="1066" cy="312" r="94" fill="#ffca43"/>
+  <path d="M0 261Q180 291 322 470Q526 671 822 478Q1050 301 1200 354V630H0Z" fill="#91baff"/>
+  <path d="M0 346Q142 290 328 496T830 534Q1014 408 1200 402V630H0Z" fill="#2251da"/>
+  <path d="M0 421Q156 421 314 556Q386 608 681 630H0Z" fill="#132863"/>
+  <path d="M1200 475Q1071 447 886 559Q798 609 532 630H1200Z" fill="#101d35"/>
+  <path d="M95 431V364L150 315L205 364V459Q145 437 95 431" fill="white"/>
+  <path d="M150 319V272M133 289H167" stroke="#132863" stroke-width="8"/>
+  <path d="M135 443V405A15 15 0 0 1 165 405V449" fill="#132863"/>
+  <path d="M1004 523Q968 468 1003 368Q1040 457 1004 523M1068 507Q1029 447 1068 302Q1114 446 1068 507" fill="#101d35"/>
+  <path d="M796 630Q856 598 964 584Q1070 571 1123 513Q1077 587 960 603L866 630" fill="#ffca43"/>
+</svg>
+<img src="/creo-app-icon.svg" width="164" height="164" alt="">
+<h1>Creo</h1><p>Ninguém precisa<br>rezar sozinho.</p>
+<script type="module">import '@fontsource-variable/dm-sans'</script>
 </body>
 </html>
