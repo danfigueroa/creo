@@ -1,4 +1,62 @@
 {
+  "guide": {
+    "next": "Avançar",
+    "open": "Guia do Creo",
+    "continue": "Vamos continuar?",
+    "hello": "Olá, {{name}}!",
+    "welcome": "Boas-vindas ao Creo!",
+    "progress": "Passo {{current}} de {{total}}",
+    "invite": "Conheça o mural, experimente uma oração e aprenda a compartilhar um pedido.",
+    "resume": "Continuar guia",
+    "start": "Conhecer o Creo",
+    "skip": "Pular guia",
+    "pause": "Pausar",
+    "practice": "Experimente aqui. Ninguém será notificado.",
+    "tested": "Você testou uma oração. Nada foi enviado.",
+    "preview": "Teste quem pode ver",
+    "explore": "Explorar o mural público",
+    "done": "Concluir",
+    "feed": {
+      "title": "Seu mural de oração",
+      "body": "Alterne entre as intenções de amigos e grupos. Se o mural estiver vazio, abra Público para descobrir pedidos da comunidade."
+    },
+    "pray": {
+      "title": "Ore por alguém",
+      "body": "Depois de rezar, toque na oração que fez para mostrar seu apoio. Abra o pedido para ler as atualizações."
+    },
+    "write": {
+      "title": "Compartilhe uma intenção",
+      "body": "Dê um título ao pedido, escolha a categoria e confira o público. No modo anônimo, moderadores ainda podem identificar você. Teste sem publicar."
+    },
+    "verse": {
+      "title": "Uma pausa para a Palavra",
+      "body": "Quando disponível, o versículo do dia aparece no mural. Use Compartilhar para acrescentar uma reflexão e escolher quem poderá ler."
+    },
+    "search": {
+      "title": "Encontre sua comunidade",
+      "body": "Busque pessoas e grupos pelo nome no topo da tela. Abra um perfil para conhecer a pessoa antes de enviar um convite."
+    },
+    "friends": {
+      "title": "Cultive amizades",
+      "body": "Aqui você responde a pedidos de amizade, vê seus amigos e encontra sugestões quando disponíveis. Escolha Amigos no mural para acompanhar suas intenções."
+    },
+    "groups": {
+      "title": "Participe de um grupo",
+      "body": "Abra um grupo para ver pedidos e avisos. Crie um grupo para sua família ou comunidade e escolha como as pessoas poderão entrar."
+    },
+    "alerts": {
+      "title": "Acompanhe as novidades",
+      "body": "O sino reúne orações, convites e avisos. Filtre as notificações ou use a marca de seleção para indicar que leu uma delas sem precisar abri-la."
+    },
+    "profile": {
+      "title": "Personalize o Creo",
+      "body": "Edite seu perfil e veja sua atividade. Em Preferências, ajuste o idioma e a tradição de oração. Em Conta, gerencie seu acesso."
+    },
+    "finish": {
+      "title": "Por onde quer começar?",
+      "body": "Escreva uma intenção ou conheça os pedidos públicos. Para rever estes passos, abra o Guia do Creo no topo do mural."
+    }
+  },
   "ui": {
     "show": "Mostrar senha",
     "hide": "Ocultar senha",

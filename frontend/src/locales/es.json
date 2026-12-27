@@ -1,4 +1,62 @@
 {
+  "guide": {
+    "next": "Siguiente",
+    "open": "Guía de Creo",
+    "continue": "¿Continuamos?",
+    "hello": "¡Hola, {{name}}!",
+    "welcome": "¡Te damos la bienvenida a Creo!",
+    "progress": "Paso {{current}} de {{total}}",
+    "invite": "Explora el muro, prueba una oración y descubre cómo compartir una petición.",
+    "resume": "Continuar guía",
+    "start": "Conocer Creo",
+    "skip": "Omitir guía",
+    "pause": "Pausar",
+    "practice": "Prueba aquí. Nadie recibirá una notificación.",
+    "tested": "Probaste una oración. No se envió nada.",
+    "preview": "Prueba quién puede ver",
+    "explore": "Explorar el muro público",
+    "done": "Terminar",
+    "feed": {
+      "title": "Tu muro de oración",
+      "body": "Alterna entre amigos y grupos. Si el muro está vacío, abre Público para descubrir peticiones de la comunidad."
+    },
+    "pray": {
+      "title": "Ora por alguien",
+      "body": "Después de orar, elige la oración que hiciste para mostrar tu apoyo. Abre la petición para seguir las novedades."
+    },
+    "write": {
+      "title": "Comparte una intención",
+      "body": "Añade un título, elige la categoría y revisa el público. Los moderadores pueden identificarte en modo anónimo. Prueba sin publicar."
+    },
+    "verse": {
+      "title": "Un momento para la Palabra",
+      "body": "Cuando está disponible, el versículo del día aparece en el muro. Usa Compartir para añadir una reflexión y elegir quién podrá leerla."
+    },
+    "search": {
+      "title": "Encuentra tu comunidad",
+      "body": "Usa el buscador superior para encontrar personas y grupos por nombre. Abre un perfil antes de enviar una solicitud de amistad."
+    },
+    "friends": {
+      "title": "Cultiva amistades",
+      "body": "Responde a solicitudes, consulta tus amigos y descubre sugerencias cuando estén disponibles. Elige Amigos en el muro para ver sus peticiones."
+    },
+    "groups": {
+      "title": "Participa en un grupo",
+      "body": "Abre un grupo para ver peticiones y avisos. Crea uno para tu familia o comunidad y elige cómo podrán unirse los demás."
+    },
+    "alerts": {
+      "title": "Ponte al día",
+      "body": "La campana reúne oraciones, invitaciones y avisos. Filtra las notificaciones o usa la marca de verificación para marcar una como leída sin abrirla."
+    },
+    "profile": {
+      "title": "Personaliza Creo",
+      "body": "Edita tu perfil y consulta tu actividad. En Preferencias, ajusta el idioma y la tradición de oración. En Cuenta, gestiona tu acceso."
+    },
+    "finish": {
+      "title": "¿Por dónde quieres empezar?",
+      "body": "Escribe una intención o explora las peticiones públicas. Para repetir estos pasos, abre la Guía de Creo en la parte superior del muro."
+    }
+  },
   "ui": {
     "show": "Mostrar contraseña",
     "hide": "Ocultar contraseña",

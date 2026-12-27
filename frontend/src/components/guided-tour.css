@@ -1,0 +1,70 @@
+.guide-title,.guide-invite footer,.guide-panel header,.guide-panel footer,.guide-title button,.guide-actions button {
+  display: flex; align-items: center; gap: 10px;
+}
+.guide-title { justify-content: space-between; margin-bottom: 14px; }
+.guide-title .feed__title { margin: 0; }
+.guide-link,.guide-title button {
+  font-weight: 700; font-size: 14px; color: #1947c7; min-height: 42px;
+}
+.guide-title button { gap: 6px; }
+.guide-link:hover,.guide-title button:hover { text-decoration: underline; }
+.guide-invite {
+  display: grid; grid-template-columns: minmax(0,1fr) 28%; gap: 14px 16px; align-items: center;
+  background: #edf4ff; padding: 22px; margin-bottom: 20px; border-radius: 20px;
+}
+.guide-invite .flight { grid-column: 2; grid-row: 1/3; }
+.guide-invite footer { gap: 20px; flex-wrap: wrap; }
+.guide-invite h2,.guide-panel h2 { font-size: 24px; font-weight: 800; letter-spacing: -.04em; line-height: 1.13; overflow-wrap: anywhere; }
+.guide-invite p,.guide-panel p { font-size: 15px; line-height: 1.5; margin: 8px 0 0; color: var(--ink-2); }
+.guide-dialog {
+  width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  position: fixed; inset: 0; border: none; color: var(--ink); background: transparent; overflow: hidden;
+}
+.guide-dialog::backdrop { background: transparent; }
+.guide-hole {
+  position: absolute; border-radius: 14px; box-shadow: 0 0 0 3px white, 0 0 0 6px #3469ee, 0 0 0 160vmax #08152ac2;
+}
+.guide-dialog.guide-dim { background: #08152ac2; }
+.guide-panel {
+  position: absolute; width: min(410px, 100% - 24px); max-height: calc(100% - 24px);
+  display: flex; flex-direction: column; border-radius: 22px; background: white;
+  padding: 8px 20px 16px; box-shadow: 0 12px 42px #09132b40; outline: none;
+}
+.guide-panel header { color: var(--blue); font-size: 14px; font-weight: 700; }
+.guide-panel header button { margin-left: auto; color: var(--muted); }
+.guide-panel progress { width: 100%; height: 5px; flex: none; appearance: none; background: #e6ecf6; border: none; border-radius: 8px; overflow: hidden; }
+.guide-panel progress::-webkit-progress-bar { background: #e6ecf6; }
+.guide-panel progress::-webkit-progress-value { background: var(--blue); }
+.guide-panel progress::-moz-progress-bar { background: var(--blue); }
+.guide-copy { overflow: auto; overscroll-behavior: contain; padding: 18px 3px 14px; margin-inline: -3px; }
+.guide-copy .flight { width: 120px; margin: 0 auto 12px; }
+.guide-panel footer { justify-content: space-between; padding-top: 6px; }
+.guide-panel footer .btn { margin-left: auto; min-height: 44px; min-width: 114px; }
+.guide-panel .audience legend { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.guide-panel .audience button { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 7px 2px; font-size: 12px; line-height: 1.2; }
+.guide-panel small { display: block; margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+.guide-practice > div,.guide-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.guide-practice .rx { min-height: 46px; flex: auto; justify-content: center; }
+.guide-actions button { padding: 10px 12px; min-height: 44px; width: 100%; background: #edf4ff; border-radius: 12px; color: #1947c7; font-weight: 700; font-size: 14px; }
+.guide-actions button:hover { background: #dae9ff; }
+@media (max-width: 540px) {
+  .guide-invite { padding: 16px; gap: 10px; }
+  .guide-invite footer { grid-column: 1/-1; gap: 14px; }
+  .guide-invite .flight { grid-row: 1; }
+  .guide-invite h2,.guide-panel h2 { font-size: 21px; }
+  .guide-invite p { font-size: 14px; }
+  .guide-panel { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .guide-copy { animation: guide-in .24s ease-out; }
+  @keyframes guide-in { from { opacity: 0; transform: translateY(6px); } }
+}
+@media (max-height: 650px) {
+  .guide-panel { padding: 4px 14px 10px; }
+  .guide-copy { padding-block: 10px; }
+  .guide-panel h2 { font-size: 19px; }
+  .guide-panel p { font-size: 14px; line-height: 1.38; }
+  .guide-panel .audience { margin-top: 10px; }
+  .guide-panel .audience legend { margin-bottom: 4px; }
+  .guide-panel .flight { width: 85px; }
+}

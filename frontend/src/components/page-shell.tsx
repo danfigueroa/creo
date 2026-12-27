@@ -1,3 +1,5 @@
+import { GuidedTour } from './guided-tour'
+import type { Tradition } from '@/lib/traditions'
 import { SymbolIcon } from '@/components/symbol'
 import { PropsWithChildren, useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -20,6 +22,8 @@ import { useNotificationSummary } from '@/lib/use-notifications'
 import { fadeUp, popIn, ease } from '@/lib/motion'
 
 type ProfileMini = {
+  id: string
+  tradition?: Tradition
   email: string
   username: string
   displayName: string
@@ -731,6 +735,9 @@ export function PageShell({ children }: PropsWithChildren) {
       )}
       </AnimatePresence>
 
+      {profileQuery.data?.id && !composerOpen && !verseComposerOpen && (
+        <GuidedTour userId={profileQuery.data.id} tradition={profileQuery.data.tradition} />
+      )}
       <NewRequestModal
         author={profileForAvatar}
         open={composerOpen}

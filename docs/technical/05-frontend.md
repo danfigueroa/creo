@@ -144,6 +144,10 @@ directly. The tradition picked in the landing playground pre-selects signup
   sign out of this or all devices, export data, delete account (current
   password + typing the `@username`).
 
+## Guided onboarding
+
+[Guia do Creo](./onboarding/README.md) runs inside authenticated routes. FeedPage offers entry and replay. PageShell mounts GuidedTour for a matching step. The optional Playwright check lives in frontend/scripts/check-guide.cjs.
+
 ## Design system
 
 [Creo social](./social/README.md) uses white, dark ink, cobalt and yellow.

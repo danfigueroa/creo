@@ -1,3 +1,4 @@
+import { GuideEntry } from '@/components/guided-tour'
 import { SymbolIcon } from '@/components/symbol'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -241,7 +242,7 @@ export function FeedPage() {
   return (
     <PageShell>
       <main className="feed">
-        <h1 className="feed__title">{t('nav.mural')}</h1>
+        <GuideEntry key={profileQuery.data?.id} userId={profileQuery.data?.id} name={profileQuery.data?.displayName} />
         <FriendRequestBanner />
 
         {/* No mobile a sidebar some, então o versículo do dia entra aqui. */}

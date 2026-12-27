@@ -68,14 +68,7 @@ export function Audience<T extends string>({ label, options, value, onChange, gr
   return (
     <fieldset className="audience">
       <legend>{label}</legend>
-      <div className="audience__buttons">
-        {options.map(option => (
-          <button key={option.value} type="button" title={option.description}
-            aria-pressed={option.value === value} onClick={() => onChange(option.value)}>
-            <SymbolIcon name={option.value} size={17} />{option.label}
-          </button>
-        ))}
-      </div>
+      <AudienceButtons options={options} value={value} onChange={onChange} />
       {value === 'GROUP_ONLY' && (
         <div className="audience__groups" tabIndex={-1} id="publish-groups" role="group" aria-label={t('request.selectGroupsLabel')}>
           {loading ? t('request.loadingGroups') : !groups.length ? t('request.noGroups') :
@@ -92,5 +85,18 @@ export function Audience<T extends string>({ label, options, value, onChange, gr
         </div>
       )}
     </fieldset>
+  )
+}
+
+export function AudienceButtons<T extends string>({ options, value, onChange }: Pick<AudienceProps<T>, 'options' | 'value' | 'onChange'>) {
+  return (
+    <div className="audience__buttons">
+      {options.map(option => (
+        <button key={option.value} type="button" title={option.description}
+          aria-pressed={option.value === value} onClick={() => onChange(option.value)}>
+          <SymbolIcon name={option.value} size={17} />{option.label}
+        </button>
+      ))}
+    </div>
   )
 }

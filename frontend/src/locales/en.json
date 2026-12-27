@@ -1,4 +1,62 @@
 {
+  "guide": {
+    "next": "Next",
+    "open": "Creo guide",
+    "continue": "Ready to continue?",
+    "hello": "Hello, {{name}}!",
+    "welcome": "Welcome to Creo!",
+    "progress": "Step {{current}} of {{total}}",
+    "invite": "Explore your feed, try a prayer and learn how to share a request.",
+    "resume": "Resume guide",
+    "start": "Explore Creo",
+    "skip": "Skip guide",
+    "pause": "Pause",
+    "practice": "Try it here. Nobody will be notified.",
+    "tested": "Practice complete. Nothing was sent.",
+    "preview": "Preview your audience",
+    "explore": "Explore the public feed",
+    "done": "Finish",
+    "feed": {
+      "title": "Your prayer feed",
+      "body": "Switch between friends and groups. If your feed is empty, open Public to discover community requests."
+    },
+    "pray": {
+      "title": "Pray for someone",
+      "body": "After praying, tap the prayer you offered to show support. Open the request to follow updates."
+    },
+    "write": {
+      "title": "Share a request",
+      "body": "Add a title, choose a category and check your audience. Moderators can still identify you in anonymous mode. Try it without posting."
+    },
+    "verse": {
+      "title": "A moment for Scripture",
+      "body": "When available, the daily verse appears in your feed. Use Share to add a reflection and choose who can read it."
+    },
+    "search": {
+      "title": "Find your community",
+      "body": "Search for people and groups by name at the top. Open a profile to get to know someone before sending a friend request."
+    },
+    "friends": {
+      "title": "Grow friendships",
+      "body": "Respond to requests, see friends and browse suggestions when available. Choose Friends in your feed to follow their requests."
+    },
+    "groups": {
+      "title": "Join a group",
+      "body": "Open a group to see requests and announcements. Create a group for your family or community and choose how others can join."
+    },
+    "alerts": {
+      "title": "Catch up",
+      "body": "The bell collects prayers, invitations and announcements. Filter notifications or use the check mark to mark one as read without opening it."
+    },
+    "profile": {
+      "title": "Make Creo yours",
+      "body": "Edit your profile and check your activity. Set your prayer tradition and language in Preferences. Manage access in Account."
+    },
+    "finish": {
+      "title": "Where would you like to start?",
+      "body": "Write a request or explore public prayers. To revisit these steps, open the Creo guide at the top of your feed."
+    }
+  },
   "ui": {
     "show": "Show password",
     "hide": "Hide password",
